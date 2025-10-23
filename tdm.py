@@ -1,13 +1,30 @@
 import pandas as pd
 import shapefile as shp
 
+import geopandas as gpd
+from pyproj import CRS
+from shapely.geometry import Point
+
+import time
+
 # Obtained from the .dbf file for NTEM zones
 SHP_FIELD_NAMES = ['Zone_ID', 'Zone_Code', 'Zone_Name', 'Local_Auth', 'Region']
+
+# More readable, relevant form to describe zones
+ZONE_INFO_COLUMNS = ['ID', 'Name', 'Local Authority', 'Region', 'Centre']
+
+# All region codes for Great Britain
+REGIONS = ['EAST', 'EM', 'GB', 'LON', 'NE', 'NW', 'SCOTLAND', 'SE', 'SW', 'WALES', 'WM', 'YH']
+
 
 class Coord:
   def __init__(self, lat, long):
     self.lat = lat
     self.long = long
+
+  def __repr__(self):
+    return f"({self.lat}, {self.long})"
+
 
 class Zone:
   def __init__(self, record, shape):
@@ -56,6 +73,11 @@ class Zone:
 
     return Coord(lat, long)
 
+  def to_array(self):
+    return [self.id, self.name, self.local_auth, self.region, self.centre]
+
+  def __repr__(self):
+    return f"{self.code}: {self.to_array()}"
 
 
 def parse_csv(csv_file):
@@ -81,28 +103,25 @@ def parse_csv(csv_file):
 
   return te_df
 
-def main():
-  # print(parse_csv("trip_end_data/gm_rail_2025.csv"))
+def parse_zone_shapefile(region):
+  zone_sf = shp.Reader(f"zone_shapefiles/{region}_70_region.shp")
+  centre_sf_filename = f"zone_centre_shapefiles/{region}_centre.shp"
+  zone_info_filename = f"zone_data/{region}_info.csv"
 
-  zone_sf = shp.Reader("zone_shapefiles/NW_70_region")
+  print(f"There are {len(zone_sf.shapes())} zones in {region}")
 
-  print("\nThere are " + str(len(zone_sf.shapes())) + " zones in the North West.")
+  print("\nCalculating centres...")
+  start = time.process_time()
 
-  print("\nFor example:")
-
-  print([f[0] for f in zone_sf.fields[1:]])
-  print(zone_sf.record(0))
-
-  zone_ex = zone_sf.shape(0)
-  print("Has " + str(len(zone_ex.points)) + " coordinate vertices.")
-
-  zones = {}
-  centre_sf = shp.Writer('zone_centre_shapefiles/NW_centre')
+  zones = []
+  zone_codes = []
+  centre_sf = shp.Writer(centre_sf_filename)
   centre_sf.field('Zone_Code', 'C')
 
   for i in range(len(zone_sf.shapes())):
     zone = Zone(zone_sf.record(i), zone_sf.shape(i))
-    zones[zone.code] = zone
+    zones.append(zone.to_array())
+    zone_codes.append(zone.code)
 
     centre_sf.point(zone.centre.lat, zone.centre.long)
     centre_sf.record(zone.code)
@@ -110,8 +129,46 @@ def main():
   zone_sf.close()
   centre_sf.close()
 
-  print(len(zones))
+  end = time.process_time()
+  print(f"Completed in: {end - start}s")
+  print(f"Written to {centre_sf_filename}")
 
+  print("\nCreating dataframe...")
+  start = time.process_time()
+
+  zone_info = pd.DataFrame(data=zones, columns=ZONE_INFO_COLUMNS, index=zone_codes)
+  zone_info.to_csv(zone_info_filename)
+
+  end = time.process_time()
+  print(f"Completed in: {end - start}s")
+  print(f"Written to {zone_info_filename}")
+
+  return zone_info
+
+
+def main():
+  # print(parse_csv("trip_end_data/gm_rail_2025.csv"))
+
+  print(parse_zone_shapefile('GB'))
+
+  # print("Calculating distances...")
+
+  # bolton001 = zones["E02000984"].centre
+  # bolton002 = zones["E02000985"].centre
+
+  # print(bolton001, bolton002)
+
+  # crs_27700 = CRS.from_epsg(27700)
+
+  # bolton001DF = gpd.GeoDataFrame([[Point(bolton001.lat, bolton001.long)]], geometry='geometry', crs=crs, columns=['geometry'])
+  
+  # # bolton002 = 
+
+  # # Define the projection with bolton001 at centre and all other coordinates at proportionally correct distance
+  # aeqd = CRS(proj='aeqd', ellps='WGS84', datum='WGS84', lat_0=bolton001.lat, lon_0=bolton001.long).srs
+  # bolton001DF = bolton001DF.to_crs(crs=aeqd)
+  # print(bolton001DF)
+  # print(bolton001DF.crs)
 
 
 if __name__ == "__main__":
