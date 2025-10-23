@@ -11,6 +11,7 @@ import time
 SHP_FIELD_NAMES = ['Zone_ID', 'Zone_Code', 'Zone_Name', 'Local_Auth', 'Region']
 
 # More readable, relevant form to describe zones
+ZONE_AXIS = 'Zone'
 ZONE_INFO_COLUMNS = ['ID', 'Name', 'Local Authority', 'Region', 'Centre']
 
 # All region codes for Great Britain
@@ -82,7 +83,7 @@ class Zone:
 
 def parse_csv(csv_file):
   # Read trip-end data from input csv
-  te_df = pd.read_csv(csv_file, header=2)
+  te_df = pd.read_csv(f"{csv_file}.csv", header=2)
 
   # The exported format is always the same
   # so we can use specific indexes/labels to locate relevant data
@@ -98,12 +99,18 @@ def parse_csv(csv_file):
   EXCLUDED_LEVELS = ['GB', 'Region', 'County', 'Authority']
   te_df = te_df[~te_df['Level'].isin(EXCLUDED_LEVELS)]
 
-  te_df = te_df.rename(columns={"Level": "Zone"})
+  # Format with more relevant columns/index
+  te_df = te_df.rename(columns={"Level": ZONE_AXIS})
   te_df = te_df.drop(columns='Name')
+  te_df = te_df.set_index(ZONE_AXIS)
+
+  # Save to csv
+  te_df.to_csv(f"{csv_file}_parsed.csv")
 
   return te_df
 
 def parse_zone_shapefile(region):
+  # Read the corresponding zone shapefile for the given region
   zone_sf = shp.Reader(f"zone_shapefiles/{region}_70_region.shp")
   centre_sf_filename = f"zone_centre_shapefiles/{region}_centre.shp"
   zone_info_filename = f"zone_data/{region}_info.csv"
@@ -113,11 +120,13 @@ def parse_zone_shapefile(region):
   print("\nCalculating centres...")
   start = time.process_time()
 
+  # Prepare a new shapefile to store the zone centres
   zones = []
   zone_codes = []
   centre_sf = shp.Writer(centre_sf_filename)
   centre_sf.field('Zone_Code', 'C')
 
+  # Iterate through zone shapefiles, retrieve info and calculate centres
   for i in range(len(zone_sf.shapes())):
     zone = Zone(zone_sf.record(i), zone_sf.shape(i))
     zones.append(zone.to_array())
@@ -136,7 +145,9 @@ def parse_zone_shapefile(region):
   print("\nCreating dataframe...")
   start = time.process_time()
 
+  # Prepare dataframe with zone info and centres then save to a csv
   zone_info = pd.DataFrame(data=zones, columns=ZONE_INFO_COLUMNS, index=zone_codes)
+  zone_info = zone_info.rename_axis(ZONE_AXIS)
   zone_info.to_csv(zone_info_filename)
 
   end = time.process_time()
@@ -147,9 +158,9 @@ def parse_zone_shapefile(region):
 
 
 def main():
-  # print(parse_csv("trip_end_data/gm_rail_2025.csv"))
+  # print(parse_csv("trip_end_data/gm_rail_2025"))
 
-  print(parse_zone_shapefile('GB'))
+  print(parse_zone_shapefile('NW'))
 
   # print("Calculating distances...")
 
