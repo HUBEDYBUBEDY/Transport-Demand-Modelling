@@ -11,12 +11,15 @@ import time
 SHP_FIELD_NAMES = ['Zone_ID', 'Zone_Code', 'Zone_Name', 'Local_Auth', 'Region']
 
 # More readable, relevant form to describe zones
-ZONE_AXIS = 'Zone'
-ZONE_INFO_COLUMNS = ['ID', 'Name', 'Local Authority', 'Region', 'Centre']
+ZONE_AXIS = 'Code'
+ZONE_INFO_COLUMNS = ['ID', 'Name', 'Local Authority', 'Region', 'Type', 'Centre']
 
 # All region codes for Great Britain
 REGIONS = ['EAST', 'EM', 'GB', 'LON', 'NE', 'NW', 'SCOTLAND', 'SE', 'SW', 'WALES', 'WM', 'YH']
 
+# ZONE_TYPES = {
+#   1 : {}
+# }
 
 class Coord:
   def __init__(self, lat, long):
@@ -34,6 +37,7 @@ class Zone:
     self.name = record[2]
     self.local_auth = record[3]
     self.region = record[4]
+    self.type = 0
 
     self.shape = shape
     self.centre = self.get_centre()
@@ -75,7 +79,7 @@ class Zone:
     return Coord(lat, long)
 
   def to_array(self):
-    return [self.id, self.name, self.local_auth, self.region, self.centre]
+    return [self.id, self.name, self.local_auth, self.region, self.type, self.centre]
 
   def __repr__(self):
     return f"{self.code}: {self.to_array()}"
@@ -108,6 +112,7 @@ def parse_csv(csv_file):
   te_df.to_csv(f"{csv_file}_parsed.csv")
 
   return te_df
+
 
 def parse_zone_shapefile(region):
   # Read the corresponding zone shapefile for the given region
@@ -157,10 +162,68 @@ def parse_zone_shapefile(region):
   return zone_info
 
 
+def get_zone_info(region):
+  zone_info_filename = f"zone_data/{region}_info.csv"
+  return pd.read_csv(zone_info_filename)
+
+
+def get_zone_info_with_types(region):
+  zone_info = get_zone_info(region)
+
+  # london_only = zone_info[zone_info['Region'] == 'London']
+  # print(london_only['Local Authority'].unique())
+
+  london_zone_types = pd.read_csv("zone_data/london_zone_types.csv")
+  inner_only = london_zone_types[london_zone_types['Location'] == 'Inner']
+  inner_london_authorities = inner_only['Local Authority'].unique()
+  outer_only = london_zone_types[london_zone_types['Location'] == 'Outer']
+  outer_london_authorities = outer_only['Local Authority'].unique()
+
+  zone_info.loc[zone_info['Local Authority'].isin(inner_london_authorities), 'Type'] = 2
+  zone_info.loc[zone_info['Local Authority'].isin(outer_london_authorities), 'Type'] = 3
+
+  zone_info = zone_info.set_index('Code')
+  
+  zone_info.to_csv('zone_data/zone_info_with_types.csv')
+  return zone_info
+
+
+def write_types_to_shapefile(region, info):
+  # Read existing shapefile for region
+  zone_sf_r = shp.Reader(f"zone_shapefiles/{region}_70_region.shp")
+  zone_sf_w = shp.Writer(f"zone_shapefiles/{region}_70_region_with_types.shp")
+
+  # Set fields to existing
+  zone_sf_w.fields = list(zone_sf_r.fields)
+
+  # Add new Type field
+  zone_sf_w.field("Type", "N")
+
+  # For each shape...
+  for shaperec in zone_sf_r.iterShapeRecords():
+    # Add type to existing record
+    zone_rec = shaperec.record
+    zone_type = info._get_value(zone_rec[1], 'Type')
+    zone_rec.append(zone_type)
+
+    # Save shape with new record
+    zone_sf_w.record(*zone_rec)
+    zone_sf_w.shape(shaperec.shape)
+
+  zone_sf_r.close()
+  zone_sf_w.close()
+
 def main():
+  # pd.set_option('display.max_rows', None)
+
   # print(parse_csv("trip_end_data/gm_rail_2025"))
 
-  print(parse_zone_shapefile('NW'))
+  # print(parse_zone_shapefile('GB'))
+
+  zone_info_with_types = get_zone_info_with_types('GB')
+  write_types_to_shapefile('GB', zone_info_with_types)
+
+
 
   # print("Calculating distances...")
 
