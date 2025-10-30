@@ -1,0 +1,6622 @@
+,Local Authority,Conurbation,Population
+0,Kexby,,340
+1,Bradfield Heath,,719
+2,Huntley,,1105
+3,Swinefleet,,787
+4,Foulsham,,1021
+5,Easton (South Norfolk),,1514
+6,Carlton in Lindrick,,5456
+7,Shrewton,,1723
+8,Maiden Newton,,1268
+9,Normanton on Soar,,448
+10,Warton,,1441
+11,Hartland,,910
+12,Buntingsdale,,806
+13,Nonington,,339
+14,Madeley Park,,255
+15,Dorchester (West Dorset),,19060
+16,Sayers Common,,869
+17,Dinghurst,,309
+18,Hartnoll,,264
+19,Ely,,19090
+20,Gilmorton,,976
+21,Huttoft,,585
+22,West Chinnock,,592
+23,Great Tey,,620
+24,Little Addington,,328
+25,Market Weighton,,6429
+26,Downham Market,,10884
+27,Kingston St Mary,,393
+28,Orlingbury,,439
+29,Rode,,1025
+30,Upper Denby,,715
+31,Shilton,,230
+32,Witcham,,429
+33,Read,,2573
+34,Salford Priors,,590
+35,Hyde Heath,,1047
+36,Padstow,,2296
+37,Willoughby (East Lindsey),,355
+38,Penrith,,15181
+39,Winterborne Whitechurch,,757
+40,Bloxham,,3374
+41,Stonebridge,,249
+42,Lyng,,807
+43,Pawlett,,892
+44,Ealand,,900
+45,Husthwaite,,404
+46,Brough (Eden),,751
+47,Bolsover,,11754
+48,Cambridge (Stroud),,394
+49,Witton-le-Wear,,567
+50,Moreton on Lugg,,920
+51,Buntingford,,4948
+52,Low Fulney,,481
+53,Felmersham,,398
+54,March,,21051
+55,Southam,,6567
+56,Marston,,360
+57,Grimethorpe,,4672
+58,Easington (East Riding of Yorkshire),,691
+59,Chudleigh,,4011
+60,Slad,,388
+61,Catterick,,3155
+62,Great Oakley,,702
+63,Hemswell,,391
+64,Axtown,,312
+65,Moor Row,,787
+66,Royston,,15781
+67,Studley,,6203
+68,Wheatley Hill,,3144
+69,Fleckney,,4894
+70,Tickenham,,585
+71,Byers Green,,858
+72,Whitwell (Bolsover),,3716
+73,Kingsbury,,3730
+74,Hazelbury Bryan,,445
+75,Weston (North Hertfordshire),,897
+76,Belbroughton,,1272
+77,North Creake,,386
+78,Simister,,639
+79,Tempsford,,590
+80,Ludgershall (Wiltshire),,4427
+81,Droxford,,675
+82,Willingham by Stow,,488
+83,Barnoldby le Beck,,346
+84,West Ashling,,341
+85,Irthlingborough,,7502
+86,Galhampton,,312
+87,Manea,,2088
+88,West Hanningfield,,348
+89,Halberton,,865
+90,Runcton Holme,,657
+91,Ryhall,,1459
+92,Cuxton,,4438
+93,Twyford (Melton),,318
+94,Hartest,,446
+95,Stoke Goldington,,575
+96,Wateringbury,,2396
+97,Over Kellet,,581
+98,Little Wymondley,,995
+99,Moira,,2458
+100,Drayton (South Somerset),,379
+101,Mellis,,519
+102,Market Bosworth,,2097
+103,Ashill,,1172
+104,Rode Heath,,2019
+105,Thurton,,883
+106,Hail Weston,,610
+107,Twigworth,,728
+108,Freshwater,,7829
+109,Hardwick (South Norfolk),,298
+110,Waresley,,279
+111,Gweek,,667
+112,Crick,,1886
+113,Wrestlingworth,,591
+114,Barnoldswick,,10435
+115,Rackheath Industrial Estate,,344
+116,Lutton,,779
+117,Seahouses,,1959
+118,Billinghay,,2046
+119,Hollinfare,,913
+120,Potterhanworth,,839
+121,Wheathampstead,,4326
+122,Winfarthing,,503
+123,Aberford,,1503
+124,Northiam,,1785
+125,Hawkesbury Upton,,991
+126,Wedmore,,1409
+127,High Bickington,,837
+128,Carlton-on-Trent,,229
+129,Ropley,,477
+130,University of Sussex,,2681
+131,Wetheringsett,,334
+132,Burchett's Green,,306
+133,Stevington,,552
+134,Grange-over-Sands,,4788
+135,Riding Mill,,966
+136,Ashton under Hill,,753
+137,Osmotherley,,668
+138,Friskney Eaudyke,,645
+139,Cranborne,,606
+140,Preston (North Hertfordshire),,420
+141,Theale,,377
+142,Old Stratford,,1996
+143,Cublington,,328
+144,Rudston,,409
+145,Bury,,400
+146,Cropredy,,717
+147,Aldbourne,,1652
+148,Shipham,,1087
+149,Middleton Cheney,,3597
+150,Tarporley,,2614
+151,Cleeve,,721
+152,Alderton (Suffolk Coastal),,423
+153,Batcombe,,439
+154,Moreton,,294
+155,Wirksworth,,5038
+156,St Mawes,,714
+157,Stratton Audley,,434
+158,Saxton,,592
+159,Woodcote,,2604
+160,Dalton-in-Furness,,7827
+161,Blyth (Bassetlaw),,968
+162,Haughley,,1285
+163,Howe Green,,666
+164,Calstock,,790
+165,Five Oak Green,,1540
+166,Leasingham,,1584
+167,Southrop,,245
+168,Wells-next-the-Sea,,2165
+169,Tredington,,474
+170,Landrake,,1115
+171,Campsall,,1940
+172,Welney,,542
+173,Bedlington,,16974
+174,Brigg,,6787
+175,Steeple Aston,,947
+176,Great Barford,,2003
+177,Acton Turville,,370
+178,Abbotsbury,,481
+179,Clive,,530
+180,Widnes,,61464
+181,Hethersett,,5520
+182,Pevensey Bay,,2864
+183,Coningsby Airfield,,5021
+184,Williton,,2644
+185,Salthouse,,201
+186,Cople,,722
+187,Amble,,6025
+188,Cholsey,,3081
+189,Terwick Common,,354
+190,Overton (Lancaster),,1069
+191,Little Plumstead,,656
+192,Skelton (Redcar and Cleveland),,6535
+193,Chillington,,877
+194,Steeple Morden,,852
+195,Ellingham,,679
+196,Honington,,323
+197,Holberrow Green,,443
+198,Saxby All Saints,,385
+199,Wawne,,975
+200,Barlborough,,2975
+201,Hamsterley (nr Witton-le-Wear),,445
+202,Marton (Rugby),,484
+203,Snailbeach,,328
+204,Bigbury-on-Sea,,220
+205,West Tanfield,,293
+206,Newquay Cornwall Airport,,251
+207,East Budleigh,,650
+208,Woodton,,703
+209,East Garston,,535
+210,Bielby,,258
+211,Abbots Bromley,,1351
+212,St Nicholas at Wade,,705
+213,New Addington,,22280
+214,Iwerne Courtney,,232
+215,Three Oaks,,477
+216,Shillington,,1447
+217,Bishop's Nympton,,325
+218,Urchfont,,885
+219,Chippenham (East Cambridgeshire),,517
+220,Heddington,,456
+221,Tillingham,,902
+222,Sicklesmere,,849
+223,Cross,,337
+224,Great Bardfield,,1227
+225,Gunthorpe,,589
+226,Maulden,,2357
+227,Wicken (East Cambridgeshire),,698
+228,Rushton,,461
+229,Malpas,,1321
+230,Seaford,,22584
+231,Saltfleetby St Peter,,275
+232,Broughton Gifford,,851
+233,Ryhill,,5150
+234,Fordham (Colchester),,835
+235,Whitwell (North Hertfordshire),,965
+236,Skinningrove,,1606
+237,North Luffenham,,679
+238,Instow,,706
+239,Watchet,,3581
+240,Robertsbridge,,2047
+241,Budleigh Salterton,,5185
+242,Market Weston,,245
+243,Brancaster Staithe,,367
+244,Sedgebrook,,355
+245,Densole,,937
+246,Cherry Burton,,1392
+247,Pulloxhill,,569
+248,Burton on the Wolds,,1218
+249,Great Dunmow,,7749
+250,Aspatria,,2454
+251,Old Wives Lees,,662
+252,Middleton Tyas,,581
+253,Edington,,734
+254,Northmoor Green,,266
+255,Nunney,,844
+256,Rillington,,1114
+257,Ingrave,,1846
+258,Punnett's Town,,632
+259,Healing,,2940
+260,Shipton Bellinger,,1504
+261,Weedon Lois,,360
+262,Wingham,,1303
+263,Brooke,,1215
+264,Weobley,,1101
+265,Stoke Canon,,654
+266,Higher Wincham,,2654
+267,Keyingham,,2314
+268,Dearham,,1799
+269,Tresillian,,624
+270,Wideopen,,8976
+271,Appleshaw,,503
+272,Frodsham,,9032
+273,North Pickenham,,472
+274,Tilston,,603
+275,Postwick,,404
+276,Stagsden,,363
+277,Rothwell,,7694
+278,Chew Magna,,1149
+279,Mursley,,611
+280,Sandhurst (Tunbridge Wells),,683
+281,Chacombe,,659
+282,Leigh (Sevenoaks),,1257
+283,Shipdham,,1860
+284,East Ayton,,2559
+285,Orsett,,1267
+286,Balsham,,1591
+287,Port Gaverne,,646
+288,Ponsanooth,,967
+289,Chard,,13074
+290,Offord D'Arcy,,1341
+291,Greatham (Hartlepool),,939
+292,Dorney,,278
+293,Silkstone,,1764
+294,Wrington,,1918
+295,Comberbach,,954
+296,Gilsland,,205
+297,Hagworthingham,,359
+298,Salisbury District Hospital,,592
+299,Yelling,,411
+300,Somerton (Cherwell),,305
+301,Yarnton,,2545
+302,Fenstanton,,2639
+303,Metheringham,,3605
+304,Hurley (North Warwickshire),,1339
+305,Hook (Hart),,7934
+306,Bow Brickhill,,562
+307,Burton Overy,,440
+308,Hurst Green (Ribble Valley),,265
+309,Rainworth,,7693
+310,Quadring,,961
+311,Robertson Barracks,,589
+312,Beverley,,30587
+313,Clavering,,882
+314,Tedburn St Mary,,703
+315,Lighthorne,,361
+316,Scotton (Harrogate),,814
+317,Abingworth,,697
+318,Tasburgh,,910
+319,Portesham,,566
+320,Tolleshunt Major,,393
+321,University of Lancaster,,5110
+322,Great Comberton,,300
+323,High Cross,,340
+324,Sherborne St John,,1186
+325,Haverhill,,27041
+326,Market Lavington,,2482
+327,Pensford,,870
+328,Piddington,,370
+329,Brandeston,,296
+330,Foxley,,285
+331,Berinsfield,,2806
+332,Harlton,,308
+333,Brierley,,2595
+334,Hilton (Stockton-on-Tees),,374
+335,Markyate,,2912
+336,Henfield,,4799
+337,Lacock,,320
+338,Dorrington (Shropshire),,613
+339,South Brent,,2559
+340,RAF Tern Hill,,602
+341,Littlebury,,592
+342,Chipping Warden,,537
+343,Warmington (East Northamptonshire),,939
+344,Widford,,534
+345,Barkway,,775
+346,Sheriff Hutton,,1019
+347,Airmyn,,768
+348,Over Wallop,,981
+349,Washbrook,,517
+350,Rolleston,,312
+351,St Leonards,,5984
+352,Mullion,,1955
+353,Ingleton,,1772
+354,Wootton (Isle of Wight),,4231
+355,Kingston (Canterbury),,471
+356,Luddenden Foot,,2190
+357,North Tawton,,1630
+358,Upton (Wakefield),,5874
+359,Stutton,,599
+360,Broughton Moor,,783
+361,Wincanton,,5435
+362,Polgooth,,1155
+363,Bladon,,898
+364,Broadwas,,318
+365,Hayton (East Riding of Yorkshire),,193
+366,Mells,,638
+367,Bittaford,,849
+368,Leavenheath,,1039
+369,Wixams,,662
+370,Broadway,,2540
+371,Sewardstone,,653
+372,Hardwick (South Cambridgeshire),,2670
+373,Upper Poppleton,,3451
+374,Brereton Heath,,411
+375,Cudham,,362
+376,Barnack,,752
+377,Sutton (East Cambridgeshire),,3816
+378,Pulham St Mary,,770
+379,Heckington,,3823
+380,Cloughton,,687
+381,Castleton (High Peak),,642
+382,Upper End,,673
+383,Clapham (Bedford),,4560
+384,Clyst Honiton,,304
+385,Chinnor,,5473
+386,Knayton,,318
+387,Ninfield,,1307
+388,Kingsdon,,303
+389,Dockenfield,,399
+390,West Perry,,573
+391,Long Clawson,,1066
+392,Banks,,3572
+393,Crondall,,1239
+394,Thurcroft,,5115
+395,Pickhill,,401
+396,Long Marston (Dacorum),,762
+397,Tregadillett,,543
+398,Heddon-on-the-Wall,,1318
+399,Otterburn,,654
+400,Peasenhall,,517
+401,Exmouth,,34432
+402,Scayne's Hill,,1002
+403,Norton (Doncaster),,2384
+404,Vernham Dean,,552
+405,Bishop Monkton,,778
+406,Rufforth,,633
+407,Bolton-le-Sands,,6995
+408,Upper Bucklebury,,991
+409,Marden (Maidstone),,2265
+410,Riviere Towans,,253
+411,Manby,,1479
+412,Aston Clinton,,4216
+413,Cockwood,,349
+414,Crediton,,7835
+415,Stainburn,,1364
+416,Beeford,,1078
+417,Up Nately,,333
+418,Wickhambrook,,554
+419,Winster,,600
+420,Langdane Wood,,145
+421,Moreton-in-Marsh,,3493
+422,Thurlby,,2153
+423,Lowick,,373
+424,Brookmans Park,,3561
+425,Spilsby,,3440
+426,Hamstreet,,1555
+427,Bassingham,,1425
+428,Henley-on-Thames,,11494
+429,Cannington,,2002
+430,Edingale,,632
+431,Ripponden,,4665
+432,Edge,,245
+433,Great Longstone,,843
+434,Brompton,,1848
+435,Donington,,2805
+436,Eckington,,1217
+437,East Farndon,,307
+438,Snodland,,10211
+439,Kinsley,,4287
+440,Loddington,,520
+441,Longhorsley,,887
+442,South Kelsey,,604
+443,Chulmleigh,,1017
+444,Ashley Green,,682
+445,Brimpton,,325
+446,Broughton (Test Valley),,1003
+447,Goldhanger,,654
+448,East Markham,,1160
+449,Bere Alston,,2164
+450,High Easter,,754
+451,Arborfield,,334
+452,Armitage,,4650
+453,Burgh St Peter,,274
+454,Coggeshall,,4727
+455,Earsham,,882
+456,Meltham,,7836
+457,Sutton on Trent,,1171
+458,Wheldrake,,1984
+459,Great Malgraves,,249
+460,Gooderstone,,363
+461,Needham Market,,4528
+462,Worton,,624
+463,Sutton Common,,1425
+464,Goonhavern,,738
+465,Garsington,,1333
+466,Flamstead,,990
+467,Minehead,,11981
+468,Charsfield,,355
+469,Constantine,,819
+470,Great Paxton,,1007
+471,Daventry,,23879
+472,Lamarsh,,187
+473,Durfold Wood,,374
+474,Outwood,,443
+475,Kilmeston,,276
+476,Knapton,,364
+477,Probus,,1906
+478,Newton-with-Scales,,1544
+479,Naunton,,352
+480,Keyworth,,6733
+481,Deanland Wood Park,,623
+482,Downderry,,745
+483,Wimblington,,4239
+484,Marazion,,1294
+485,Eccles,,1670
+486,Penton Mewsey,,412
+487,Bonby,,532
+488,Deal,,30555
+489,Water Orton,,3444
+490,Tugby,,330
+491,Quainton,,913
+492,Rockland All Saints,,374
+493,Chartham Hatch,,482
+494,West Grimstead,,223
+495,Berrynarbor,,802
+496,Settrington,,316
+497,Hythe,,20201
+498,North Nibley,,444
+499,Compton Martin,,508
+500,Hutton,,560
+501,Wolvey,,845
+502,Ibstock,,5650
+503,Bucklesham,,526
+504,Halstock,,546
+505,Leigh Sinton,,766
+506,Market Deeping,,13574
+507,Horncastle,,6815
+508,Bodenham Moor,,557
+509,Featherstone (South Staffordshire),,3846
+510,High Spen,,1364
+511,Aylesbeare,,583
+512,Pucklechurch,,2364
+513,Blackthorn,,317
+514,Corton,,244
+515,Haxey,,2153
+516,Long Preston,,742
+517,Dymock,,592
+518,Alderbury,,2223
+519,Glastonbury,,8471
+520,Cuddesdon,,511
+521,Dunsfold,,317
+522,West Horsley,,1276
+523,Little Dunmow,,2190
+524,Handcross,,1027
+525,Witham,,25353
+526,Stoneleigh,,341
+527,Pitchcombe,,232
+528,Fittleworth,,681
+529,East Barkwith,,373
+530,Littlebourne,,1529
+531,Gaddesby,,381
+532,Lode,,704
+533,East Halton,,626
+534,Skellingthorpe,,3359
+535,Tintinhull,,902
+536,Alvington,,506
+537,Comberton,,2346
+538,Bishop's Itchington,,1940
+539,West Pennard,,670
+540,Goathland,,265
+541,Ashley (East Cambridgeshire),,749
+542,Hepscott,,417
+543,Horndon on the Hill,,1596
+544,Barrington (South Cambridgeshire),,993
+545,Stickford,,497
+546,North Scarle,,640
+547,Watlington (South Oxfordshire),,2459
+548,Holmes Chapel,,5605
+549,Minstead,,326
+550,Barrow upon Humber,,2820
+551,Whaley Bridge,,5140
+552,Tallington,,497
+553,Milford on Sea,,4348
+554,Chatburn,,1102
+555,Swardeston,,619
+556,Wrangle,,887
+557,Tewin,,864
+558,Cley next the Sea,,437
+559,Finningham,,480
+560,Allington,,586
+561,Micklefield,,930
+562,Sherburn Hill,,1202
+563,Oakley (Aylesbury Vale),,1007
+564,Sutton-on-the-Forest,,539
+565,Gerrards Cross,,20633
+566,Small Dole,,796
+567,Kingsand,,647
+568,Hemswell Cliff,,677
+569,Ipplepen,,2143
+570,Duxford Airfield,,676
+571,Ulverston,,11356
+572,Chapeltown,,23056
+573,Olveston,,1015
+574,Walkington,,1769
+575,Abinger Hammer,,257
+576,Barrowden,,506
+577,Darite,,326
+578,Houghton Conquest,,1311
+579,Maxey,,708
+580,Barton (South Cambridgeshire),,846
+581,Upper Saxondale,,923
+582,Creaton,,503
+583,Mousehole,,697
+584,Frieth,,571
+585,Winteringham,,1000
+586,Cleeve Prior,,561
+587,Hornsea,,8432
+588,Full Sutton,,1072
+589,Wem,,5870
+590,Horham,,305
+591,White-le-Head,,1271
+592,Hathersage,,2018
+593,Tolleshunt D'Arcy,,825
+594,Silsoe,,1791
+595,Loughborough,,59932
+596,Burcot,,361
+597,West Camel,,459
+598,Pensilva,,1663
+599,Cardington,,288
+600,Great Easton (Uttlesford),,365
+601,Hadham Cross,,1207
+602,Skipsea,,693
+603,Graveley,,289
+604,Great Livermere,,226
+605,Earl Soham,,455
+606,Crow Hill Housing Estate,,1033
+607,Woolfardisworthy,,783
+608,Nash,,417
+609,Plumpton,,341
+610,Holme Hale,,494
+611,Great Bedwyn,,1175
+612,Thurgarton,,440
+613,Clifton upon Teme,,695
+614,Eastoft,,431
+615,Ulcombe,,575
+616,Somerby,,548
+617,Himley,,462
+618,Geldeston,,397
+619,Cocklake,,419
+620,Meopham (North),,3112
+621,Fence,,1459
+622,Great Easton (Harborough),,671
+623,Helpston,,981
+624,Morley St Botolph,,282
+625,Glinton,,1740
+626,Maghull,,26997
+627,Marsh Green,,332
+628,Bramhope,,3382
+629,Weeting,,1839
+630,Claypole,,1382
+631,Southport,,91703
+632,Redhill (North Somerset),,308
+633,Wilmcote,,1092
+634,Weedon,,275
+635,Holtby,,166
+636,South Creake,,516
+637,Church Brampton,,289
+638,Buckden,,2677
+639,Monxton,,530
+640,Barton-under-Needwood,,3796
+641,Calver,,1127
+642,Guilden Morden,,986
+643,Thornbury,,11687
+644,Hose,,580
+645,Shipton (Cotswold),,365
+646,Heybridge Basin,,760
+647,Scarcroft,,1194
+648,Stoney Stanton,,3793
+649,Hampton Magna,,1725
+650,Ewshot,,635
+651,Tuddenham,,423
+652,Oxhill,,305
+653,Barroway Drove,,391
+654,Street,,12911
+655,Shobdon,,656
+656,West Dean,,252
+657,Thropton,,458
+658,Caunton,,483
+659,Ditchling,,1476
+660,Middleton-on-the-Wolds,,825
+661,Hallow,,1219
+662,Emberton,,315
+663,Church Lench,,311
+664,Bishop Sutton,,1193
+665,Great Brickhill,,817
+666,Levens,,843
+667,Barwick in Elmet,,2509
+668,Mary Tavy,,840
+669,Mickletown,,2679
+670,Hambleton (Selby),,1859
+671,Wroxton,,326
+672,Hibaldstow,,1974
+673,Earby,,4538
+674,Patmore Heath,,324
+675,Alresford,,2009
+676,Trimdon Colliery,,2004
+677,Utkinton,,382
+678,Whitwell (Isle of Wight),,619
+679,Sinnington,,287
+680,Bishop's Waltham,,6275
+681,Bildeston,,1054
+682,Steventon,,1485
+683,Upper Dicker,,551
+684,Weston Turville,,2115
+685,Cold Norton,,1099
+686,Bordesley,,282
+687,Newchurch,,380
+688,Fleggburgh (Burgh St Margaret),,754
+689,Greywell,,237
+690,Frome,,26203
+691,Walliswood,,354
+692,Cantley,,504
+693,Ketton,,1926
+694,Blagdon,,1001
+695,Bagshot,,5430
+696,Redbourne,,400
+697,Holywell (Central Bedfordshire),,636
+698,East Grimstead,,311
+699,Silver End,,3861
+700,Gallowstree Common,,421
+701,Bayford,,466
+702,Sherburn (Ryedale),,830
+703,Pelynt,,763
+704,Thornham,,496
+705,Waltham on the Wolds,,836
+706,Stedham,,544
+707,South Zeal,,912
+708,Ross-on-Wye,,10582
+709,Lower Broadheath,,1406
+710,Storrington,,8618
+711,Hailey,,474
+712,Hundon,,757
+713,Littlethorpe,,346
+714,Bleadon,,900
+715,Weeton,,527
+716,Caston,,443
+717,Upper Dean,,418
+718,Oakthorpe,,623
+719,Delabole,,1647
+720,Timberland,,578
+721,Eastington,,1108
+722,Taddington,,457
+723,East Stour,,573
+724,East Brent,,628
+725,Bottisham,,2199
+726,Doveridge,,1622
+727,Great Lumley,,3684
+728,Badgers Mount,,656
+729,Luxulyan,,388
+730,Alnwick,,8116
+731,Bubwith,,954
+732,Owslebury,,818
+733,Exton (Rutland),,607
+734,Sutton St Nicholas,,925
+735,Homer,,401
+736,Sellindge,,759
+737,Denshaw,,543
+738,Scotter,,2865
+739,Billinge,,5896
+740,Walcott,,566
+741,Dipley,,177
+742,Delamere,,277
+743,Cressage,,707
+744,Detling,,658
+745,Colaton Raleigh,,363
+746,Red Lodge,,3834
+747,Ashton Keynes,,1400
+748,Cargreen,,224
+749,Marshland St James,,853
+750,Tealby,,593
+751,Northchapel,,622
+752,Holbrook,,1090
+753,Hailsham,,19977
+754,Hadstock,,332
+755,Oving,,478
+756,Widdrington Station,,2545
+757,Thorpe-le-Soken,,1394
+758,Covenham St Mary,,327
+759,Church Stretton,,3698
+760,Richmond,,8413
+761,Lenham,,2197
+762,Loddon,,3552
+763,Leire,,587
+764,Cheddar,,5199
+765,Longstock,,292
+766,Oakley (Basingstoke and Deane),,5086
+767,Chelmondiston,,938
+768,Nunton,,229
+769,Lechlade-on-Thames,,2507
+770,Palestine,,283
+771,Hindolveston,,598
+772,Alrewas,,2852
+773,Scholes,,2266
+774,Mablethorpe,,12531
+775,Eardiston,,324
+776,Worminghall,,534
+777,Thorrington (East),,773
+778,Tadmarton,,541
+779,Horton Kirby,,1241
+780,Newton Solney,,659
+781,Black Moor,,278
+782,Swanton Abbott,,565
+783,Leafield,,945
+784,Lutterworth,,9907
+785,Langley Vale,,1470
+786,Trevone,,359
+787,Long Marston (Stratford-on-Avon),,436
+788,Rainford Junction,,993
+789,Croxdale,,505
+790,Sawston,,7275
+791,Burneside,,1017
+792,Leek Wootton,,1017
+793,Norton (Mid Suffolk),,575
+794,Sidmouth,,12569
+795,Tattenhall,,1950
+796,Yoxall,,1638
+797,Rippingale,,929
+798,Lugwardine,,1913
+799,Bishop's Tawton,,782
+800,Stathern,,728
+801,Whiteway,,449
+802,Doddington,,439
+803,Swineshead,,2197
+804,Nafferton,,2433
+805,Middleham,,825
+806,Sheepy Magna,,781
+807,Fewcott,,751
+808,Flushing,,722
+809,Emley,,1497
+810,Mellor Brook,,2467
+811,Medomsley,,1283
+812,Dunster,,408
+813,Epping,,10289
+814,Barford (Warwick),,1336
+815,Haslingfield,,1507
+816,West Lulworth,,332
+817,Harbury,,2148
+818,Misterton,,1862
+819,Weston (Cheshire East),,847
+820,Brookland,,479
+821,Winterborne Stickland,,653
+822,Souldern,,370
+823,Lindholme,,2131
+824,Rufford Country Park,,290
+825,Cheriton Bishop,,652
+826,Great Snoring,,143
+827,Trimdon,,2958
+828,Torpoint,,7717
+829,Ewen,,257
+830,Barford St Martin,,548
+831,Bilsthorpe,,3514
+832,Buckhorn Weston,,356
+833,Glatton,,308
+834,Featherstone Prison,,1136
+835,Royal Naval Air Station Yeovilton,,1226
+836,Pett,,390
+837,Hilton (South Derbyshire),,7714
+838,Elmley Castle,,568
+839,Hildenborough,,575
+840,Pulham Market,,722
+841,Burghfield Common,,5932
+842,Tittensor,,629
+843,Great Crakehall,,677
+844,Petrockstowe,,426
+845,Watersfield,,344
+846,Lavendon,,1303
+847,Newton St Faith,,485
+848,Buckingham,,12890
+849,Nacton,,414
+850,Netley,,6338
+851,Badingham,,220
+852,Catfield,,699
+853,Halton Holegate,,475
+854,Heathfield (Teignbridge),,1832
+855,Brackley,,13018
+856,Stratford St Mary,,701
+857,Ulrome,,239
+858,Blewbury,,1581
+859,South Heath,,825
+860,Bigrigg,,706
+861,Bomere Heath,,1254
+862,Chilthorne Domer,,574
+863,Thornton,,991
+864,Reighton,,407
+865,Ivybridge,,11851
+866,Barrow (Ribble Valley),,646
+867,Lazonby,,787
+868,Merriott,,1979
+869,Tilton on the Hill,,371
+870,Walpole St Peter,,1441
+871,Lower Kingswood,,1760
+872,Walton-on-Trent,,872
+873,Great Bentley,,1545
+874,Biddulph Moor,,1640
+875,Cuddington (Aylesbury Vale),,569
+876,Bagworth,,1472
+877,Marske-by-the-Sea,,8282
+878,Tilshead,,358
+879,Bradwell (Derbyshire Dales),,1416
+880,Hampton Bishop,,339
+881,Burstwick,,1924
+882,Denmead,,6107
+883,Paddock Wood,,7840
+884,Normanton on Trent,,345
+885,Ulnes Walton,,262
+886,Grundisburgh,,1375
+887,Findern,,1669
+888,Kirkby-le-Soken,,1387
+889,Garforth,,14838
+890,Chitterne,,307
+891,Turnditch,,301
+892,Ticehurst,,1705
+893,Coombe Bissett,,450
+894,Shurdington,,1798
+895,Steeple Bumpstead,,1432
+896,Clarborough,,1281
+897,Kirkby Stephen,,1522
+898,Frosterley,,636
+899,Nether Kellet,,663
+900,Skirlaugh,,1473
+901,Debden,,328
+902,Thorpeness,,231
+903,Cottesmore Airfield,,995
+904,Marshfield (South Gloucestershire),,1441
+905,Kirmington,,365
+906,Kniveton,,392
+907,Kelbrook,,678
+908,Fenny Compton,,808
+909,Flexford,,1598
+910,Knebworth,,4155
+911,Honingham,,358
+912,Thorverton,,674
+913,South Kilworth,,513
+914,Goodleigh,,450
+915,Tickhill,,4992
+916,Compton (West Berkshire),,1571
+917,Moulton Chapel,,1050
+918,Cropthorne,,619
+919,Little Milton,,486
+920,Northallerton,,16832
+921,Easington (Redcar and Cleveland),,923
+922,Barking,,446
+923,Hare Green,,664
+924,Tenterden,,7118
+925,Borrowby,,386
+926,Steep,,849
+927,Rufford,,1420
+928,Chittlehampton,,239
+929,Ackleton,,307
+930,Dunton,,696
+931,Woodgreen,,489
+932,Upton Snodsbury,,385
+933,Market Warsop,,9018
+934,Bix,,263
+935,Edgmond,,1080
+936,Culmstock,,554
+937,Quinton,,204
+938,Stithians,,1463
+939,Elmstead Market,,1646
+940,High Ham,,398
+941,West Haddon,,1718
+942,Escrick,,944
+943,Goodworth Clatford,,573
+944,Dishforth,,382
+945,Linton-on-Ouse,,1008
+946,Crapstone,,667
+947,Egmanton,,286
+948,Wyre Piddle,,617
+949,Gosfield,,1140
+950,Harlington,,2297
+951,Langho,,2015
+952,Clyst St Mary,,849
+953,Methley,,1184
+954,Severn Beach,,2182
+955,Castle Acre,,848
+956,Cotton End,,838
+957,Chalgrove,,2830
+958,Barham,,1114
+959,Coleford (Mendip),,2151
+960,Nettleham,,3437
+961,Litlington,,877
+962,Kingsdown (Dover),,1729
+963,The Thorne,,509
+964,Manton,,359
+965,Watton at Stone,,2338
+966,Nettleton,,685
+967,Tadcaster,,6480
+968,Long Ashton,,5254
+969,Hope (High Peak),,864
+970,Bruton,,2984
+971,Burghclere Common,,322
+972,Longwick,,1143
+973,Buriton,,507
+974,Snape (Suffolk Coastal),,295
+975,Epworth,,4279
+976,Withern,,380
+977,Warboys,,3825
+978,Hayle,,8210
+979,Bramfield,,487
+980,Betsham,,409
+981,Ashton Hayes,,936
+982,Seend Cleeve,,593
+983,Stannington,,427
+984,Dalston,,1285
+985,Little Paxton,,3244
+986,South Milford,,1995
+987,Beaminster,,2957
+988,Rolvenden,,691
+989,Conisbrough,,15934
+990,Wool,,2724
+991,Sutton Benger,,1045
+992,Nantwich,,17226
+993,Brabourne Lees,,1463
+994,Skeffling,,149
+995,Ingham (West Lindsey),,912
+996,Heckfield Green,,613
+997,Capel-le-Ferne,,1386
+998,Meden Vale,,2228
+999,Hovingham,,362
+1000,Clifton (Eden),,497
+1001,Grindleton,,435
+1002,Loders,,276
+1003,Beare Green,,455
+1004,Howden,,4142
+1005,Child Okeford,,1114
+1006,Goodmanham,,244
+1007,Marchington,,615
+1008,St Agnes,,2860
+1009,Painswick,,1762
+1010,Mevagissey,,2117
+1011,Brampford Speke,,419
+1012,Charlton-on-Otmoor,,449
+1013,Magham Down,,283
+1014,Messingham,,3496
+1015,Slinfold,,1147
+1016,Great Witley,,560
+1017,Wiswell,,321
+1018,Sutton upon Derwent,,594
+1019,Blackwater,,616
+1020,Nomansland,,1128
+1021,Northgate,,651
+1022,Market Drayton,,11773
+1023,Cheswardine,,716
+1024,Cawood,,1409
+1025,West Keal,,327
+1026,Bradenham,,387
+1027,Hapton,,1979
+1028,Pyrton,,227
+1029,Backbarrow,,512
+1030,Occold,,519
+1031,Crockham Hill,,291
+1032,Over,,2862
+1033,Warnham,,1193
+1034,Gaydon,,446
+1035,Wacton,,302
+1036,Green Hammerton,,675
+1037,Portishead,,23699
+1038,South Newton,,462
+1039,Barnby,,928
+1040,Alne,,569
+1041,Upper Broughton,,327
+1042,Pewsey,,3634
+1043,Rock (Horsham),,265
+1044,Braunston,,1513
+1045,Weir,,1251
+1046,Little London,,361
+1047,Watlington (King's Lynn and West Norfolk),,2455
+1048,Crofton,,5258
+1049,Corfe Castle,,1355
+1050,Wotton-under-Edge,,5627
+1051,Chelworth Lower Green,,197
+1052,Surlingham,,542
+1053,Crudwell,,630
+1054,Stebbing,,923
+1055,Hambleton (Wyre),,2247
+1056,Trent,,317
+1057,Sibsey,,1464
+1058,Ebrington,,304
+1059,Pateley Bridge,,1432
+1060,Ramsey Mereside,,686
+1061,Ashley (Kettering),,224
+1062,Marple,,18241
+1063,Thurleigh,,694
+1064,Southwell,,6757
+1065,Dawlish,,11312
+1066,Dronfield,,21124
+1067,Frettenham,,592
+1068,Wootton Bassett,,11265
+1069,Newton (Rushcliffe),,391
+1070,Cotherstone,,594
+1071,Hawkinge,,8002
+1072,East Worldham,,354
+1073,Evercreech,,1845
+1074,Swaton,,201
+1075,Weston under Penyard,,670
+1076,Syresham,,711
+1077,Paulerspury,,644
+1078,Down Ampney,,644
+1079,Askham Bryan,,564
+1080,Beckingham,,1098
+1081,Burnham Market,,877
+1082,Finedon,,4309
+1083,Kingston (North Dorset),,614
+1084,Coniston,,641
+1085,Lower Common,,388
+1086,Hockwold cum Wilton,,1195
+1087,Halam,,426
+1088,Edgcott,,988
+1089,Coney Weston,,394
+1090,Storth,,978
+1091,Bescar,,571
+1092,Duddon,,655
+1093,Feckenham,,364
+1094,Holloway,,508
+1095,Shiptonthorpe,,503
+1096,Radway,,238
+1097,Alfriston,,829
+1098,Kingston (South Cambridgeshire),,238
+1099,Peterchurch,,732
+1100,Peasedown St John,,6269
+1101,Folksworth,,881
+1102,Sherburn (County Durham),,3140
+1103,Plaxtol,,606
+1104,Ebchester,,871
+1105,Stone (Stroud),,469
+1106,New Waltham,,5613
+1107,Five Ashes,,507
+1108,Great Ouseburn,,598
+1109,Abbotskerswell,,1267
+1110,Seamer (Hambleton),,303
+1111,Fiskerton (West Lindsey),,1209
+1112,Swinford,,586
+1113,Thornton-le-Dale,,1759
+1114,Swimbridge,,669
+1115,Dinnington (Rotherham),,19860
+1116,Billesdon,,901
+1117,Stansted Mountfitchet,,6669
+1118,Brasted,,844
+1119,Barnwell,,369
+1120,Woodplumpton,,688
+1121,Priors Hardwick,,172
+1122,Wychbold,,1366
+1123,Arlecdon,,757
+1124,Balsall Common,,7039
+1125,Lound,,471
+1126,Hightown,,2063
+1127,Bayston Hill,,5079
+1128,Hatch Beauchamp,,317
+1129,Broughton (Preston),,1487
+1130,Birch Green,,859
+1131,Rowney Green,,289
+1132,High Beach,,275
+1133,Fremington,,4310
+1134,Stowbridge,,386
+1135,Windmill Hill,,641
+1136,Thorp Arch,,1505
+1137,Hinton St George,,442
+1138,Shillingstone,,1170
+1139,Butterwick,,1302
+1140,Bedfield Long Green,,324
+1141,Whittington (Lichfield),,2063
+1142,Badby,,632
+1143,North Hayling,,439
+1144,Cromwell,,232
+1145,North Cowton,,503
+1146,All Stretton,,308
+1147,Lustleigh,,285
+1148,Shripney,,345
+1149,Queen Camel,,574
+1150,Westhead,,795
+1151,Beetley,,964
+1152,Eyam,,969
+1153,Embsay,,1679
+1154,Cheddleton,,2947
+1155,Caldbeck,,311
+1156,Bishop's Tachbrook,,1787
+1157,Upton (Newark and Sherwood),,425
+1158,Northampton (South Northamptonshire),,4404
+1159,Somerford Keynes,,479
+1160,Norley,,634
+1161,Acaster Malbis,,280
+1162,Stalmine,,1087
+1163,Whitchurch (Aylesbury Vale),,932
+1164,Upton Cheyney,,450
+1165,Tytherleigh,,254
+1166,Denham Green,,2939
+1167,Arlington,,627
+1168,Hoveton,,3089
+1169,High Legh,,1145
+1170,Hargrave,,241
+1171,Crews Hill,,566
+1172,Poulton,,408
+1173,Swan Green,,415
+1174,Steeple,,490
+1175,Stokeinteignhead,,354
+1176,Woodnewton,,450
+1177,Smallfield,,3769
+1178,Weedon Bec,,2706
+1179,Bulkington,,285
+1180,Oakley (Bedford),,2493
+1181,Woodham Mortimer,,641
+1182,Rookery Hill,,987
+1183,Bothel,,483
+1184,Irchester,,4419
+1185,Lacey Green,,1147
+1186,Little Staughton,,440
+1187,Blackford,,736
+1188,Amotherby,,399
+1189,Blakedown,,1588
+1190,Colton (Lichfield),,671
+1191,Breachwood Green,,693
+1192,North Crawley,,736
+1193,Dennington,,289
+1194,Bramham,,1650
+1195,Long Hanborough,,2401
+1196,Tydd St Giles,,652
+1197,Hainford,,422
+1198,Foxton (Harborough),,478
+1199,Reepham,,2319
+1200,Faringdon,,7121
+1201,Ashton (Cornwall),,559
+1202,Medburn,,121
+1203,Lea,,553
+1204,Marton (West Lindsey),,747
+1205,Thorner,,1408
+1206,Lewknor,,322
+1207,Strete,,474
+1208,West Wittering,,875
+1209,Graffham,,516
+1210,Upwood,,390
+1211,Hornick,,324
+1212,Weaverham,,6087
+1213,Garton-on-the-Wolds,,348
+1214,Howden-le-Wear,,1535
+1215,Glapthorn,,271
+1216,Preston (Dover),,674
+1217,Carleton-in-Craven,,1118
+1218,Priors Marston,,579
+1219,Langley Park,,4545
+1220,Temple Sowerby,,528
+1221,Penwood,,610
+1222,Hayton (Carlisle),,598
+1223,Stanwick,,1942
+1224,Merrybent,,490
+1225,North Petherton,,3142
+1226,Middlezoy,,725
+1227,West Quantoxhead,,343
+1228,Hunston,,1257
+1229,Happisburgh,,380
+1230,Ilminster,,5808
+1231,Ferryhill,,9805
+1232,Buxton (Broadland),,1316
+1233,Chandler's Cross,,330
+1234,Gisburn,,521
+1235,North Molton,,721
+1236,Bethersden,,876
+1237,Crowlas,,941
+1238,Kirk Merrington,,799
+1239,Monk Fryston,,1728
+1240,Little Eversden,,600
+1241,Rodmell,,527
+1242,Middle Rasen,,1174
+1243,Dinnington (Newcastle upon Tyne),,1483
+1244,Broadwindsor,,558
+1245,Raunds,,8641
+1246,Lerryn,,308
+1247,Bleasby,,824
+1248,East Grafton,,348
+1249,Tow Law,,2138
+1250,Sandiway,,4430
+1251,Writtle,,4840
+1252,Kennford,,987
+1253,Uckinghall,,303
+1254,Greysouthen,,366
+1255,Long Crendon,,2335
+1256,Rowde,,1223
+1257,Cannock Wood,,912
+1258,Heapham,,102
+1259,St Erme,,1208
+1260,Latton,,548
+1261,Halstead,,11906
+1262,Newtown (Telford and Wrekin),,824
+1263,Minley,,223
+1264,Icklingham,,423
+1265,Newport (Isle of Wight),,24884
+1266,South Nutfield,,1922
+1267,Brewood,,2614
+1268,Stillington (Stockton-on-Tees),,1210
+1269,Fordham (East Cambridgeshire),,2712
+1270,Winterborne Zelston,,203
+1271,Thornborough,,641
+1272,Acle,,2317
+1273,Rye Harbour,,448
+1274,Knighton (South Hams),,1666
+1275,Oare,,266
+1276,Beckley (South Oxfordshire),,438
+1277,Shotteswell,,221
+1278,Great Glen,,2977
+1279,Durweston,,398
+1280,Greylees,,1126
+1281,Filkins,,434
+1282,Frittenden,,267
+1283,Great Offley,,748
+1284,Charlton Down,,1431
+1285,Canon's Town,,538
+1286,Ingham (St. Edmundsbury),,451
+1287,Gristhorpe,,397
+1288,Woodhall Spa,,4331
+1289,Bramley,,4233
+1290,Whipsnade,,279
+1291,Beckermet,,704
+1292,Morton (Broadland),,223
+1293,Burton Agnes,,270
+1294,Little Downham,,1562
+1295,Repton,,2629
+1296,Crowland,,4211
+1297,Sturminster Marshall,,1490
+1298,Tarrant Monkton,,123
+1299,Raydon,,210
+1300,Streatley,,559
+1301,East Hoathly,,893
+1302,Reed,,310
+1303,Coveney,,424
+1304,Hexton,,123
+1305,Kemble,,779
+1306,Rodney Stoke,,269
+1307,St Briavels,,921
+1308,West Charleton,,504
+1309,Combs,,374
+1310,Papplewick,,369
+1311,Stokenchurch,,4056
+1312,Boreham,,3244
+1313,Christchurch,,833
+1314,Seaton Ross,,565
+1315,Pirton,,1274
+1316,Gosberton,,1764
+1317,South Wingfield,,1088
+1318,Fuller's Moor,,211
+1319,Burton Salmon,,416
+1320,Ponteland,,10135
+1321,Great Staughton,,896
+1322,Great Urswick,,281
+1323,Silverstone,,1907
+1324,Braybrooke,,378
+1325,Great Hormead,,412
+1326,Wing,,2589
+1327,Thornton-in-Craven,,431
+1328,Woburn,,933
+1329,Halford,,341
+1330,Riccall,,2216
+1331,Findon,,1886
+1332,Debenham,,2210
+1333,Aston Rowant,,287
+1334,Wylam,,1412
+1335,Tideswell,,1647
+1336,Tetney,,1526
+1337,Measham,,5209
+1338,Nether Wallop,,294
+1339,Westerham,,3303
+1340,Ipstones,,881
+1341,Titchmarsh,,598
+1342,Charvil,,3042
+1343,Worrall,,1245
+1344,Hoylandswaine,,814
+1345,Bubbenhall,,655
+1346,Greatford,,268
+1347,Cherhill,,572
+1348,Little Walsingham,,613
+1349,Brownhills West,,2169
+1350,Charlwood,,972
+1351,Yaxham,,394
+1352,St James South Elmham,,205
+1353,Sudbrooke,,1788
+1354,Gorran Haven,,893
+1355,Langwith,,2955
+1356,Rampton (Bassetlaw),,571
+1357,Fairford,,3236
+1358,Zeal Monachorum,,413
+1359,Cleobury Mortimer,,2711
+1360,Newbold Verdon,,2850
+1361,Stalham,,3971
+1362,Helperby,,831
+1363,Langwathby,,643
+1364,Stretton-on-Dunsmore,,1159
+1365,Baddesley Ensor,,3318
+1366,Bardney,,1655
+1367,Sidbury,,457
+1368,Ramsey St Mary's,,907
+1369,Ravenstone,,1623
+1370,Chinley,,1614
+1371,Oakham,,10922
+1372,Clapham (Arun),,275
+1373,Thompson,,343
+1374,Badminton,,271
+1375,Hale,,1841
+1376,Leyhill Prison,,625
+1377,Wethersfield Airfield,,431
+1378,Sapcote,,2442
+1379,Clayworth,,419
+1380,Maiden Bradley,,331
+1381,East Ilsley,,538
+1382,Rockbourne,,167
+1383,Youlgreave,,1018
+1384,Norwell,,490
+1385,Standford Hill Prison,,1653
+1386,Barlow,,753
+1387,Oscroft,,419
+1388,East Bergholt,,2252
+1389,Lytchett Matravers,,3315
+1390,Brotton,,5394
+1391,Osmington,,227
+1392,Westwood,,1162
+1393,Brockham,,2583
+1394,Upavon Army Camp,,410
+1395,Edgworth,,2321
+1396,Okehampton,,7647
+1397,Biddestone,,498
+1398,Bowling Green,,189
+1399,Great Wakering,,5400
+1400,Bicknoller,,371
+1401,Blyton,,1162
+1402,Beyton,,713
+1403,Acomb,,1106
+1404,Wimbotsham,,664
+1405,Great Bourton,,308
+1406,Bainton,,290
+1407,Widmerpool,,339
+1408,Aylmerton,,222
+1409,Clehonger,,1070
+1410,Oakhanger,,293
+1411,Teston,,637
+1412,Culverstone Green,,4001
+1413,Martin (New Forest),,413
+1414,Clitheroe,,14765
+1415,Inkpen,,283
+1416,Carbrooke,,567
+1417,Whaplode Drove,,535
+1418,Inkford,,303
+1419,Alderminster,,243
+1420,Helsby,,5166
+1421,Snettisham,,2570
+1422,Southminster,,4025
+1423,Halsall,,242
+1424,Burnham Overy Staithe,,134
+1425,Stadhampton,,702
+1426,Crowle (North Lincolnshire),,3928
+1427,Lowca,,888
+1428,Petersfield,,14974
+1429,Plaistow,,395
+1430,Higher Boscaswell,,668
+1431,Middle Wallop Airfield,,1116
+1432,Louth,,16419
+1433,Pillerton Priors,,294
+1434,Burniston,,1523
+1435,Martin (North Kesteven),,684
+1436,East Haddon,,643
+1437,Langham (North Norfolk),,372
+1438,Brill,,1141
+1439,Abbeytown,,819
+1440,Westfield (Rother),,1533
+1441,Gurney Slade,,604
+1442,Rye,,4773
+1443,Ashington (Northumberland),,27670
+1444,Crowfield,,361
+1445,Hockley Heath,,1604
+1446,Chalkhouse Green,,215
+1447,Westham,,2085
+1448,Hoddlesden,,1239
+1449,Tingewick,,1093
+1450,Thorrington (West),,485
+1451,Wix,,494
+1452,Henton,,501
+1453,Whitchurch (Basingstoke and Deane),,4676
+1454,Shouldham,,605
+1455,Moulton Seas End,,634
+1456,Swithland,,217
+1457,Brasted Chart,,246
+1458,Blakesley,,508
+1459,Newmarket,,20384
+1460,Reedham,,1207
+1461,Broughton (North Lincolnshire),,4677
+1462,Woolacombe,,840
+1463,South Moreton,,420
+1464,Barnburgh,,1924
+1465,Stretton-on-Fosse,,439
+1466,Rattlesden,,320
+1467,Beenham,,770
+1468,Lubenham,,781
+1469,Bradninch,,1881
+1470,Tuddenham St Martin,,353
+1471,Ashburton,,3346
+1472,Whittlesford,,1536
+1473,Culcheth,,6708
+1474,Speen,,637
+1475,Chesterton,,850
+1476,Peldon,,559
+1477,Horton-cum-Studley,,455
+1478,Stoke St Mary,,421
+1479,Heswall,,29789
+1480,Leigh (West Dorset),,480
+1481,Appleton Roebuck,,792
+1482,Harmer Hill,,299
+1483,Shotley,,831
+1484,Axbridge,,2057
+1485,Constantine Bay,,225
+1486,Mears Ashby,,473
+1487,Willington (Bedford),,751
+1488,Finchingfield,,711
+1489,Sheerness,,11938
+1490,North Duffield,,1317
+1491,Driffield,,13080
+1492,Norleywood,,342
+1493,Tenbury Wells,,3849
+1494,Hanley Swan,,627
+1495,Tibberton (Wychavon),,598
+1496,Martin Hussingtree,,241
+1497,Old Leake,,1242
+1498,Corby Glen,,1017
+1499,Loxwood,,956
+1500,Llangrove,,442
+1501,Potter Heigham,,829
+1502,Retford,,22023
+1503,North Waltham,,870
+1504,Bottom o' th' Moor,,808
+1505,Balcombe,,1424
+1506,Houghton (Huntingdonshire),,1391
+1507,Arlingham,,459
+1508,Rusper,,647
+1509,Shorwell,,433
+1510,Eltisley,,401
+1511,Swinderby,,491
+1512,Highley,,3133
+1513,Layer-de-la-Haye,,1656
+1514,Wollaston,,3491
+1515,Horley,,336
+1516,Radcliffe on Trent,,7510
+1517,Knowle,,1511
+1518,Ruskington,,5637
+1519,Glazebury,,1068
+1520,Thurlaston,,807
+1521,Patrington,,1501
+1522,Locking,,1742
+1523,Stogumber,,414
+1524,Arnside,,2334
+1525,North Somercotes,,1732
+1526,Christian Malford,,540
+1527,Otley,,676
+1528,Roydon,,1582
+1529,Fownhope,,779
+1530,Gargrave,,1755
+1531,Felsham,,448
+1532,Melbourne (South Derbyshire),,4843
+1533,Penny Bridge,,488
+1534,Woodbury,,1605
+1535,Wigton,,5831
+1536,Bromham (Wiltshire),,1080
+1537,Welland,,903
+1538,Ryall,,846
+1539,Castle Hedingham,,1063
+1540,Hessett,,464
+1541,Burbage,,1772
+1542,Monkton Farleigh,,460
+1543,Leominster,,10938
+1544,Bratton,,1248
+1545,Harwell,,1998
+1546,Oxenpill,,828
+1547,Blackmore End,,846
+1548,Whaddon,,533
+1549,Huby (Harrogate),,756
+1550,Weybourne,,543
+1551,Twyford (Winchester),,1412
+1552,Alburgh,,410
+1553,Tuxford,,2649
+1554,Castle Bytham,,492
+1555,Bamford,,859
+1556,High Littleton,,1639
+1557,Dickleburgh,,1096
+1558,Doddinghurst Common,,141
+1559,Praze-an-Beeble,,1352
+1560,Woodford,,1461
+1561,Wickhamford,,747
+1562,Uffington (Vale of White Horse),,783
+1563,Wick (South Gloucestershire),,1989
+1564,Yorkley,,2629
+1565,Great Clifton,,600
+1566,RAF Wyton,,1383
+1567,Mollington (Cheshire West and Chester),,626
+1568,Ram Lane,,141
+1569,Coleshill (Chiltern),,409
+1570,Sandhurst (Tewkesbury),,469
+1571,Sixpenny Handley,,906
+1572,St Martin's,,2471
+1573,Claybrooke Magna,,616
+1574,Mosterton,,604
+1575,Freeland,,1560
+1576,Hill Ridware,,857
+1577,Gayton (King's Lynn and West Norfolk),,1321
+1578,Stallingborough,,1073
+1579,Sturminster Newton,,3501
+1580,Hayfield,,1940
+1581,Old Newton,,828
+1582,Tackley,,877
+1583,Wybunbury,,854
+1584,Cerne Abbas,,784
+1585,Wicken Green Village,,771
+1586,Wootton Courtenay,,264
+1587,Tilbrook,,370
+1588,Claverley,,549
+1589,Moulton (South Holland),,1527
+1590,Ellerton,,388
+1591,Muston,,339
+1592,Pilton,,646
+1593,Walsham Le Willows,,1213
+1594,Norton Lindsey,,326
+1595,Kirton End,,373
+1596,Upton Grey,,449
+1597,North Newbald,,1115
+1598,South Croxton,,261
+1599,Moresby Parks,,1288
+1600,Mattishall,,2315
+1601,Helpringham,,828
+1602,Bodmin,,14614
+1603,Michelmersh,,881
+1604,Wilbarston,,753
+1605,Alpington,,650
+1606,Tunstall,,293
+1607,Caister-on-Sea,,8901
+1608,Mere Brow,,494
+1609,Ramsey Forty Foot,,596
+1610,Little Totham,,702
+1611,Widdington,,504
+1612,Monks Eleigh,,505
+1613,Weston (Stafford),,965
+1614,Gislingham,,669
+1615,Stannington Station,,333
+1616,Tarrant Keyneston,,310
+1617,Allerston,,302
+1618,Great Green,,286
+1619,Costock,,337
+1620,Scotton (West Lindsey),,642
+1621,Great Sampford,,586
+1622,Corpusty,,505
+1623,Torksey Lock,,516
+1624,Farrington Gurney,,901
+1625,Buckingham Park,,1748
+1626,Cranwell,,1372
+1627,Somersham (Huntingdonshire),,3524
+1628,Sutton Veny,,734
+1629,Skelton (York),,1549
+1630,Ball Hill,,457
+1631,Slaley,,711
+1632,Ashby cum Fenby,,249
+1633,Swaffham Prior,,841
+1634,Bagnall,,425
+1635,Woodsetts,,1746
+1636,All Cannings,,649
+1637,Longstanton,,2294
+1638,Caxton,,572
+1639,Stoke-by-Nayland,,400
+1640,Wortham,,389
+1641,Milverton,,1112
+1642,Cornhill on Tweed,,347
+1643,Devizes,,18064
+1644,Yarpole,,285
+1645,Blisworth,,1591
+1646,Easton on the Hill,,1015
+1647,Colne Engaine,,1008
+1648,Enstone,,849
+1649,Winslow,,4407
+1650,Wilburton,,1013
+1651,Hunton,,414
+1652,Bromley Green,,342
+1653,Lingdale,,1423
+1654,Darenth,,2481
+1655,Bucknell (Shropshire),,717
+1656,Keinton Mandeville,,1068
+1657,Pannal,,2219
+1658,Ellington (Huntingdonshire),,585
+1659,Trefonen,,777
+1660,Everton (New Forest),,1635
+1661,Orford,,713
+1662,Welford,,1043
+1663,St Merryn,,599
+1664,Lapford,,867
+1665,Burghfield,,355
+1666,Worthen,,311
+1667,Sandy Cross,,272
+1668,Great Ayton,,4518
+1669,Stretham,,1831
+1670,Cuckfield,,3500
+1671,Flimwell,,1100
+1672,Cononley,,975
+1673,Upper Tankersley,,395
+1674,Winchmore Hill,,627
+1675,Endmoor,,661
+1676,Little Harrowden,,892
+1677,Failand,,691
+1678,Croston,,2917
+1679,Rawcliffe,,1542
+1680,Freethorpe,,995
+1681,Stewkley,,1840
+1682,Leedstown,,267
+1683,Hoveringham,,359
+1684,Cotgrave,,7203
+1685,Embleton,,412
+1686,Lea Valley,,611
+1687,Braunston-in-Rutland,,502
+1688,Champneys College,,532
+1689,Grafty Green,,476
+1690,Cottingham,,1320
+1691,Rockland St Mary,,810
+1692,Harmston,,709
+1693,Ulleskelf,,650
+1694,Wingate,,5134
+1695,Sampford Peverell,,1302
+1696,Pakenham,,592
+1697,Great Addington,,327
+1698,Kirkby Lonsdale,,1843
+1699,Castle Rising,,216
+1700,Great Kimble,,698
+1701,Oakridge Lynch,,280
+1702,Elland,,15625
+1703,Grampound,,537
+1704,Cullingworth,,2596
+1705,Potterspury,,1453
+1706,Connor Downs,,1202
+1707,Orwell,,1035
+1708,Chelston,,442
+1709,Bishop's Stortford,,37838
+1710,Bowerchalke,,379
+1711,Toll Bar,,1226
+1712,Walkeringham,,652
+1713,Kenilworth,,22413
+1714,Much Wenlock,,2211
+1715,Chardstock,,284
+1716,East Drayton,,252
+1717,Tockwith,,1457
+1718,Apperknowle,,288
+1719,Hartwell,,1875
+1720,Burham,,1195
+1721,Leconfield,,2127
+1722,Wellow (Newark and Sherwood),,470
+1723,Digby,,621
+1724,Scorton,,1012
+1725,Haslington,,4855
+1726,North Mymms,,274
+1727,Bearley,,724
+1728,Germoe,,175
+1729,Unstone Green,,993
+1730,Aust,,226
+1731,Hungerford,,5100
+1732,Stonesfield,,1527
+1733,Godolphin Cross,,710
+1734,Shilbottle,,1834
+1735,Swavesey,,2463
+1736,Barningham,,956
+1737,Countesthorpe,,6377
+1738,St Keverne,,939
+1739,Ravensmoor,,291
+1740,Kilmington,,830
+1741,Denton (South Northamptonshire),,739
+1742,Fulford,,650
+1743,Burton Lazars,,423
+1744,Elder Street,,851
+1745,Hoby,,269
+1746,Rooks Bridge,,389
+1747,Shebbear,,707
+1748,Easington (County Durham),,7193
+1749,Hempnall Green,,330
+1750,Wood Street Village,,1619
+1751,Corston (Bath and North East Somerset),,494
+1752,Studland,,299
+1753,Collingbourne Ducis,,957
+1754,Bishop Burton,,696
+1755,Shackleford,,253
+1756,Downe,,327
+1757,New Romney,,9674
+1758,Bishop Middleham,,1151
+1759,Thorpe Audlin,,660
+1760,Withington (County of Herefordshire),,1131
+1761,Guilsborough,,692
+1762,Old Dalby,,355
+1763,Toy's Hill,,339
+1764,Highworth,,7886
+1765,Bolney,,591
+1766,Oldhill Wood,,141
+1767,Wrays,,307
+1768,Freckenham,,344
+1769,Sedgefield,,4456
+1770,Grainthorpe,,563
+1771,Hook Norton,,1919
+1772,Etchinghill,,598
+1773,"Dunstan Lane, nr Burton",,153
+1774,Malborough,,819
+1775,Corse,,1178
+1776,Sandford,,641
+1777,Bean,,1508
+1778,Ockley,,595
+1779,Rock (Cornwall),,1203
+1780,Broughton (Kettering),,2208
+1781,Meonstoke,,833
+1782,Cuffley,,4282
+1783,Letty Green,,316
+1784,Griston,,1540
+1785,Gedney Dyke,,320
+1786,Ince Blundell,,516
+1787,Henley-In-Arden,,2846
+1788,Brogborough,,302
+1789,Stalbridge,,2396
+1790,Wrentham,,830
+1791,Wendens Ambo,,473
+1792,Bredon,,1936
+1793,Cornforth,,2501
+1794,Welford-on-Avon,,1420
+1795,Coffinswell,,241
+1796,Dorstone,,401
+1797,Bourn,,669
+1798,Shere,,670
+1799,Great Haywood,,1844
+1800,Kineton,,2014
+1801,Abbotsley,,446
+1802,St Germans,,493
+1803,Fairfield Park,,2682
+1804,Colden Common,,3419
+1805,Washingborough,,6463
+1806,Fyfield,,796
+1807,Charfield,,2370
+1808,Great Eversden,,241
+1809,Renishaw,,2434
+1810,Portreath,,963
+1811,Manfield,,279
+1812,Essendine,,448
+1813,Oakhill,,739
+1814,West Bank,,107
+1815,Gedney Drove End,,734
+1816,Horning,,1098
+1817,Brockenhurst,,3552
+1818,Mayland,,3724
+1819,Arnesby,,357
+1820,Menheniot,,782
+1821,Minety,,854
+1822,Nassington,,827
+1823,Bradley,,513
+1824,Rampton (South Cambridgeshire),,448
+1825,Wysall,,431
+1826,Craven Arms,,2595
+1827,Billy Row,,1354
+1828,Wistanswick,,233
+1829,Cliffe Woods,,2662
+1830,East Rainton,,1213
+1831,Bosham Hoe,,277
+1832,Meopham (South),,1245
+1833,Hartlip,,743
+1834,Worlaby,,547
+1835,Cranwell (North West),,433
+1836,Branton,,1992
+1837,Dummer,,466
+1838,Little Brickhill,,407
+1839,Ansty,,332
+1840,Burton upon Stather,,2410
+1841,Market Overton,,584
+1842,Chevington,,301
+1843,Heather,,920
+1844,Saxtead Green,,335
+1845,Cargo,,500
+1846,Romsley,,1360
+1847,Whitchurch Canonicorum,,312
+1848,South Ockendon,,19460
+1849,Axmouth,,496
+1850,Royal Hospital School,,837
+1851,Brimfield,,751
+1852,South Chailey,,1021
+1853,Sole Street,,977
+1854,Lower Hardres,,269
+1855,Furneux Pelham,,553
+1856,Rothersthorpe,,472
+1857,Ickford,,680
+1858,Upper Gravenhurst,,595
+1859,Newnham (Forest of Dean),,1085
+1860,Ettington,,1039
+1861,Bream,,3047
+1862,Tow House,,762
+1863,Kington St Michael,,704
+1864,Minsterworth,,444
+1865,Apperley,,550
+1866,Denby Dale,,3043
+1867,Defford,,571
+1868,Wylye,,412
+1869,Howle Hill,,420
+1870,Toft,,503
+1871,Sambourne,,232
+1872,Ardingly,,1250
+1873,North Frodingham,,830
+1874,Hamble-le-Rice,,4695
+1875,Eastleach Martin,,306
+1876,Halland,,369
+1877,Little Haywood,,2067
+1878,Breighton,,271
+1879,Chipping Norton,,5719
+1880,Eardisley,,550
+1881,Ancaster,,1294
+1882,Rolvenden Layne,,362
+1883,Sarratt,,918
+1884,Tyler Hill,,587
+1885,Denton (South Kesteven),,273
+1886,Barrow Hill,,336
+1887,Beeston,,566
+1888,Maidwell,,429
+1889,Grange Moor,,1126
+1890,Upper Longdon,,324
+1891,Bempton,,1040
+1892,Elswick,,1079
+1893,West Chiltington Common,,7474
+1894,New Rossington,,13537
+1895,Kingston near Lewes,,831
+1896,Stourton,,541
+1897,Countess,,301
+1898,Stoke Hammond,,875
+1899,Seagrave,,546
+1900,Swillington,,3088
+1901,Coxheath,,4082
+1902,Tipton St John,,644
+1903,Lympstone,,1763
+1904,Mawsley Village,,2320
+1905,Holywell Green,,3178
+1906,Cockshutt,,787
+1907,Erpingham,,378
+1908,Milton Malsor,,761
+1909,Corston (Wiltshire),,275
+1910,Standlake,,1149
+1911,Garvestone,,332
+1912,Belton (Great Yarmouth),,4520
+1913,Kemerton,,379
+1914,Meldreth,,1783
+1915,Tollerton (Hambleton),,1026
+1916,Timsbury,,2504
+1917,Ixworth,,2365
+1918,Purton,,3554
+1919,Christow,,820
+1920,Moretonhampstead,,1339
+1921,Ashover,,659
+1922,Chilton (Vale of White Horse),,894
+1923,Boughton Lees,,395
+1924,Birdingbury,,362
+1925,Croft (Warrington),,1492
+1926,Puttenham,,601
+1927,Stokenham,,362
+1928,Wheaton Aston,,1965
+1929,Chrishall,,322
+1930,Long Lawford,,3007
+1931,Wrawby,,1469
+1932,Great Ryburgh,,694
+1933,Hatherleigh,,1518
+1934,Culham,,453
+1935,Thornwood Common,,969
+1936,Stoke Row,,651
+1937,Epperstone,,589
+1938,Brightlingsea,,8076
+1939,Ridgmont,,411
+1940,Cropston,,1197
+1941,Mumby,,447
+1942,Ashwellthorpe,,454
+1943,West Butterwick,,795
+1944,Hinton St Mary,,240
+1945,Stone Hill,,392
+1946,Wighton,,222
+1947,Chaldon,,678
+1948,Clun,,680
+1949,Cassington,,750
+1950,Ebberston,,459
+1951,Capenhurst,,380
+1952,St Mary Bourne,,671
+1953,Medbourne,,473
+1954,Maple Cross,,2427
+1955,Wilcott,,228
+1956,Stanford-le-Hope,,28725
+1957,Rookley,,638
+1958,Newton (Fenland),,310
+1959,Claverdon,,848
+1960,Yeovil,,45784
+1961,Bolton,,435
+1962,Hatton,,2020
+1963,Swainby,,597
+1964,North Baddesley,,6823
+1965,Brinkley,,391
+1966,Worlington,,526
+1967,Mundesley,,2758
+1968,Marston Moretaine,,3850
+1969,Easton Royal,,253
+1970,"Pudsey Hall Lane, nr Rochford",,401
+1971,Harrietsham,,1442
+1972,Semington,,786
+1973,Somersham (Mid Suffolk),,733
+1974,Brantham,,2344
+1975,Morchard Bishop,,1078
+1976,Binfield Heath,,709
+1977,Harpole,,1344
+1978,Dodford,,236
+1979,Wisborough Green,,843
+1980,Amesbury,,10116
+1981,Baltonsborough,,523
+1982,Bassingbourn,,2481
+1983,Seghill,,2990
+1984,Wrea Green,,1373
+1985,"Ferriby High Road, nr North Ferriby",,263
+1986,Braithwell,,804
+1987,Hawkshaw,,363
+1988,Scampton Airfield,,1145
+1989,Pebworth,,808
+1990,North Greetwell,,515
+1991,Crook,,9498
+1992,Nawton,,798
+1993,Kingston Lisle,,225
+1994,Lyminge,,1948
+1995,Walpole Highway,,701
+1996,East Meon,,871
+1997,Lambourn,,3071
+1998,Ruan Minor,,558
+1999,Napton on the Hill,,898
+2000,Holmesfield,,753
+2001,Whatstandwell,,270
+2002,Longrock,,570
+2003,Bentley (Babergh),,518
+2004,Lower Down,,329
+2005,Podington,,435
+2006,East Hanningfield,,977
+2007,Easton (Suffolk Coastal),,331
+2008,Shipston-on-Stour,,5038
+2009,Mid Lavant,,1349
+2010,Drayton Parslow,,614
+2011,Long Sutton (Hart),,234
+2012,Alston,,1105
+2013,West Bretton,,459
+2014,Uley,,998
+2015,Eynsford,,2791
+2016,Abbots Leigh,,641
+2017,Barcombe Cross,,741
+2018,Mattersey,,466
+2019,Wangford,,466
+2020,Waddingham,,601
+2021,West Bradford,,548
+2022,Woodhouse Eaves,,1568
+2023,Kingfisher Court,,550
+2024,Great Somerford,,593
+2025,Soberton Heath,,324
+2026,Gotherington,,995
+2027,Oulton,,621
+2028,Kelfield,,497
+2029,Flockton,,1368
+2030,East Harling,,2142
+2031,Aylesham,,3793
+2032,Newton (Bolsover),,3164
+2033,Stockton,,1347
+2034,Babraham,,276
+2035,Mendlesham,,884
+2036,Eydon,,422
+2037,Granborough,,545
+2038,Cornholme,,1690
+2039,Maldon,,21462
+2040,Woodhouse,,215
+2041,Fowlmere,,1206
+2042,Istead Rise,,3437
+2043,Bilsborrow,,632
+2044,Huggate,,342
+2045,Bampton (Mid Devon),,1260
+2046,Glasshouses,,526
+2047,Nayland,,938
+2048,Peasmarsh (Guildford),,528
+2049,North Country,,773
+2050,Westhope,,266
+2051,Sudbury,,22213
+2052,Brandon (County Durham),,9566
+2053,Middle Barton,,1767
+2054,Yatton Keynell,,825
+2055,Weston (South Holland),,934
+2056,Workhouse End,,339
+2057,Walgrave,,868
+2058,Downgate,,286
+2059,Ormskirk,,24073
+2060,Sutton St James,,953
+2061,West Horndon,,1537
+2062,Rickling Green,,587
+2063,Longtown,,2050
+2064,Fawley,,258
+2065,Wrotham Heath,,241
+2066,Deddington,,1594
+2067,Barkston Ash,,370
+2068,Coldwaltham,,597
+2069,South Wonston,,2196
+2070,Moulton (Forest Heath),,1033
+2071,Boxford,,996
+2072,Blyth (Northumberland),,37339
+2073,Norton St Philip,,556
+2074,Ardleigh,,912
+2075,Sparsholt,,417
+2076,Great Cheverell,,475
+2077,Tibberton (Forest of Dean),,565
+2078,Laughton,,410
+2079,Newbold-on-Stour,,517
+2080,Four Throws,,451
+2081,Branston,,3852
+2082,Sandwich Bay Estate,,358
+2083,Holbeach,,7914
+2084,Duxford,,2099
+2085,Faldingworth,,400
+2086,Stow cum Quy,,544
+2087,Higher Wheelton,,658
+2088,Coates (Fenland),,2117
+2089,Dodleston,,715
+2090,Haydon Bridge,,1557
+2091,Martham,,3405
+2092,Hodnet,,292
+2093,Cann Common,,270
+2094,East End,,216
+2095,Helmdon,,761
+2096,Brigham,,756
+2097,Clipston,,643
+2098,Great Ponton,,379
+2099,South Grove,,199
+2100,Shap,,1264
+2101,Burford,,1184
+2102,Sherston,,1449
+2103,East Horsley,,5866
+2104,Icklesham,,941
+2105,Soulbury,,294
+2106,Ticknall,,642
+2107,Christ's Hospital,,1382
+2108,Charlton (Wychavon),,592
+2109,Callow End,,779
+2110,Burton,,541
+2111,Bradford-on-Tone,,622
+2112,Gander's Green,,178
+2113,North Lopham,,623
+2114,Heywood,,452
+2115,Alconbury Weston,,800
+2116,Diseworth,,636
+2117,Barlaston,,1979
+2118,St Helens,,1213
+2119,Horsleys Green,,825
+2120,St Neot,,304
+2121,Gretton (Corby),,1285
+2122,Codford St Peter,,870
+2123,Burwell,,6309
+2124,Longhope,,1092
+2125,Tremar,,653
+2126,East Chinnock,,479
+2127,Acton Trussell,,786
+2128,Orcheston,,339
+2129,Kirkby Malzeard,,887
+2130,Black Notley,,1988
+2131,Nailstone,,514
+2132,Corscombe,,445
+2133,Wootton (North Lincolnshire),,475
+2134,Ringstead,,1461
+2135,Yealmpton,,1677
+2136,Mareham le Fen,,944
+2137,Compton End,,406
+2138,Eton Wick,,2029
+2139,Darlington,,92363
+2140,Eastrington,,1147
+2141,Kessingland,,4327
+2142,Lawns Wood,,361
+2143,Stoke Fleming,,803
+2144,Bramdean,,266
+2145,Bere Ferrers,,446
+2146,Drinkstone Green,,548
+2147,Witnesham,,309
+2148,Stanton Harcourt,,618
+2149,Worth Matravers,,275
+2150,Hopton on Sea,,2626
+2151,Fort Halstead,,386
+2152,Whitminster,,881
+2153,Crowle (Wychavon),,1081
+2154,Dundry,,269
+2155,Gayton (South Northamptonshire),,544
+2156,Kelloe,,1502
+2157,Wardington,,602
+2158,Axminster,,5761
+2159,Looe,,5112
+2160,Long Sutton (South Somerset),,464
+2161,Horringer,,780
+2162,Southwater,,8692
+2163,Raymond's Hill,,768
+2164,Audlem,,1658
+2165,Ash (South Somerset),,626
+2166,St Mabyn,,277
+2167,Clifford's Mesne,,373
+2168,Burwash,,1317
+2169,Tockington,,404
+2170,Cranfield,,5369
+2171,Pytchley,,489
+2172,Culford,,578
+2173,Shoreham,,800
+2174,Norton Canes,,7479
+2175,Walesby (West Lindsey),,249
+2176,Chipperfield (Three Rivers),,292
+2177,Ouston,,379
+2178,Newquay,,20189
+2179,Burton-in-Kendal,,1349
+2180,Hemsworth,,9246
+2181,"Plaw Hatch Lane, nr Sharpthorne",,357
+2182,Dunton Bassett,,759
+2183,Higham,,778
+2184,Clare,,2028
+2185,Gazeley,,686
+2186,Yetminster,,1105
+2187,Thorney Island,,1183
+2188,Huntspill,,1133
+2189,Lightwater,,6791
+2190,Warkworth,,1346
+2191,Linton,,4525
+2192,Larkhill,,2358
+2193,High Pittington,,1175
+2194,Mickleton (Cotswold),,1676
+2195,Terrington,,337
+2196,Owermoigne,,334
+2197,Bewdley,,8571
+2198,Southery,,1161
+2199,Roughton,,571
+2200,Sawtry,,5252
+2201,Sparkford,,460
+2202,Upper Cumberworth,,673
+2203,Sabden,,1422
+2204,Welton (Daventry),,608
+2205,Reedness,,339
+2206,Newton (Babergh),,495
+2207,Cookley,,1666
+2208,North Cheriton,,208
+2209,Kirkby-in-Furness,,554
+2210,Millom,,5980
+2211,Pitsford,,671
+2212,Foxton (South Cambridgeshire),,1232
+2213,Catcott,,903
+2214,Wookey,,810
+2215,Lower Dicker,,405
+2216,Chieveley,,987
+2217,Cocking,,420
+2218,Exminster,,3368
+2219,Pluckley Thorne,,669
+2220,Newborough (City of Peterborough),,1306
+2221,Lockington,,374
+2222,Tolleshunt Knights,,1030
+2223,Gilberdyke,,3430
+2224,Denholme,,2715
+2225,Assington,,402
+2226,Carlton (Hinckley and Bosworth),,305
+2227,Thorpe on the Hill,,431
+2228,Gainford,,1133
+2229,Great Massingham,,902
+2230,Low Etherley,,1929
+2231,Tintagel,,1028
+2232,Gowdall,,356
+2233,Nether Stowey,,1373
+2234,Litcham,,439
+2235,Crantock,,801
+2236,Fairlands,,1412
+2237,Crawley (Winchester),,296
+2238,Osbournby,,398
+2239,Porlock,,1213
+2240,Brandesburton,,1291
+2241,Lackford,,255
+2242,Chilton Polden,,698
+2243,Bicker,,727
+2244,Lower Stanton St Quintin,,627
+2245,Seething,,365
+2246,Thornhill,,915
+2247,Denbury,,686
+2248,Brampton (Carlisle),,4229
+2249,Wiveliscombe,,2178
+2250,Essendon,,580
+2251,North Thoresby,,1068
+2252,Thirsk,,9953
+2253,Allonby,,444
+2254,Westleton,,349
+2255,Huntingdon,,23937
+2256,Thorney,,1745
+2257,Hopton,,653
+2258,Evenley,,571
+2259,Little Hallingbury,,1352
+2260,Great Waldingfield,,1256
+2261,North Coates Airfield,,469
+2262,Peasmarsh (Rother),,1054
+2263,Gretton (Tewkesbury),,443
+2264,Oldbury-on-Severn,,347
+2265,Darley,,783
+2266,Anwick,,392
+2267,Camelford,,2335
+2268,Dry Drayton,,643
+2269,Shapwick,,536
+2270,Broadwell (Cotswold),,355
+2271,Blandford Camp,,2205
+2272,Aldford,,272
+2273,Dagnall,,358
+2274,Great Houghton (Northampton),,642
+2275,Newton (South Cambridgeshire),,378
+2276,Cogenhoe,,1436
+2277,Warmington (Stratford-on-Avon),,304
+2278,Great Limber,,271
+2279,Sydling St Nicholas,,414
+2280,Southfields,,1118
+2281,Thorpe Willoughby,,2725
+2282,Wickwar,,1717
+2283,Shirebrook,,10885
+2284,Whiteparish,,1130
+2285,Upper Lambourn,,381
+2286,Rotherwick,,564
+2287,Bramshall,,656
+2288,Chattenden,,972
+2289,Belford,,1258
+2290,Blackdown,,129
+2291,Akeley,,514
+2292,Eggborough,,1952
+2293,Scarcliffe,,442
+2294,South Newington,,285
+2295,Whissendine,,1253
+2296,Ingoldsby,,284
+2297,East Bridgford,,1814
+2298,Bishops Lydeard,,2040
+2299,Clifton (Derbyshire Dales),,297
+2300,Saughall,,2569
+2301,Cowling,,1350
+2302,Lidgate,,241
+2303,Easingwold,,4358
+2304,Prees Higher Heath,,1163
+2305,Pimperne,,1109
+2306,Great Haseley,,511
+2307,Lynton,,1157
+2308,Knowles Hill,,508
+2309,Allendale Town,,709
+2310,Blagdon Hill,,505
+2311,North Coker,,749
+2312,Gorefield,,977
+2313,Kensworth,,1455
+2314,Elsham,,400
+2315,East Winch,,779
+2316,Scole,,1028
+2317,Newton-on-Ouse,,599
+2318,Upton (Vale of White Horse),,421
+2319,Fillongley,,695
+2320,Lower Green,,286
+2321,Bagby,,593
+2322,Market Rasen,,4773
+2323,Musbury,,543
+2324,Wisbech St Mary,,977
+2325,Dolton,,687
+2326,Leven,,2433
+2327,Framlingham,,3086
+2328,Hales,,648
+2329,Shelfanger,,378
+2330,Ufford (Suffolk Coastal),,556
+2331,Saltfleet,,543
+2332,Catherine-de-Barnes,,613
+2333,Kelvedon Hatch,,2400
+2334,Bellingham,,1070
+2335,Old Sarum,,987
+2336,Havenstreet,,432
+2337,Weston (Newark and Sherwood),,393
+2338,Cliff End,,244
+2339,Kegworth,,3601
+2340,Stockbridge,,757
+2341,Sedgeford,,613
+2342,Aldbrough,,1269
+2343,Silkstone Common,,1389
+2344,Thruxton Aerodrome,,650
+2345,Doddinghurst,,4435
+2346,Long Stratton,,4434
+2347,Lidlington,,1185
+2348,Rackheath,,1628
+2349,Four Lanes,,1416
+2350,Berkeley,,2034
+2351,Carlton (Selby),,1934
+2352,Childrey,,582
+2353,Arkesden,,366
+2354,Kingston Bagpuize,,2349
+2355,Charlton (South Northamptonshire),,528
+2356,Odiham Airfield,,1949
+2357,Easter Compton,,327
+2358,Westwoodside,,2050
+2359,Eastry,,2492
+2360,Beckington,,849
+2361,Spratton,,1150
+2362,Low Bentham,,688
+2363,Dickens Heath,,3992
+2364,Walesby (Newark and Sherwood),,1266
+2365,Sherborne,,9523
+2366,Myddle,,349
+2367,Broomedge,,392
+2368,Darrington,,1182
+2369,Ombersley,,623
+2370,Bridge,,1576
+2371,Ulceby,,1584
+2372,Ringmer,,3165
+2373,Etwall,,2572
+2374,Coates (Cotswold),,507
+2375,Whitchurch Hill,,644
+2376,Wilstead,,2177
+2377,Barrow upon Trent,,558
+2378,Croyde,,693
+2379,Middleton (Derbyshire Dales),,775
+2380,Long Marston (Harrogate),,635
+2381,Lelant,,1056
+2382,Silsden,,7912
+2383,Burston,,568
+2384,Ansley,,854
+2385,Leyburn,,2183
+2386,Onehouse,,877
+2387,Hollym,,339
+2388,Fishburn,,2588
+2389,North Leigh,,1552
+2390,Wistow (Huntingdonshire),,522
+2391,Halwill Junction,,598
+2392,Henstridge,,1530
+2393,Weston-sub-Edge,,431
+2394,Greens Norton,,1384
+2395,Meppershall,,1745
+2396,Dane End,,593
+2397,Stoke Holy Cross,,917
+2398,Woodbeck,,568
+2399,Kedington,,1849
+2400,Quenington,,603
+2401,Porthleven,,3059
+2402,Sharpstone Street,,448
+2403,Langham (Rutland),,1371
+2404,Wattisfield,,475
+2405,Newbold,,777
+2406,Tetsworth,,693
+2407,Bitton,,492
+2408,Ribchester,,888
+2409,Dinton (Aylesbury Vale),,253
+2410,Thriplow,,488
+2411,Clifton (Fylde),,894
+2412,Upper Seagry,,285
+2413,Creech St Michael,,1769
+2414,Brafield-on-the-Green,,666
+2415,Sutton cum Lound,,673
+2416,Necton,,1798
+2417,New Marske,,3271
+2418,Hollesley,,583
+2419,Waddesdon,,1797
+2420,Addingham,,3730
+2421,Copplestone,,1253
+2422,Troon,,1487
+2423,Gringley on the Hill,,699
+2424,Carlton-le-Moorland,,565
+2425,Fairburn,,819
+2426,Glaisdale,,635
+2427,Stanley (Erewash),,770
+2428,Wistow (Selby),,1333
+2429,Flyford Flavell,,254
+2430,Willington (County Durham),,6633
+2431,South Molton,,5108
+2432,Holmwood,,1094
+2433,Killinghall,,1057
+2434,Bramcote,,833
+2435,Tolpuddle,,452
+2436,High Park Corner,,261
+2437,Grendon,,544
+2438,Shardlow,,637
+2439,Long Load,,332
+2440,Ashbocking,,356
+2441,Wilsford,,400
+2442,Eagle,,793
+2443,Minsterley,,1532
+2444,Honiton,,11483
+2445,Low Worsall,,279
+2446,Coton,,910
+2447,Marsden,,3889
+2448,Winford (North Somerset),,1165
+2449,Esh Winning,,3666
+2450,Little Gaddesden,,627
+2451,Southrepps,,537
+2452,Playing Place,,803
+2453,Stanhoe,,289
+2454,North Weald Bassett,,4477
+2455,Gawcott,,778
+2456,Nettlesworth,,1093
+2457,Kentisbeare,,597
+2458,Tiddington,,683
+2459,Durham Tees Valley International Airport,,302
+2460,Little Thetford,,792
+2461,Low Bradley,,1244
+2462,Polruan,,614
+2463,Sutton Scotney,,858
+2464,Wickham Market,,2156
+2465,Maisemore,,458
+2466,Dinton (Wiltshire),,696
+2467,Eastbury,,276
+2468,Chippenham (Wiltshire),,35800
+2469,Milnthorpe,,2199
+2470,Spaldwick,,631
+2471,Charminster,,1366
+2472,Gillingham (North Dorset),,11278
+2473,Redbourn,,5113
+2474,Stanion,,848
+2475,Swindon (South Staffordshire),,1001
+2476,Spittlegate,,225
+2477,Witham St Hughs,,2104
+2478,Modbury,,1372
+2479,Brancaster,,430
+2480,Widemouth Bay,,331
+2481,Sedgeberrow,,845
+2482,Iron Acton,,516
+2483,Great Shefford,,937
+2484,Ditton Priors,,821
+2485,St Newlyn East,,896
+2486,Eaton Bray,,3912
+2487,Woodmansey,,756
+2488,Charlton Marshall,,1026
+2489,Laughterton,,426
+2490,Stradbroke,,1089
+2491,Stokesley,,4757
+2492,Bitchet Green,,307
+2493,Bretherton,,437
+2494,Northwold,,736
+2495,Netherseal,,694
+2496,Kirby Misperton,,370
+2497,Lindale,,579
+2498,Grendon Underwood,,637
+2499,South Witham,,1533
+2500,Flexbury,,2211
+2501,Wethersfield,,691
+2502,Amberley,,586
+2503,West Mersea,,7057
+2504,Hanwood,,1090
+2505,Lavenham,,1413
+2506,Roxton,,348
+2507,Ambleside,,2529
+2508,Rimpton,,235
+2509,Tring,,11929
+2510,Guisborough,,16979
+2511,Farnsfield,,2566
+2512,Combwich,,693
+2513,Longframlington,,864
+2514,Utterby,,293
+2515,Great Gidding,,363
+2516,Elham,,911
+2517,Willoughby (Rugby),,398
+2518,Hamsterley Mill,,309
+2519,Luckington,,630
+2520,Turvey,,940
+2521,Longborough,,471
+2522,Dove Holes,,1113
+2523,Farnborough (Stratford-on-Avon),,265
+2524,Bishampton,,675
+2525,Great Barton,,1600
+2526,Olney,,6477
+2527,New Alresford,,5431
+2528,Wilberfoss,,1866
+2529,Longhoughton,,1383
+2530,St Columb Major,,3672
+2531,Peopleton,,585
+2532,Chearsley,,539
+2533,Tatworth,,2259
+2534,Week St Mary,,709
+2535,Mepal,,982
+2536,Toynton All Saints,,443
+2537,Sheriffhales,,361
+2538,Marchwood,,6141
+2539,Kingsdown (Wiltshire),,269
+2540,Rudheath Woods,,218
+2541,Croxton,,261
+2542,Kilcot,,273
+2543,Belchford,,255
+2544,Long Itchington,,1683
+2545,Shotley Gate,,1511
+2546,High Ercall,,686
+2547,Condover,,721
+2548,Castleside,,4881
+2549,Marsh Baldon,,310
+2550,North Elmham,,1124
+2551,Cookshill,,334
+2552,Rugeley,,24033
+2553,Hellifield,,1426
+2554,Milborne St Andrew,,1062
+2555,Woodborough (Gedling),,1659
+2556,Coven,,2694
+2557,Poughill,,712
+2558,Etchingham,,405
+2559,Keelby,,2092
+2560,Saffron Walden,,15210
+2561,Wolsingham,,2503
+2562,Cutnall Green,,488
+2563,Draycott,,1057
+2564,Shadoxhurst,,1287
+2565,Blackfordby,,865
+2566,Bawdeswell,,828
+2567,Snape (Hambleton),,410
+2568,Bletchingdon,,617
+2569,Sharow,,556
+2570,Bourton-on-the-Water,,3296
+2571,Tregony,,768
+2572,Hinstock,,861
+2573,Haynes,,940
+2574,Hathern,,1866
+2575,East Boldre,,616
+2576,Stamfordham,,347
+2577,Odcombe,,759
+2578,Wroot,,455
+2579,Finmere,,466
+2580,Kirdford,,745
+2581,Loddiswell,,777
+2582,Wittersham,,776
+2583,Waldringfield,,464
+2584,Kingsclere,,3164
+2585,Clifton Hampden,,301
+2586,Shenington,,425
+2587,Bucknell (Cherwell),,260
+2588,Gotham,,1563
+2589,Fincham,,496
+2590,Inner Hope,,249
+2591,Wouldham,,1253
+2592,Henley,,573
+2593,Salhouse,,987
+2594,Wootton (West Oxfordshire),,569
+2595,Westbury (Aylesbury Vale),,447
+2596,Mawnan Smith,,865
+2597,Westcott,,2528
+2598,Badwell Ash,,770
+2599,Naseby,,687
+2600,Wellington (County of Herefordshire),,1005
+2601,Rempstone,,367
+2602,Norham,,579
+2603,Knutsford,,13191
+2604,North Muskham,,985
+2605,Snainton,,754
+2606,Shepley,,5444
+2607,Biggleswade,,16551
+2608,Broom,,579
+2609,Brassington,,573
+2610,Curry Rivel,,1844
+2611,Stocksfield,,2616
+2612,Hadlow,,2849
+2613,Rawcliffe Bridge,,837
+2614,Northleach,,1854
+2615,Overstrand,,1030
+2616,Hinton Waldrist,,328
+2617,Great Barrow,,578
+2618,Colkirk,,588
+2619,Longworth,,566
+2620,Twyning,,881
+2621,Fotherby,,482
+2622,Ripon,,16363
+2623,Southwick (Wiltshire),,1754
+2624,Aldermaston Wharf,,940
+2625,Ramsey (Wiltshire),,1989
+2626,Littledean,,952
+2627,Blindley Heath,,1123
+2628,Carlton (Bedford),,874
+2629,Kellington,,991
+2630,Appleton Thorn,,1324
+2631,South Cockerington,,245
+2632,Islip,,652
+2633,Crow Hill,,602
+2634,Aldington,,988
+2635,Selsey,,10550
+2636,Hempstead,,451
+2637,Bishopthorpe,,3237
+2638,Cawston,,1172
+2639,Clapton in Gordano,,348
+2640,Cockfield,,1531
+2641,Bromham (Bedford),,4670
+2642,Calvert,,1265
+2643,Hugh town,,1097
+2644,Kingstone (East Staffordshire),,629
+2645,High Shincliffe,,1141
+2646,Willoughton,,341
+2647,Sadberge,,691
+2648,Elsworth,,566
+2649,South Darenth,,4688
+2650,Trunch,,909
+2651,Ilfracombe,,11184
+2652,Stoney Stratton,,311
+2653,Great Houghton (Barnsley),,2475
+2654,Kirkby Mallory,,383
+2655,Aldreth,,281
+2656,Hullavington,,880
+2657,Theydon Bois,,3829
+2658,Cowfold,,1301
+2659,Hamsterley (nr Consett),,1030
+2660,Thursley,,305
+2661,Uffington (South Kesteven),,512
+2662,Polperro,,1206
+2663,Chilbolton,,862
+2664,Burgh by Sands,,596
+2665,Ford,,697
+2666,Alfold Crossways,,671
+2667,Fladbury,,641
+2668,Netherton,,2479
+2669,Wattisham Airfield,,2284
+2670,Hitcham,,774
+2671,Crouch,,511
+2672,Long Buckby,,3759
+2673,Hevingham,,967
+2674,Adisham,,645
+2675,Stow-on-the-Wold,,2042
+2676,Saltburn-by-the-Sea,,5958
+2677,Hilgay,,874
+2678,Bluntisham,,2868
+2679,Prickwillow,,354
+2680,Redgrave,,459
+2681,St Stephen,,2251
+2682,Hatfield Broad Oak,,916
+2683,Scopwick,,815
+2684,Ventnor,,5976
+2685,Silverton,,1494
+2686,Combe Martin,,2687
+2687,Newton Aycliffe,,25964
+2688,Marham Airfield,,2798
+2689,Hadston,,3570
+2690,Walberswick,,380
+2691,Guilden Sutton,,1467
+2692,Newbiggin-by-the-Sea,,6308
+2693,Sherington,,954
+2694,Whixley,,363
+2695,Felton (Northumberland),,1126
+2696,Bromyard,,4117
+2697,Dobwalls,,1418
+2698,Fritwell,,736
+2699,Elmdon,,289
+2700,Aughton,,294
+2701,Kirkby Overblow,,462
+2702,Marsworth,,741
+2703,Empingham,,880
+2704,Harby,,931
+2705,Darley Dale,,665
+2706,Brading,,1800
+2707,Croft (Blaby),,1639
+2708,Grewelthorpe,,498
+2709,Bures,,1433
+2710,Filey,,6530
+2711,Abridge,,1613
+2712,Leadenham,,410
+2713,West Coker,,1161
+2714,Madeley,,3893
+2715,Hoo St Werburgh,,6113
+2716,Kings Sutton,,2116
+2717,Gamble's Green,,342
+2718,Horton (South Northamptonshire),,362
+2719,Kirkbymoorside,,2751
+2720,Fairfield,,982
+2721,Ashford (North Devon),,267
+2722,Lowdham,,2234
+2723,Newington,,2164
+2724,Kington Magna,,389
+2725,Arlesey,,5584
+2726,Lindal in Furness,,755
+2727,South Woodham Ferrers,,16453
+2728,Earls Barton,,5387
+2729,Halvergate,,607
+2730,Wroxall,,1753
+2731,Lichfield,,32877
+2732,Saltford,,4073
+2733,Keswick (Allerdale),,4821
+2734,Milland,,326
+2735,Holsworthy,,2641
+2736,Duns Tew,,478
+2737,Credenhill,,2271
+2738,Shipton (Hambleton),,872
+2739,Cricklade,,4030
+2740,Newgate Street,,412
+2741,Lanchester,,3543
+2742,Mannings Heath,,1108
+2743,Wicklewood,,700
+2744,Calverton,,6868
+2745,Threehammer Common,,565
+2746,Didmarton,,415
+2747,Sandwich,,4599
+2748,Thurgoland,,1216
+2749,Bere Regis,,1304
+2750,Alkham,,351
+2751,Geddington,,1503
+2752,Roche,,2517
+2753,Wellow (Bath and North East Somerset),,529
+2754,Cheddington,,1634
+2755,Beachley,,764
+2756,Packington,,734
+2757,Otterton,,656
+2758,Whittingham,,280
+2759,Slapton,,182
+2760,Funtington,,352
+2761,Wreningham,,318
+2762,Hotham,,233
+2763,Willand,,3360
+2764,Blackfield,,13712
+2765,Stickney,,1127
+2766,St. Edward's Park,,787
+2767,Torton,,303
+2768,Madron,,626
+2769,Ash (Dover),,2543
+2770,Normanton-on-the-Wolds,,245
+2771,Sculthorpe,,289
+2772,Barmby on the Marsh,,372
+2773,Hawksworth,,154
+2774,Bedale,,4601
+2775,Bretforton,,1052
+2776,Bilbrough,,348
+2777,Hempnall,,962
+2778,Sheering,,891
+2779,Old Sodbury,,661
+2780,Appleby,,305
+2781,West Tytherley,,332
+2782,Castle Cary,,3232
+2783,South Kyme,,393
+2784,Brighstone,,1157
+2785,New Bolingbroke,,289
+2786,Cheselbourne,,296
+2787,Cuddington (Cheshire West and Chester),,843
+2788,Sling,,834
+2789,Dorrington (North Kesteven),,344
+2790,Braishfield,,684
+2791,Kirklevington,,809
+2792,Lamberhurst,,1147
+2793,Fortuneswell,,3381
+2794,Yaxley,,9174
+2795,Upper Tean,,3345
+2796,Ullenhall,,353
+2797,Sewards End,,511
+2798,Burtonwood,,3361
+2799,Lymm,,11608
+2800,South Cerney Army Station,,621
+2801,Horsington,,291
+2802,Orston,,454
+2803,Clophill,,2369
+2804,Pangbourne,,3802
+2805,Thurcaston,,877
+2806,Wigmore,,757
+2807,Holt (North Norfolk),,3810
+2808,Upper Broadheath,,322
+2809,South Warnborough,,454
+2810,Melbourn,,4689
+2811,Gorsley Common,,616
+2812,Tangmere,,3269
+2813,Coverack,,255
+2814,Dereham,,20651
+2815,Fringford,,602
+2816,Great Yeldham,,1844
+2817,Everton (Bassetlaw),,591
+2818,Shrewsbury,,71715
+2819,Carkeel,,317
+2820,Groombridge,,1120
+2821,Roade,,2312
+2822,Misson,,745
+2823,Garthorpe,,418
+2824,Witley,,6437
+2825,Shalfleet,,605
+2826,Barton (Richmondshire),,837
+2827,Hurworth-on-Tees,,2797
+2828,Beadnell,,408
+2829,Burghwallis,,300
+2830,North Leverton with Habblesthorpe,,1047
+2831,Haddiscoe,,375
+2832,Storrs,,323
+2833,Westoning,,2147
+2834,Ambrosden,,1662
+2835,Biddenden,,1303
+2836,Burghclere,,546
+2837,Godshill (New Forest),,436
+2838,King's Cliffe,,1202
+2839,Buckland Dinham,,381
+2840,Chiseldon,,2090
+2841,Felthorpe,,600
+2842,Inkberrow,,1552
+2843,Trimingham,,485
+2844,Newbourne,,304
+2845,Curbridge,,529
+2846,Upper Basildon,,1405
+2847,Blaxton,,841
+2848,High Kelling,,536
+2849,Frankton,,351
+2850,Ruyton-XI-Towns,,1040
+2851,Sedbergh,,2171
+2852,Newport (Telford and Wrekin),,12741
+2853,Baydon,,664
+2854,Baston,,1444
+2855,Willersey,,816
+2856,Lower Heyford,,233
+2857,Laxfield,,910
+2858,Great Barton (East),,261
+2859,Alconbury,,1569
+2860,Shudy Camps,,338
+2861,Alveley,,1578
+2862,Langtoft (South Kesteven),,2045
+2863,Great Broughton (Hambleton),,841
+2864,Heads Nook,,341
+2865,Brock Hill,,390
+2866,Marhamchurch,,658
+2867,Slindon,,289
+2868,Northwood,,270
+2869,Elford,,632
+2870,Beaconsfield,,13797
+2871,Rickinghall,,2073
+2872,Rettendon,,448
+2873,Niton,,1162
+2874,Ludham,,979
+2875,Croesowallt,,18743
+2876,Chapel-en-le-Frith,,6598
+2877,Woodborough (Wiltshire),,292
+2878,Chedburgh,,597
+2879,Stonham Aspal,,237
+2880,Woodseaves,,686
+2881,Greatworth,,708
+2882,Strangways,,204
+2883,Shimpling Street,,431
+2884,Kilham,,960
+2885,Ravensthorpe,,646
+2886,Godstone,,2564
+2887,Ridge,,289
+2888,Brook,,310
+2889,Aston (West Oxfordshire),,1109
+2890,High Halstow,,1662
+2891,Hampstead Norreys,,628
+2892,Norton (Isle of Wight),,215
+2893,Chorlton,,346
+2894,Forncett End,,1027
+2895,Hopwas,,647
+2896,Cubert,,771
+2897,Fernhill Heath,,3256
+2898,Brookenby,,665
+2899,Mickleham,,585
+2900,Appleby-in-Westmorland,,3048
+2901,Willingham,,4015
+2902,Tansley,,1197
+2903,Papworth Everard,,2880
+2904,Longridge,,7526
+2905,Ropsley,,647
+2906,Newton on Trent,,389
+2907,Sleights,,1972
+2908,South Walsham,,414
+2909,Sockbridge,,415
+2910,East Cowton,,533
+2911,Warwick Bridge,,1264
+2912,Bozeat,,2052
+2913,Hogpits Bottom,,298
+2914,Coton in the Elms,,896
+2915,Verwood,,13360
+2916,Willoughby-on-the-Wolds,,572
+2917,Alexandra Park,,658
+2918,Uppingham,,4745
+2919,Sutton Bonington,,1218
+2920,Sproatley,,1350
+2921,Little Weighton,,1015
+2922,Austwick,,463
+2923,Chapmanslade,,643
+2924,Swarland,,634
+2925,Whitchurch (Shropshire),,9710
+2926,Habrough,,631
+2927,Upavon,,474
+2928,Child's Ercall,,418
+2929,Barford St Michael,,549
+2930,Marsh Gibbon,,969
+2931,Shurlock Row,,295
+2932,Harston,,1729
+2933,Washford,,601
+2934,Great Dalby,,562
+2935,Burton Leonard,,690
+2936,Hermitage,,2157
+2937,Bugbrooke,,2692
+2938,East Knoyle,,335
+2939,Cottered,,451
+2940,Crosby,,816
+2941,East Keal,,366
+2942,Hedenham,,240
+2943,Newton Arlosh,,318
+2944,Cropwell Butler,,357
+2945,Lyddington,,366
+2946,East Harptree,,644
+2947,Stanhope,,1602
+2948,Dorney Reach,,474
+2949,Churt Lea,,229
+2950,Hanslope,,1916
+2951,Settle,,3659
+2952,Pengersick,,229
+2953,Hambridge,,250
+2954,Weston-on-Trent,,761
+2955,Charlbury,,2830
+2956,Austrey,,928
+2957,Merstone,,324
+2958,Barford (South Norfolk),,547
+2959,Folkingham,,796
+2960,Hockliffe,,823
+2961,Tidworth,,9174
+2962,Churton,,365
+2963,Redmarley D'Abitot,,366
+2964,Holt (Wiltshire),,1757
+2965,Alford,,3459
+2966,Teynham,,2687
+2967,Kintbury,,2094
+2968,Acton Burnell,,544
+2969,Bracebridge Heath,,5656
+2970,Wragby,,1768
+2971,Thorngumbald,,2973
+2972,Wymeswold,,1296
+2973,Milcombe,,613
+2974,Borden,,741
+2975,Cropwell Bishop,,1853
+2976,Uphampton,,348
+2977,Newton Longville,,1846
+2978,Newton (North Dorset),,272
+2979,Deanshanger,,3817
+2980,Harman's Cross,,363
+2981,Capel St Mary,,2734
+2982,Middleton-in-Teesdale,,934
+2983,Kirk Smeaton,,688
+2984,Hawthorn,,500
+2985,Thorndon,,648
+2986,Primrose Valley,,451
+2987,Breedon on the Hill,,686
+2988,Chacewater,,1226
+2989,Warborough,,987
+2990,Orwell Meadows Caravan Site,,343
+2991,Barton-upon-Humber,,11066
+2992,Horsley,,420
+2993,Dunham-on-the-Hill,,501
+2994,Onley,,1381
+2995,Lower Stoke,,766
+2996,Huncote,,1756
+2997,Croxton Kerrial,,530
+2998,Old Bolingbroke,,325
+2999,Silk Willoughby,,299
+3000,Upper Minety,,278
+3001,Flamborough,,1914
+3002,Sevenoaks Weald,,805
+3003,Burnopfield,,3735
+3004,Normanby-by-Spital,,790
+3005,West Deeping,,255
+3006,Aylsham,,6016
+3007,Melbourne (East Riding of Yorkshire),,793
+3008,Needingworth,,2191
+3009,Myerscough,,520
+3010,Spaxton,,321
+3011,Kingskerswell,,4703
+3012,Peasemore,,311
+3013,Nether Heyford,,1637
+3014,Badsworth,,682
+3015,Chart Sutton,,496
+3016,Georgeham,,467
+3017,Halton,,2056
+3018,East Rudham,,541
+3019,Poringland,,5132
+3020,Charlesworth,,990
+3021,Gnosall,,3869
+3022,Manningtree,,5696
+3023,Croscombe,,603
+3024,Longburton,,470
+3025,Boughton Under Blean,,2197
+3026,Gedney,,311
+3027,Keynsham,,15641
+3028,Damerham,,225
+3029,Long Bennington,,2018
+3030,Martock,,4522
+3031,Kinsham,,321
+3032,Tibberton (Telford and Wrekin),,525
+3033,Barrowby,,1952
+3034,Kinver,,4723
+3035,Feniton,,1568
+3036,Elwick,,479
+3037,Honeybourne,,1388
+3038,Upstreet,,607
+3039,Great Ellingham,,856
+3040,Kingsley (Cheshire West and Chester),,1557
+3041,Grimston,,2086
+3042,Caddington,,3112
+3043,Culgaith,,391
+3044,Fontmell Magna,,333
+3045,South Tehidy,,1093
+3046,Hinderwell,,618
+3047,Old Buckenham,,792
+3048,Point Clear,,1576
+3049,Compton Dundon,,354
+3050,Newton Tony,,381
+3051,Headcorn,,2505
+3052,Canwick,,324
+3053,Chawleigh,,642
+3054,Northend,,274
+3055,Wolverhampton Airport,,355
+3056,Cottesmore,,1067
+3057,Ilton,,727
+3058,Waddington,,1028
+3059,Glemsford,,3382
+3060,Burstall,,198
+3061,Ludford,,460
+3062,Martinstown,,486
+3063,Howsham,,459
+3064,Freiston,,348
+3065,Long Whatton,,1124
+3066,Dousland,,833
+3067,Herstmonceux,,1130
+3068,Sleaford,,17359
+3069,Clifton Campville,,634
+3070,Horsford,,4163
+3071,Ranskill,,1362
+3072,Coxhoe,,3522
+3073,West Meon,,724
+3074,Great Stukeley,,720
+3075,Barrow-in-Furness,,45865
+3076,Lodsworth,,348
+3077,Chipping,,618
+3078,Blackboys,,311
+3079,Wellesbourne,,5849
+3080,Seaton (Rutland),,250
+3081,Bosham,,2623
+3082,Houghton on the Hill,,1524
+3083,Ewerby,,509
+3084,Kingston Blount,,506
+3085,Harlaxton,,782
+3086,Albury,,574
+3087,North Kelsey,,777
+3088,Ford End,,685
+3089,South Leverton,,480
+3090,Auckley,,1434
+3091,Braithwaite,,342
+3092,Winterborne Kingston,,643
+3093,Manuden,,677
+3094,Wookey Hole,,324
+3095,Clowne,,7590
+3096,Hough,,808
+3097,Albourne,,310
+3098,Merry Lees,,142
+3099,Chatteris,,10298
+3100,Dishforth Airfield,,523
+3101,Brixham,,16693
+3102,Pitton,,510
+3103,Houghton (Test Valley),,341
+3104,Robin Hood's Bay,,457
+3105,Iden,,456
+3106,Murton (County Durham),,7413
+3107,Dittisham,,226
+3108,Bosbury,,234
+3109,Tiverton,,19544
+3110,Tarrington,,576
+3111,Potton,,4870
+3112,Stogursey,,838
+3113,West Runton,,815
+3114,Derrington,,668
+3115,Kington Langley,,841
+3116,East Challow,,769
+3117,Hornton,,328
+3118,Churchill (West Oxfordshire),,429
+3119,Kirkhamgate,,992
+3120,Lower Quinton,,1968
+3121,Hurstpierpoint,,12730
+3122,Little Melton,,897
+3123,Shalbourne,,558
+3124,Hogsthorpe,,908
+3125,Madley,,712
+3126,South Hayling,,15485
+3127,Adderbury,,2819
+3128,Belton-in-Rutland,,348
+3129,Highnam,,1707
+3130,Foulden,,430
+3131,Harleston,,4458
+3132,Norton (Arun),,313
+3133,Okeford Fitzpaine,,737
+3134,Winscombe,,4546
+3135,Horningsea,,378
+3136,Highpoint Prison,,1528
+3137,Braughing,,854
+3138,Husbands Bosworth,,1027
+3139,Burton Bradstock,,682
+3140,Scruton,,424
+3141,Bamburgh,,279
+3142,Hatfield Heath,,1717
+3143,Baslow,,1178
+3144,Allhallows-on-Sea,,1446
+3145,Cosgrove,,521
+3146,Margaretting,,527
+3147,Barrington (South Somerset),,438
+3148,Lakenheath,,4369
+3149,Flimby,,1707
+3150,Bishop's Castle,,1893
+3151,Egremont,,6222
+3152,Walton,,600
+3153,Silloth,,2906
+3154,"Cheadle Road, nr Cheddleton",,463
+3155,High Melton,,300
+3156,Wheelock Heath,,1197
+3157,Byfield,,1277
+3158,Burgh le Marsh,,2026
+3159,Sopley,,308
+3160,Ampleforth,,705
+3161,Westbury (Shropshire),,657
+3162,Swaffham,,7258
+3163,Alanbrooke Barracks,,773
+3164,Coundon,,3256
+3165,Ledbury,,8862
+3166,Letcombe Regis,,578
+3167,Holme (South Lakeland),,1375
+3168,Landkey,,1732
+3169,Earls Colne,,3862
+3170,Sennen Cove,,410
+3171,Skipton,,14623
+3172,Andoversford,,555
+3173,Ashton (South Northamptonshire),,395
+3174,University of Essex,,2388
+3175,Bradford on Avon,,9149
+3176,Hingham,,2151
+3177,Offwell,,408
+3178,Ardington,,301
+3179,Etton,,277
+3180,Fulstow,,522
+3181,Woodhurst,,379
+3182,Rothbury,,2326
+3183,Kirtlington,,988
+3184,Sproughton,,772
+3185,Woodchurch,,1074
+3186,Hascombe (North),,528
+3187,Chilmark,,525
+3188,Bilsby,,253
+3189,Weaverthorpe,,349
+3190,Fowey,,2131
+3191,Haughton,,920
+3192,Mickle Trafford,,1822
+3193,Oundle,,5735
+3194,Everdon,,356
+3195,Morcott,,321
+3196,Heath and Reach,,1346
+3197,Gamston,,246
+3198,Bisley,,936
+3199,Long Wittenham,,876
+3200,Tilstock,,809
+3201,Mere,,2686
+3202,Sherburn in Elmet,,6657
+3203,Ludlow,,10515
+3204,Worfield,,279
+3205,Thanington Without,,331
+3206,Bradford Abbas,,975
+3207,Reeth,,724
+3208,Iwade,,3087
+3209,Godshill (Isle of Wight),,1459
+3210,Thorpe Salvin,,476
+3211,Harling Road,,301
+3212,Bardwell,,643
+3213,Cotford St Luke,,2309
+3214,Risegate,,785
+3215,Bingham,,9131
+3216,Firsdown,,581
+3217,Southend,,738
+3218,Seamer (Scarborough),,2006
+3219,Lewes,,17297
+3220,Newtown Linford,,537
+3221,Kilsby,,1196
+3222,Burton Pidsea,,944
+3223,Pegswood,,3280
+3224,Kirk Ireton,,518
+3225,Barrow (St. Edmundsbury),,1677
+3226,Stanford in the Vale,,2093
+3227,Risby,,866
+3228,Thurlestone,,627
+3229,Aldeburgh,,2341
+3230,Marshchapel,,704
+3231,Newton Regis,,599
+3232,Enton Green,,271
+3233,Langley,,355
+3234,Bradfield,,1161
+3235,Mouldsworth,,327
+3236,Ratby,,4468
+3237,Aston Abbotts,,366
+3238,Benson,,5802
+3239,Gawsworth,,703
+3240,Liphook,,6480
+3241,Haxby,,11894
+3242,Panfield,,841
+3243,Potterne,,1622
+3244,Montacute,,533
+3245,Filby,,765
+3246,North Wheatley,,509
+3247,Orleton,,573
+3248,Sturton by Stow,,871
+3249,Drayton St Leonard,,267
+3250,Shaftesbury,,7314
+3251,Hickling (Rushcliffe),,369
+3252,Litchborough,,321
+3253,Elkesley,,822
+3254,Charing,,1841
+3255,Bungay,,5127
+3256,Wadworth,,1137
+3257,Totternhoe,,982
+3258,Swynnerton,,484
+3259,Whittington (Shropshire),,1481
+3260,Benington,,608
+3261,Brookville,,333
+3262,Walkern,,1541
+3263,Pathfinder Village,,497
+3264,Fressingfield,,790
+3265,Bickershaw,,826
+3266,Ashbury,,506
+3267,Frithville,,288
+3268,Lyonshall,,521
+3269,Narborough,,1094
+3270,Banham,,1159
+3271,Skidby,,1132
+3272,Cladswell,,546
+3273,Chilton Foliat,,363
+3274,Quintrell Downs,,1001
+3275,Wendlebury,,421
+3276,Lenwade,,496
+3277,Grasby,,480
+3278,Hilton (Huntingdonshire),,1052
+3279,Derry Hill,,950
+3280,Hopwood,,993
+3281,Ripe,,216
+3282,King's Thorn,,826
+3283,Newent,,4322
+3284,Marham,,733
+3285,Danehill,,219
+3286,Thursby,,846
+3287,Well Hill,,255
+3288,Chetnole,,344
+3289,Ogbourne St George,,495
+3290,Temple Herdewyke,,766
+3291,Calne,,17274
+3292,St Olaves,,282
+3293,Ecton,,466
+3294,King's Hill,,7459
+3295,Fifield,,569
+3296,Cobham (Elmbridge),,17273
+3297,Aylburton,,711
+3298,Upton Scudamore,,295
+3299,Dulverton,,1052
+3300,Barkisland,,1004
+3301,Latchingdon,,1182
+3302,Lund,,308
+3303,Hinderclay,,326
+3304,North Kilworth,,597
+3305,Beccles,,13868
+3306,Spetisbury,,555
+3307,Castleton (Scarborough),,552
+3308,Draycott in the Clay,,250
+3309,Great Waltham,,847
+3310,Hunmanby,,3132
+3311,Therfield,,320
+3312,Goldsborough,,469
+3313,Methwold,,914
+3314,Nether Compton,,328
+3315,Chagford,,1020
+3316,Asfordby,,2446
+3317,Legbourne,,644
+3318,Cawthorne,,893
+3319,Holme Lacy,,466
+3320,Whittington Barracks,,331
+3321,Aston-on-Trent,,2160
+3322,Bowburn,,3884
+3323,Beckley (Rother),,706
+3324,Mytholmroyd,,3949
+3325,Soberton,,326
+3326,Knowbury,,318
+3327,Higham Park,,647
+3328,Netherbury,,343
+3329,Tiptree,,9182
+3330,Croucheston,,462
+3331,North Cadbury,,638
+3332,Newton Poppleford,,1715
+3333,Eakring,,419
+3334,Gamlingay,,3247
+3335,Stratton-on-the-Fosse,,995
+3336,Kislingbury,,1237
+3337,Fishtoft,,1085
+3338,Bottesford,,3348
+3339,Swanmore,,2683
+3340,Peacehaven,,18579
+3341,Old Langho,,1324
+3342,Littleton Panell,,1502
+3343,Slingsby,,665
+3344,Tetbury,,5472
+3345,Kirton (Suffolk Coastal),,1146
+3346,Tydd St Mary,,718
+3347,Wenhaston,,475
+3348,Glentham,,508
+3349,Mollington (Cherwell),,479
+3350,Bishopsteignton,,2209
+3351,Leighton Buzzard,,37469
+3352,Little Waldingfield,,366
+3353,Ullesthorpe,,903
+3354,Uffculme,,2021
+3355,Pembridge,,489
+3356,Grampound Road,,926
+3357,Staxton,,737
+3358,Cranage,,365
+3359,Ham,,210
+3360,Broughton in Furness,,529
+3361,Oaksey,,530
+3362,Long Compton,,764
+3363,Boscastle,,641
+3364,Capel,,1239
+3365,Chirton,,406
+3366,Greenfield,,1831
+3367,Mickleton (County Durham),,413
+3368,Pattishall,,664
+3369,Notton,,479
+3370,Thurlton,,1077
+3371,Slimbridge,,742
+3372,Newport (Uttlesford),,2352
+3373,Broughton Astley,,8940
+3374,Pontesbury,,1873
+3375,Selborne,,540
+3376,Casterton,,425
+3377,Lostwithiel,,2659
+3378,Waltham St Lawrence,,504
+3379,Perham Down,,1447
+3380,Cattistock,,509
+3381,Ridgewell,,509
+3382,Charmouth,,1352
+3383,Preston Candover,,510
+3384,Buckland,,588
+3385,Navenby,,2932
+3386,Whittlesey,,12745
+3387,Edingley,,443
+3388,North Marston,,781
+3389,Gaunt's Common,,473
+3390,Brushford,,221
+3391,Holmeswood (West),,369
+3392,Grantchester,,540
+3393,Middle Winterslow,,1579
+3394,Brandon (Forest Heath),,9145
+3395,Langford (West Oxfordshire),,349
+3396,Thundridge,,704
+3397,Springhill,,509
+3398,Upper Boddington,,451
+3399,Nettlebed,,727
+3400,Wolston,,2564
+3401,Challock,,920
+3402,Kilkhampton,,853
+3403,School Aycliffe,,669
+3404,Fordcombe,,559
+3405,Oswaldkirk,,230
+3406,Surfleet Seas End,,988
+3407,Brant Broughton,,744
+3408,Barton (Wyre),,1154
+3409,Cottenham,,5903
+3410,Little Houghton,,403
+3411,Stoke Golding,,1684
+3412,Boughton,,227
+3413,Stoke St Michael,,731
+3414,Lamerton,,859
+3415,Bourne,,13961
+3416,Bratton Fleming,,928
+3417,Cobham (Gravesham),,269
+3418,Barnetby le Wold,,1741
+3419,Parson Drove,,828
+3420,St Just,,1957
+3421,Staplehurst,,5051
+3422,Cheadle,,11404
+3423,Fishlake,,370
+3424,Wingrave,,1389
+3425,Wye,,1915
+3426,Heversham,,699
+3427,Spofforth,,1169
+3428,"Pinesfield Lane, nr Culverstone Green",,228
+3429,Knowle Hill,,809
+3430,Maltby le Marsh,,342
+3431,Brompton-by-Sawdon,,304
+3432,University of Nottingham School of Agriculture,,713
+3433,Ashcott,,876
+3434,Rollesby,,651
+3435,Hindon,,560
+3436,Hulland Ward,,718
+3437,Brixworth,,5228
+3438,Ickleton,,709
+3439,Bar Hill,,4032
+3440,Dartington,,876
+3441,Ash Green,,477
+3442,Friston,,1620
+3443,Upper Tysoe,,914
+3444,Stoke Gabriel,,1107
+3445,Wherwell,,473
+3446,Fosdyke,,480
+3447,Downton,,2731
+3448,North Stoke,,362
+3449,Wymondham (Melton),,632
+3450,Barnes Street,,565
+3451,Humshaugh,,622
+3452,Lyndhurst,,2347
+3453,Chipping Ongar,,6093
+3454,Kirton (Boston),,4821
+3455,Dumbleton,,576
+3456,Ufford (City of Peterborough),,225
+3457,Westleigh,,593
+3458,Great Horwood,,1049
+3459,Fleetwood,,25359
+3460,Shildon,,9976
+3461,St Cleer,,1744
+3462,Barton Stacey,,780
+3463,Brocton,,759
+3464,Haddenham (East Cambridgeshire),,2937
+3465,Chideock,,686
+3466,Aynho,,651
+3467,Lakenheath Airfield,,2892
+3468,Ashford Carbonell,,321
+3469,Carlton (Stockton-on-Tees),,726
+3470,Langford Budville,,535
+3471,Kenton,,1005
+3472,Ottringham,,597
+3473,Sharnford,,985
+3474,Horton (South Gloucestershire),,355
+3475,Oakington,,1527
+3476,Haltwhistle,,3791
+3477,Ide Hill,,389
+3478,Milton Ernest,,761
+3479,Datchet,,4913
+3480,Foston (South Kesteven),,525
+3481,Barley,,662
+3482,Curtisden Green,,558
+3483,Hampsthwaite,,923
+3484,Mistley,,1696
+3485,Laxton,,449
+3486,Broad Heath,,278
+3487,Hemsby,,5522
+3488,Ashby-de-la-Zouch,,12370
+3489,King's Bromley,,999
+3490,Coalhill,,308
+3491,Wadebridge,,6599
+3492,Pailton,,516
+3493,Camber,,1265
+3494,Heytesbury,,540
+3495,Wicken Bonhunt,,223
+3496,Dauntsey,,590
+3497,Stoke (Havant),,1271
+3498,Helmsley,,1515
+3499,Marston Magna,,523
+3500,Chiddingfold,,2211
+3501,Beanacre,,314
+3502,Tarvin,,2309
+3503,Neasham,,376
+3504,Staindrop,,1310
+3505,Takeley Street,,369
+3506,Marsham,,521
+3507,Broadclyst,,1467
+3508,Harpenden,,30240
+3509,Melsonby,,735
+3510,Upton upon Severn,,1861
+3511,Halesworth,,5558
+3512,Staithes,,826
+3513,Masham,,1205
+3514,Attleborough,,10549
+3515,Bumble's Green,,504
+3516,Wortwell,,561
+3517,Heighington,,1383
+3518,Sea Palling,,451
+3519,Great Bircham,,448
+3520,Pointon,,532
+3521,Coddenham,,620
+3522,Fleet,,38726
+3523,Flecknoe,,284
+3524,Holcombe Rogus,,261
+3525,Caistor,,2489
+3526,Whittlebury,,589
+3527,Hartpury College,,943
+3528,Brigstock,,1357
+3529,Great Rollright,,502
+3530,North Newton,,355
+3531,Needham,,309
+3532,Upper Arncott,,770
+3533,Milborne Port,,2802
+3534,Fairlight,,1516
+3535,Ascott-under-Wychwood,,560
+3536,Appleby Magna,,962
+3537,New Holland,,970
+3538,Ramsey (Huntingdonshire),,7829
+3539,Alkborough,,458
+3540,Goxhill,,2290
+3541,Bentworth,,553
+3542,Elton,,679
+3543,Plumpton Green,,1123
+3544,Eyke,,362
+3545,Cossington,,564
+3546,Langford (Central Bedfordshire),,3091
+3547,Shamley Green,,1146
+3548,Burn,,491
+3549,Acton,,1639
+3550,Wantage,,18505
+3551,Walpole Cross Keys,,518
+3552,Harmby,,371
+3553,High Bentham,,1680
+3554,Combe,,768
+3555,Kingham,,547
+3556,Milton Lilbourne,,284
+3557,Hawsker,,291
+3558,East Leake,,6337
+3559,Askern,,5570
+3560,Datchworth,,1210
+3561,Burwash Common,,782
+3562,Long Sutton (South Holland),,5161
+3563,Battle,,6054
+3564,Shiplake,,682
+3565,Shepherdswell,,1630
+3566,Stewartby,,1190
+3567,Breage,,471
+3568,Hartley Wintney,,4488
+3569,Woolpack Corner,,192
+3570,Pavenham,,527
+3571,New Ollerton,,9840
+3572,Burton-by-Lincoln,,243
+3573,Berry's Green,,232
+3574,Brinklow,,1101
+3575,Charlton Horethorne,,591
+3576,Carlby,,542
+3577,Duke's Hill,,162
+3578,Waterford,,273
+3579,Clanfield,,879
+3580,Hurst Green (Rother),,1187
+3581,North Cave,,1348
+3582,Evenwood,,1608
+3583,Skelton (Eden),,370
+3584,Aldwincle,,322
+3585,Elmsett,,635
+3586,Little Berkhamsted,,554
+3587,Belchamp St Paul,,362
+3588,Reach,,358
+3589,Westhampnett,,361
+3590,Whaplode,,1666
+3591,Barnston (Uttlesford),,947
+3592,Yardley Hastings,,745
+3593,Uttoxeter,,13089
+3594,Bircotes,,7948
+3595,Scropton,,354
+3596,Collingbourne Kingston,,511
+3597,Kirkby Thore,,758
+3598,Ilmington,,712
+3599,Hauxton,,673
+3600,Laceby,,3259
+3601,Littleton,,647
+3602,Elston,,631
+3603,North Walsham,,12463
+3604,Hayton (Allerdale),,237
+3605,Kirklington,,400
+3606,Kenninghall,,714
+3607,Penwithick,,1832
+3608,Nocton,,819
+3609,Nanstallon,,616
+3610,Cherington,,373
+3611,Steeple Ashton,,935
+3612,Stanton St John,,430
+3613,Meysey Hampton,,438
+3614,Greetham,,638
+3615,Snitterfield,,989
+3616,Stilton,,2455
+3617,Fox Street,,388
+3618,Rackheath/Salhouse,,336
+3619,High Roding,,478
+3620,Stow,,365
+3621,Broad Oak (Wealden),,1146
+3622,Kempsey,,2609
+3623,Bourton,,1480
+3624,Sutton (West Oxfordshire),,342
+3625,Seaton (East Devon),,8413
+3626,Northborough,,1318
+3627,Coopersale,,1006
+3628,Scawby,,1631
+3629,Sutton Waldron,,200
+3630,Great Rissington,,367
+3631,Kibblesworth,,1174
+3632,Fulmer,,230
+3633,Canewdon,,1072
+3634,Sporle,,755
+3635,Portinscale,,560
+3636,Somerton (South Somerset),,4339
+3637,Chudleigh Knighton,,1125
+3638,Coltishall,,2310
+3639,Alderholt,,2848
+3640,Woolley,,365
+3641,Toddington,,4585
+3642,Cumwhinton,,364
+3643,Shepreth,,594
+3644,Lye's Green,,338
+3645,Pilning,,1465
+3646,Kingsbury Episcopi,,641
+3647,Corse Lawn,,308
+3648,Shortstown,,2401
+3649,Purleigh,,526
+3650,Weston Hills,,803
+3651,Stourpaine,,617
+3652,Thrussington,,581
+3653,Pattingham,,1749
+3654,Stotfold,,6838
+3655,Puddletown,,1158
+3656,Tisbury,,2178
+3657,Luddington,,419
+3658,Chapel Row,,637
+3659,Chale Green,,333
+3660,Backworth,,1399
+3661,Bradford Peverell,,370
+3662,Pool,,1935
+3663,Westbury-sub-Mendip,,801
+3664,Othery,,642
+3665,Spellbrook,,294
+3666,Blundeston,,889
+3667,Lambley,,857
+3668,Barmby Moor,,903
+3669,Alderton (Tewkesbury),,747
+3670,Yoxford,,726
+3671,Horsmonden,,1620
+3672,Blunham,,946
+3673,Holme next the Sea,,239
+3674,Willington (South Derbyshire),,2862
+3675,Shepshed,,13505
+3676,Clacton-on-Sea,,50548
+3677,Shadwell,,1352
+3678,Swayfield,,316
+3679,Parwich,,472
+3680,Gressenhall,,930
+3681,Chilton (County Durham),,3744
+3682,Middleton (King's Lynn and West Norfolk),,1191
+3683,South Cerney,,2632
+3684,Whitby,,13213
+3685,Barton-le-Clay,,4992
+3686,Tebay,,393
+3687,East Peckham,,2485
+3688,Barkston,,493
+3689,Whissonsett,,488
+3690,Drakes Broughton,,1392
+3691,Lawshall,,669
+3692,Long Riston,,979
+3693,Ditcheat,,370
+3694,Frant,,781
+3695,Great Milton,,618
+3696,Broadhempston,,672
+3697,Sancton,,286
+3698,Framfield,,665
+3699,Ellerker,,307
+3700,Buckland Monachorum,,779
+3701,Woore,,633
+3702,Gerrans,,535
+3703,Trebetherick,,499
+3704,Ashbourne,,8377
+3705,Galgate,,2458
+3706,North Curry,,926
+3707,Cheltenham,,116447
+3708,Little Somerford,,357
+3709,Shipbourne,,470
+3710,Lizard,,906
+3711,Belton (North West Leicestershire),,734
+3712,Hallaton,,594
+3713,Shenstone,,2220
+3714,Turners Hill,,885
+3715,Abberton,,831
+3716,West Ashton,,467
+3717,Lydd,,3889
+3718,Chelford,,1058
+3719,Hoghton,,524
+3720,Congleton,,26178
+3721,Offham,,483
+3722,Ludgershall (Aylesbury Vale),,409
+3723,Steeple Claydon,,2114
+3724,Staverton,,458
+3725,Tivetshall St Margaret,,296
+3726,Whitmore,,142
+3727,Lydden,,673
+3728,Durley,,298
+3729,Petworth,,2544
+3730,Mark,,741
+3731,Stanton (Tewkesbury),,198
+3732,Ampney Crucis,,636
+3733,North Kyme,,431
+3734,Woolavington,,2115
+3735,Kington,,2626
+3736,Mawgan Porth,,303
+3737,Middleton (Suffolk Coastal),,343
+3738,Rishton,,6625
+3739,Todmorden,,11690
+3740,Stocksbridge,,13069
+3741,Heybrook Bay,,472
+3742,Reawla,,997
+3743,Frisby on the Wreake,,557
+3744,Oxenhope,,1872
+3745,Bredgar,,443
+3746,Shifnal,,6240
+3747,Twyford (Wokingham),,7533
+3748,Burnhope,,1421
+3749,Tilney St Lawrence,,1448
+3750,Everthorpe Hall,,1263
+3751,Brompton-on-Swale,,1879
+3752,Stonely,,374
+3753,Spennymoor,,17766
+3754,Long Lartin Prison,,518
+3755,Ashwell,,1870
+3756,Witheridge,,1158
+3757,West Wratting,,502
+3758,Stubbington,,24644
+3759,Bishop Wilton,,554
+3760,Stone (Aylesbury Vale),,2019
+3761,Enham Alamein,,804
+3762,Long Melford,,2898
+3763,West Felton,,720
+3764,Hurstbourne Tarrant,,676
+3765,Hobson,,694
+3766,Alton (East Hampshire),,18261
+3767,Whimple,,1173
+3768,Raskelf,,519
+3769,Blidworth,,4457
+3770,Forest Hill,,551
+3771,Radlett,,8163
+3772,Buxted,,1831
+3773,Hurst,,1351
+3774,Fovant,,669
+3775,Kimpton,,1436
+3776,Carhampton,,687
+3777,Morland,,374
+3778,Cade Street,,307
+3779,Hazelwood,,301
+3780,Dunchurch,,2405
+3781,Longden,,332
+3782,Colburn,,3686
+3783,Wicken (South Northamptonshire),,295
+3784,Blackmore,,829
+3785,Thaxted,,2538
+3786,Leaden Roding,,616
+3787,Newton Flotman,,1489
+3788,Kingsley (Staffordshire Moorlands),,716
+3789,Woolton Hill,,2626
+3790,Withernsea,,6159
+3791,Princetown,,1366
+3792,Padbury,,810
+3793,Brixton,,1252
+3794,Tanworth-in-Arden,,219
+3795,Bradwell (Braintree),,509
+3796,Blackborough End,,259
+3797,Trimdon Grange,,1304
+3798,Lynsted,,619
+3799,Weston-on-the-Green,,523
+3800,Haddenham (Aylesbury Vale),,4391
+3801,Neston,,15064
+3802,Barwick,,1115
+3803,Elvington,,933
+3804,Deeping St Nicholas,,1345
+3805,Eccleshall,,2651
+3806,Middlewich,,13595
+3807,Stoke-by-Clare,,512
+3808,Wellington Heath,,440
+3809,Wansford,,472
+3810,Fulbeck,,373
+3811,Chilworth,,1852
+3812,Ashington (Horsham),,2526
+3813,Hemingford Abbots,,635
+3814,Winkleigh,,1305
+3815,Rawreth,,304
+3816,Winterton,,4899
+3817,Moggerhanger,,620
+3818,Southwick (Winchester),,689
+3819,Skellingthorpe Big Wood,,106
+3820,Saxlingham Nethergate,,688
+3821,Barton St David,,561
+3822,Worlingworth,,802
+3823,Alvechurch,,3534
+3824,Wiggenhall St Germans,,761
+3825,Feltwell,,2635
+3826,Singleton,,480
+3827,Hixon,,1917
+3828,Meriden,,1753
+3829,Stratton,,2570
+3830,Eccles on Sea,,334
+3831,Poulshot,,370
+3832,Henham,,924
+3833,Silverdale,,1326
+3834,Wold Newton,,337
+3835,Morley,,244
+3836,Upton (West Lindsey),,456
+3837,Highsted,,420
+3838,Bow,,1095
+3839,Guyhirn,,333
+3840,Chiserley,,669
+3841,Walton-on-Thames,,1176
+3842,Avening,,1031
+3843,Stuston,,194
+3844,Great Broughton (Allerdale),,1704
+3845,Terrington St Clement,,3301
+3846,"Aldeburgh Road, nr Leiston",,240
+3847,Starcross,,1737
+3848,Edenbridge,,8172
+3849,Orton,,235
+3850,St Erth,,1046
+3851,Welbourn,,647
+3852,Chipperfield (Dacorum),,1330
+3853,Blakeney (North Norfolk),,801
+3854,Cudworth,,327
+3855,Leintwardine,,592
+3856,Butleigh,,712
+3857,Catworth,,347
+3858,Sutton (Chichester),,425
+3859,Maryport,,9555
+3860,Winterbourne Abbas,,652
+3861,Wymondham (South Norfolk),,13587
+3862,Ellesmere,,3686
+3863,Creswell,,5417
+3864,Egginton,,574
+3865,Yarnfield,,1453
+3866,Woodmancote,,285
+3867,Stourton Caundle,,439
+3868,Ditchingham,,1899
+3869,Burton Joyce,,3752
+3870,Sedlescombe,,891
+3871,Wetwang,,761
+3872,Upper Oddington,,417
+3873,Froggatt,,204
+3874,Higher Folds,,2552
+3875,Perry Green,,516
+3876,Longnewton,,828
+3877,Northaw,,590
+3878,Corbridge,,2946
+3879,Quarndon,,933
+3880,Stillington (Hambleton),,782
+3881,Chilcompton,,2062
+3882,Westerleigh,,575
+3883,Bampton (West Oxfordshire),,2564
+3884,Millbrook,,2278
+3885,Warthill,,240
+3886,Holy Cross,,578
+3887,Towersey,,433
+3888,Micheldever,,471
+3889,Saltash,,15566
+3890,Blockley,,1104
+3891,Horton (South Somerset),,1391
+3892,Beal,,471
+3893,Roxwell,,381
+3894,Harrold,,1691
+3895,Cheriton Fitzpaine,,556
+3896,Templecombe,,1560
+3897,Hunsdon,,901
+3898,Denham,,1432
+3899,Broad Hinton,,650
+3900,Hertford Heath,,2672
+3901,Potters Bar,,22639
+3902,Laughton en le Morthen,,971
+3903,Upper Caldecote,,1218
+3904,Woodstock (West Oxfordshire),,2521
+3905,Minster Lovell,,1236
+3906,The Wells,,1354
+3907,Clampits,,323
+3908,Seavington St Michael,,127
+3909,Nether Broughton,,453
+3910,Heath End,,367
+3911,King's Somborne,,1227
+3912,Wereham,,660
+3913,Shabbington,,486
+3914,Headley (Basingstoke and Deane),,676
+3915,Banwell,,1956
+3916,Marcham,,1740
+3917,Winsham,,748
+3918,Bentley (East Hampshire),,1166
+3919,Pembury,,6128
+3920,Burghill,,190
+3921,Newton St Cyres,,562
+3922,Eythorne,,1520
+3923,Isleham,,2228
+3924,Bishopstone,,424
+3925,Clevedon,,21002
+3926,Burrington,,237
+3927,Carnkie,,279
+3928,Ubley,,331
+3929,Huby (Hambleton),,1015
+3930,Kingsland,,474
+3931,Hoo Marina Park,,717
+3932,Tytherington,,666
+3933,Langworth,,460
+3934,St Buryan,,691
+3935,Goulceby,,294
+3936,South Godstone,,1461
+3937,Anstey,,6528
+3938,Brent Knoll,,1271
+3939,North Moreton,,328
+3940,Lower Moor,,679
+3941,Alvescot,,472
+3942,Boosbeck,,1168
+3943,St Tudy,,604
+3944,Hawes,,887
+3945,Moss,,389
+3946,Roos,,846
+3947,Docking,,885
+3948,Goostrey,,2008
+3949,Hartpury,,699
+3950,Staveley,,1384
+3951,Mersham,,806
+3952,Aslackby,,251
+3953,Hebden Bridge,,4235
+3954,Barlestone,,2607
+3955,Sticker,,813
+3956,Yardley Gobion,,1348
+3957,Stainton,,770
+3958,Hallatrow,,465
+3959,Spixworth,,3598
+3960,Holcombe,,947
+3961,Old Alresford,,577
+3962,Caythorpe,,1374
+3963,Little Plumstead (South),,776
+3964,Mount Hawke,,1511
+3965,Withernwick,,453
+3966,St Teath,,633
+3967,Stamford Bridge,,3528
+3968,Askam in Furness,,3274
+3969,Hannington,,493
+3970,Cransford,,162
+3971,Iwerne Minster,,978
+3972,Great Chesterford,,1494
+3973,Chedworth,,802
+3974,Takeley,,3387
+3975,Blofield Heath,,1367
+3976,Hindringham,,457
+3977,Hursley,,443
+3978,Sulgrave,,380
+3979,Aldbury,,642
+3980,Wigginton,,804
+3981,Great Finborough,,808
+3982,Fenny Drayton,,517
+3983,Sharnbrook,,1795
+3984,Drayton (Vale of White Horse),,2353
+3985,Treeton,,3189
+3986,Great Torrington,,5714
+3987,Hornby,,468
+3988,Riseley,,1286
+3989,Farmborough,,847
+3990,Polebrook,,478
+3991,Dundon,,351
+3992,Aston (Cheshire East),,392
+3993,Luston,,541
+3994,East Studdal,,502
+3995,Curdworth,,1115
+3996,Haswell,,1248
+3997,Great Hockham,,603
+3998,Yelvertoft,,764
+3999,Flaxton,,343
+4000,Mulbarton,,3315
+4001,Southfleet,,918
+4002,Horsted Keynes,,1180
+4003,Wilton (County of Herefordshire),,610
+4004,Upton (Broadland),,702
+4005,Holton le Clay,,3691
+4006,Nanpean,,2563
+4007,Kingsley Holt,,586
+4008,Cheveley,,884
+4009,Wroughton,,6474
+4010,Harthill,,1684
+4011,Finningley,,3525
+4012,Sutton Bridge,,3882
+4013,Upper Heyford,,953
+4014,Kingswood (Stroud),,1252
+4015,Great Amwell,,1098
+4016,Lower Halstow,,1180
+4017,St Mary's Bay,,3028
+4018,Shropham,,405
+4019,Matching Green,,335
+4020,Henbury,,413
+4021,Stockton on the Forest,,875
+4022,Broyle Side,,883
+4023,Shareshill,,759
+4024,West Rainton,,2316
+4025,West Bergholt,,3215
+4026,Hemyock,,1519
+4027,Whitley (Selby),,755
+4028,North Runcton,,261
+4029,Earith,,1606
+4030,Baschurch,,1595
+4031,Whitacre Heath,,469
+4032,Aston Tirrold,,552
+4033,Melton (Suffolk Coastal),,496
+4034,Ormesby St Margaret,,2810
+4035,Winfrith Newburgh,,326
+4036,Cholesbury,,326
+4037,Dorchester (South Oxfordshire),,1041
+4038,Shipton under Wychwood,,2892
+4039,Morton-on-Swale,,536
+4040,Mayfield (East Staffordshire),,1125
+4041,Binbrook,,892
+4042,Barby,,955
+4043,Nether Whitacre,,261
+4044,Swarthmoor,,1076
+4045,Langold,,2472
+4046,Winthorpe,,650
+4047,Burton Fleming,,430
+4048,Ellesborough,,544
+4049,Ashdon,,553
+4050,Ramsey Island,,1388
+4051,Butt's Green,,277
+4052,Alton (Staffordshire Moorlands),,991
+4053,Ashleworth,,540
+4054,Wrenbury-cum-Frith,,672
+4055,Collingham,,2578
+4056,Wolvercote,,1154
+4057,Scothern,,860
+4058,Shepton Beauchamp,,728
+4059,Lanivet,,989
+4060,Oldcotes,,338
+4061,Monkwood (West),,418
+4062,Silchester,,774
+4063,Cowbit,,1220
+4064,Parkgate,,336
+4065,Stoke Orchard,,435
+4066,Harvington,,1680
+4067,Brailsford,,756
+4068,Seisdon,,752
+4069,Puckeridge,,3561
+4070,Treswell,,211
+4071,Hinton,,3493
+4072,St Osyth,,2118
+4073,Benwick,,1137
+4074,Bledington,,506
+4075,Haselbury Plucknett,,744
+4076,Wickham St Paul,,321
+4077,Langport,,3063
+4078,Castle Camps,,684
+4079,Westerfield,,442
+4080,Chew Stoke,,776
+4081,Isham,,771
+4082,Wetherden,,543
+4083,Owston Ferry,,1172
+4084,Murrow,,792
+4085,Thornford,,939
+4086,Great Wilbraham,,654
+4087,Tavistock,,12280
+4088,Chopwell,,3096
+4089,Newnham (Daventry),,580
+4090,Wooler,,1983
+4091,Tetford,,464
+4092,Childswickham,,787
+4093,Cavendish,,875
+4094,Corringham (West Lindsey),,523
+4095,Hadlow Down,,469
+4096,Codsall,,11673
+4097,Monk Sherborne,,266
+4098,Bradworthy,,650
+4099,Longcot,,617
+4100,Stoke Wood,,324
+4101,Kimbolton,,1103
+4102,Kidmore End,,331
+4103,Marnhull,,1483
+4104,Battisford Tye,,458
+4105,Langtoft (East Riding of Yorkshire),,492
+4106,Kinoulton,,868
+4107,Fletching,,301
+4108,Troston,,335
+4109,Linkhill,,370
+4110,Frizington,,1737
+4111,Flore,,1194
+4112,Brampton (Huntingdonshire),,4862
+4113,Lee Mill,,390
+4114,Acton Bridge,,417
+4115,Swanton Morley,,801
+4116,Berrick Salome,,326
+4117,Wentworth,,354
+4118,Garboldisham,,543
+4119,Cockermouth,,9146
+4120,Wiggenhall St Mary Magdalen,,729
+4121,North Boarhunt,,600
+4122,Blandford Forum,,11694
+4123,Indian Queens,,3893
+4124,Sherfield on Loddon,,1505
+4125,Ryton-on-Dunsmore,,1813
+4126,South Cave,,3879
+4127,Bunwell,,564
+4128,Wick (Wychavon),,480
+4129,Bulphan,,1032
+4130,Tibshelf,,3787
+4131,Sittingbourne,,48948
+4132,Warninglid,,244
+4133,Fen Drayton,,856
+4134,Colsterworth,,1245
+4135,Buxton (High Peak),,22115
+4136,Motcombe,,1014
+4137,West Hill,,1727
+4138,Newhaven,,13222
+4139,Hadleigh,,8150
+4140,Thetford,,24833
+4141,Goudhurst,,1142
+4142,Colerne Airfield,,2677
+4143,Winchcombe,,4538
+4144,Tollesbury,,2621
+4145,Woolhampton,,886
+4146,Billingshurst,,6911
+4147,Barns Green,,982
+4148,Annfield Plain,,10406
+4149,Kingswood (Maidstone),,1604
+4150,Emsworth,,18777
+4151,Bognor Regis,,63885
+4152,Tarleton,,8582
+4153,Lilleshall,,942
+4154,Westbury (Wiltshire),,16989
+4155,Wadhurst,,4051
+4156,Clenchwarton,,1733
+4157,Bromeswell,,314
+4158,Bromley Cross,,416
+4159,Strensall,,6047
+4160,Milbourne,,402
+4161,Dymchurch,,3263
+4162,Mobberley,,2034
+4163,Mileham,,563
+4164,Newdigate,,744
+4165,Keswick (North Norfolk),,1458
+4166,Liss,,6248
+4167,Towcester,,9057
+4168,Horton (Windsor and Maidenhead),,1033
+4169,Seascale,,1754
+4170,Dalton,,518
+4171,Thornley,,2457
+4172,Totnes,,8076
+4173,Cliffs End,,2635
+4174,Jaywick,,4799
+4175,Sharpness,,1029
+4176,Treviscoe,,621
+4177,Kingsley (East Hampshire),,607
+4178,Hinckley,,45249
+4179,Culworth,,445
+4180,Rangeworthy,,500
+4181,Rushmoor,,886
+4182,Yarm,,19184
+4183,Prees,,939
+4184,Princes Risborough,,8231
+4185,Ramsdell,,408
+4186,Sturton le Steeple,,486
+4187,Seaham,,22373
+4188,Hexham,,11388
+4189,Scunthorpe,,79977
+4190,Belper,,23417
+4191,Badersfield,,1609
+4192,Pollington,,834
+4193,Littleport,,7935
+4194,Freckleton,,8049
+4195,Paslow Wood Common,,300
+4196,Perranwell,,1207
+4197,East Kirkby,,303
+4198,Arundel,,3285
+4199,Cliffe,,2403
+4200,Ewyas Harold,,1007
+4201,Berwick-upon-Tweed,,13265
+4202,Wickham,,2060
+4203,Hensall,,852
+4204,Menwith Hill Camp,,549
+4205,Woodbury Salterton,,593
+4206,Aldbrough St John,,392
+4207,Stratford-upon-Avon,,27830
+4208,Hepworth,,536
+4209,Wickham Bishops,,3788
+4210,Wombourne,,13511
+4211,Scamblesby,,228
+4212,Little Kingshill,,1514
+4213,Upchurch,,1340
+4214,Burgess Hill,,30635
+4215,Spalding,,31588
+4216,Morcombelake,,372
+4217,Frampton on Severn,,1432
+4218,Newport (East Riding of Yorkshire),,1580
+4219,Ampthill,,20026
+4220,Althorne,,1031
+4221,Barnard Castle,,7040
+4222,Matlock,,14956
+4223,Donisthorpe,,1886
+4224,Furzehill,,316
+4225,Aveley,,7986
+4226,Morpeth,,14403
+4227,Shenley,,4306
+4228,Netheravon,,1321
+4229,South Mimms,,874
+4230,Fakenham,,8285
+4231,Fleet Hargate,,1209
+4232,Newton Ferrers,,1268
+4233,Kirkbride,,489
+4234,Bransgore,,3719
+4235,Ripley,,1334
+4236,Saxilby,,3992
+4237,Lydney,,8776
+4238,Bunbury,,1195
+4239,Cleator Moor,,6936
+4240,Mylor Bridge,,1443
+4241,Aspull,,4899
+4242,Lydiard Millicent,,1029
+4243,Brentwood,,52586
+4244,Morton (South Kesteven),,2406
+4245,Haytor Vale,,294
+4246,Swanbourne,,437
+4247,Appleton,,915
+4248,Warrington,,165456
+4249,Coleshill (North Warwickshire),,6341
+4250,Lower Stondon,,3857
+4251,Langham (Colchester),,790
+4252,Crossways,,2267
+4253,Winsford (Cheshire West and Chester),,30259
+4254,Oxton,,568
+4255,Witchford,,2385
+4256,Wrotham,,1921
+4257,Cranwell RAF College and Airfield,,1022
+4258,Bovington Camp,,2586
+4259,Kirkby,,42744
+4260,Alcester,,6939
+4261,Mottram St Andrew,,281
+4262,Sandy Down,,433
+4263,Desborough,,10697
+4264,Biddulph,,17669
+4265,Woolaston,,820
+4266,Middleton St George,,3770
+4267,Featherstone (Wakefield),,11060
+4268,Foulridge,,1159
+4269,Richings Park,,1997
+4270,Brockley,,458
+4271,Witney,,29103
+4272,Ottery St Mary,,4898
+4273,Hawkhurst,,3963
+4274,Liskeard,,9237
+4275,Faversham,,19829
+4276,Knaith Park,,335
+4277,St Bees,,1644
+4278,Market Harborough,,22911
+4279,Swanage,,10454
+4280,Flintham,,304
+4281,Greystoke,,654
+4282,Hambledon,,702
+4283,Bassingbourn Barracks,,399
+4284,Lydbrook,,1894
+4285,Yelverton,,3627
+4286,Hutton Cranswick,,1505
+4287,Bletchingley,,2221
+4288,Boars Hill,,561
+4289,Evesham,,23576
+4290,Canvey Island,,38170
+4291,Great Malvern,,36770
+4292,Dunkeswell,,1361
+4293,Teffont Magna,,248
+4294,Awbridge,,712
+4295,Seend,,267
+4296,Kirton Holme,,372
+4297,Upwell,,4278
+4298,Hunwick,,1248
+4299,Cambourne,,8186
+4300,Hellingly,,286
+4301,Ruishton,,1473
+4302,Sutterton,,1368
+4303,Salisbury,,44748
+4304,The City,,499
+4305,Benenden,,787
+4306,Box Hill,,1364
+4307,Holme (Huntingdonshire),,636
+4308,Salcombe,,1909
+4309,South Hiendley,,1817
+4310,St Dennis,,2319
+4311,Hawley,,1793
+4312,Lowestoft,,70945
+4313,Leake Commonside,,457
+4314,Honington Airfield,,1294
+4315,Lifton,,1180
+4316,High Halden,,1159
+4317,Bourne End,,233
+4318,Crewkerne,,7826
+4319,Ilkley,,14809
+4320,Little Bealings,,420
+4321,Belton (North Lincolnshire),,2503
+4322,Millison's Wood,,633
+4323,Shawbury,,2317
+4324,Skegness,,24876
+4325,Malmesbury,,6318
+4326,Danbury,,6673
+4327,Loftus,,4824
+4328,Hickling (North Norfolk),,935
+4329,Spencers Wood,,4019
+4330,Hydestile,,338
+4331,Hereford,,60415
+4332,Formby,,23329
+4333,Sandbach,,17976
+4334,Edwinstowe,,5188
+4335,St Ives (Cornwall),,9966
+4336,Flookburgh,,1305
+4337,Pocklington,,8337
+4338,Cheriton,,325
+4339,Nalderswood,,343
+4340,Melton Mowbray,,27158
+4341,Appledore,,749
+4342,Brinkworth,,489
+4343,Catterick Garrison,,11804
+4344,Stanton (St. Edmundsbury),,2019
+4345,Chappel,,403
+4346,Tonbridge,,38657
+4347,Dersingham,,4640
+4348,Sible Hedingham,,3702
+4349,Wainfleet All Saints,,1744
+4350,Albrighton,,4829
+4351,Ravenshead,,5759
+4352,Harwell Science and Innovation Campus,,179
+4353,Bledlow Ridge,,748
+4354,Rhodes Minnis,,171
+4355,Castle Donington,,6416
+4356,Ewhurst,,1653
+4357,Barnston (Wirral),,672
+4358,Mayfield (Wealden),,2022
+4359,Great Leighs,,2709
+4360,Kirton in Lindsey,,2873
+4361,Knockholt,,305
+4362,Lyme Regis,,4712
+4363,Springvale,,4901
+4364,Penkridge,,7791
+4365,Royal National Orthopaedic Hospital,,601
+4366,Alveston,,2656
+4367,Crowhurst,,891
+4368,Bonsall,,803
+4369,Eynsham,,4648
+4370,Tebworth,,475
+4371,Bakewell,,3949
+4372,Woolpit,,1753
+4373,Winwick,,2435
+4374,Upper Rissington,,1046
+4375,South Luffenham,,455
+4376,Callow Hill,,953
+4377,Milton,,170
+4378,Far Forest,,594
+4379,Donhead St Mary,,253
+4380,Boston,,41340
+4381,Holbeach Clough,,980
+4382,Mortimer,,3698
+4383,Cosford Airfield,,1750
+4384,Blakeney (Forest of Dean),,1644
+4385,Crowborough,,20607
+4386,King's Lynn,,46093
+4387,Elmswell,,3950
+4388,Sissinghurst,,1068
+4389,Haywards Heath,,33845
+4390,Bridgwater,,41276
+4391,St Breward,,600
+4392,Radley,,1979
+4393,Litton Cheney,,359
+4394,Gainsborough,,20842
+4395,Dover,,41709
+4396,Maidstone,,107627
+4397,Elvington Airfield,,306
+4398,Ilchester,,2153
+4399,Baldwin's Gate,,926
+4400,Bath,,94782
+4401,Keele,,3953
+4402,Caton,,2387
+4403,Kingstone (County of Herefordshire),,1373
+4404,Brenchley,,1171
+4405,Scarborough,,61749
+4406,Oxted,,13452
+4407,Church Fenton,,1357
+4408,Broad Chalke,,680
+4409,Great Totham,,735
+4410,Broadwell (West Oxfordshire),,101
+4411,Wittering Airfield,,3099
+4412,Shepton Mallet,,10369
+4413,Overton (Basingstoke and Deane),,3980
+4414,Cranmore,,316
+4415,West Malling,,2266
+4416,Marden (County of Herefordshire),,972
+4417,Alconbury Airfield,,620
+4418,Stone (Stafford),,16385
+4419,Godmanchester,,6506
+4420,Markfield,,4993
+4421,Seaton Sluice,,3082
+4422,Sywell,,1117
+4423,Polesworth,,9645
+4424,St Michael's on Wyre,,629
+4425,Chadlington,,827
+4426,Kingswood (Warwick),,1159
+4427,East Huntspill,,782
+4428,West Stockwith,,641
+4429,Castor,,1393
+4430,Wood End (North Warwickshire),,1940
+4431,Lympsham,,618
+4432,Otford,,7155
+4433,Rendlesham,,3013
+4434,North Fambridge,,835
+4435,Pitstone,,3674
+4436,Smarden,,614
+4437,Croughton,,992
+4438,Kingsbridge,,6116
+4439,Tewkesbury,,19778
+4440,Stoke Prior,,1762
+4441,Worth,,634
+4442,Summerbridge,,882
+4443,Stelling Minnis,,292
+4444,Wilton (Wiltshire),,3579
+4445,St Margaret's at Cliffe,,2499
+4446,Weyhill,,630
+4447,Almodington,,459
+4448,Lower Brailes,,1027
+4449,Gosforth,,961
+4450,Bulford Camp,,8556
+4451,Slip End,,1358
+4452,Fivehead,,609
+4453,Sway,,2421
+4454,Staplecross,,760
+4455,West Clandon,,5422
+4456,Ifold,,1129
+4457,Mitcheldean,,2783
+4458,Dunston,,770
+4459,Prestwood,,7501
+4460,Elstead,,2557
+4461,Chalton,,538
+4462,West Winch,,2533
+4463,Cliviger,,1493
+4464,Bacton,,1324
+4465,Lasham Airfield,,176
+4466,Thurston,,2952
+4467,Witham on the Hill,,260
+4468,Barnstaple,,31616
+4469,Wynyard Village,,2462
+4470,Bovey Tracey,,4729
+4471,Preesall,,5367
+4472,Ogbourne St Andrew,,417
+4473,Winsley,,1677
+4474,Birdham,,1166
+4475,Haverigg,,1849
+4476,Melksham,,19357
+4477,Beech,,532
+4478,Gobowen,,3270
+4479,Chicksands,,1396
+4480,Warminster,,17490
+4481,Bridport,,13737
+4482,Thame,,11329
+4483,Kirton (Newark and Sherwood),,261
+4484,Durham,,47785
+4485,Wilton Park,,402
+4486,Wellow (Isle of Wight),,304
+4487,Piddlehinton,,403
+4488,Broad Oak (North Dorset),,230
+4489,Lockerley,,277
+4490,Crockerton,,273
+4491,Stoke (Basingstoke and Deane),,300
+4492,Lockeridge,,319
+4493,Priston,,232
+4494,Gundleton,,341
+4495,Chedzoy,,404
+4496,Hillesley,,350
+4497,Nympsfield,,382
+4498,Kingston Seymour,,388
+4499,Withington (Cotswold),,278
+4500,Binton,,311
+4501,Chilton (Aylesbury Vale),,302
+4502,White Waltham,,349
+4503,Winsford (West Somerset),,321
+4504,Moreton Pinkney,,371
+4505,Wappenham,,294
+4506,Eardington,,530
+4507,Shutlanger,,290
+4508,Tiffield,,362
+4509,Aston-By-Stone,,340
+4510,Exbourne,,358
+4511,Studham,,492
+4512,Tur Langton,,316
+4513,Bicton,,331
+4514,Little Warford,,419
+4515,Treburley,,252
+4516,Penshurst,,708
+4517,Collyweston,,514
+4518,Mankinholes,,377
+4519,Yarwell,,294
+4520,Little Hadham,,383
+4521,Burton in Lonsdale,,579
+4522,Trottiscliffe,,257
+4523,Holywell (Huntingdonshire),,326
+4524,Forton,,302
+4525,Spridlington,,213
+4526,Southrey,,213
+4527,Carlton in Cleveland,,399
+4528,North Dalton,,302
+4529,Leverton,,349
+4530,Great Wratting,,196
+4531,Alvingham,,256
+4532,Chilham,,379
+4533,Dunkirk,,278
+4534,Beachamwell,,339
+4535,Wickham Skeith,,321
+4536,Clint Green,,378
+4537,Metfield,,388
+4538,Three Legged Cross,,1492
+4539,Curdridge,,951
+4540,Cranbourne,,1089
+4541,Sundridge,,1383
+4542,Dunnington,,3230
+4543,Rowlands Gill,,6096
+4544,Bucklow Hill,,470
+4545,Botloe's Green,,354
+4546,Sibford Ferris,Sibford Gower/Sibford Ferris,476
+4547,Redcar,Teesside,37073
+4548,Kidderminster,Kidderminster,55530
+4549,Chadderton,Greater Manchester,34818
+4550,Colyton,Colyton,2105
+4551,Longbenton,Tyneside,37070
+4552,Elsenham,Elsenham,2272
+4553,Trowse Newton,Norwich,862
+4554,Mabe Burnthouse,Falmouth,863
+4555,Sutton,Greater London,211611
+4556,Hatton,Tutbury/Hatton,2563
+4557,Watford,Greater London,131982
+4558,Stevenage,Stevenage,89663
+4559,Farcet,Peterborough,1672
+4560,Ramsbottom,Greater Manchester,17872
+4561,Bradenstoke,Lyneham Airfield,559
+4562,Queniborough,Leicester,2326
+4563,Collingham,Wetherby,2330
+4564,Breadsall,Derby,773
+4565,Tidbury Green,West Midlands,720
+4566,Holmfirth,West Yorkshire,21706
+4567,North Benfleet,Basildon,1706
+4568,Barrow Hill,Chesterfield,1025
+4569,Shalmsford Street,Shalmsford Street,3634
+4570,Feering,Kelvedon,605
+4571,Eye Green,Eye (City of Peterborough),603
+4572,Chalford,Stroud,6876
+4573,Brundall,Brundall,4019
+4574,Wanborough,Wanborough,1892
+4575,Copster Green,Blackburn,403
+4576,Church,Accrington/Rossendale,5186
+4577,Bentley,Doncaster,27145
+4578,Drax,Camblesforth,488
+4579,Wednesbury,West Midlands,19029
+4580,Bursledon,South Hampshire,6955
+4581,Hyde (Tameside),Greater Manchester,34003
+4582,Kilburn,Kilburn,4446
+4583,Swanland,Brough (East Riding of Yorkshire),3802
+4584,Ironville,Selston/Brinsley,1851
+4585,Sedbury,Chepstow,3535
+4586,Clayton-le-Moors,Accrington/Rossendale,8522
+4587,Birstall,Leicester,12216
+4588,Urmston,Greater Manchester,41825
+4589,Littlewick Green,Littlewick Green,234
+4590,Billington,Whalley,1409
+4591,Midhurst,Midhurst,4914
+4592,Elmbridge Village,Cranleigh,537
+4593,Lingwood,Lingwood,2493
+4594,Poynton,Greater Manchester,15282
+4595,York,York,152841
+4596,Hindley,Greater Manchester,24497
+4597,Stretton,Stonebroom,944
+4598,Claydon,Claydon,3253
+4599,Horspath,Oxford,1378
+4600,Duffield,Derby,5046
+4601,Innsworth,Gloucester,13458
+4602,Lewisham,Greater London,276373
+4603,Yarmouth,Yarmouth,591
+4604,Bicknacre,Bicknacre,2270
+4605,Leeming Bar,Leeming,982
+4606,New Hartley,Seaton Delaval,1841
+4607,Hill Dale,Parbold,266
+4608,Uppermill,Greater Manchester,13448
+4609,Shaldon,Teignmouth,1762
+4610,Great Knowley,Wheelton/Great Knowley,775
+4611,Seaton Delaval,Seaton Delaval,7509
+4612,Coddington,Newark-on-Trent,1684
+4613,Sedgley,West Midlands,30979
+4614,Sandy,Sandy,10883
+4615,Launceston,Launceston,7597
+4616,Brinsley,Selston/Brinsley,5038
+4617,Elton,Birkenhead,3586
+4618,Kensington and Chelsea,Greater London,158649
+4619,Stock,Billericay,1545
+4620,Trewoon,St Austell,1102
+4621,Sonning Common,Sonning Common,4821
+4622,Great Moulton,Great Moulton/Sneath Common,388
+4623,Gorleston-on-Sea,Great Yarmouth,24741
+4624,Maynard's Green,Horam,351
+4625,Wootton (Bedford),Wootton (Bedford),3789
+4626,Broadbridge Heath,Horsham,3112
+4627,North Ascot,Greater London,10227
+4628,Walton-on-the-Naze,Walton-on-the-Naze,12054
+4629,West Hendred,East Hendred,386
+4630,Sprotbrough,Doncaster,3321
+4631,Meare Green,Meare Green/Stoke St Gregory,320
+4632,Borrowash,Derby,7335
+4633,Catsfield,Catsfield,639
+4634,Yaverland,Sandown/Shanklin,434
+4635,St Merryn Holiday Village,St Merryn Holiday Village,312
+4636,Dunscroft,Dunscroft,14326
+4637,Ravenshall,Betley,375
+4638,Great Kingshill,High Wycombe,1761
+4639,Wandsworth,Greater London,308034
+4640,Norton,Worcester,1506
+4641,Whiteshill,Bristol,403
+4642,Halstead,Knockholt Pound/Halstead,623
+4643,Effingham,Greater London,246
+4644,Hardington Mandevil,Hardington Moor/Hardington Mandeville,290
+4645,Fence Houses,Sunderland,6649
+4646,Gastard,Corsham,272
+4647,Cliffe,Hemingbrough,583
+4648,Ware,Hertford/Ware,18799
+4649,Itchen Abbas,Itchen Abbas/Easton,467
+4650,Northam,Bideford,10643
+4651,Walton,West Yorkshire,3231
+4652,Farnborough,Farnborough/Aldershot,65034
+4653,Clutton,Clutton/Temple Cloud,1449
+4654,Rowhedge,Wivenhoe,1930
+4655,Fordingbridge,Fordingbridge,4474
+4656,Birdwell,Barnsley/Dearne Valley,3974
+4657,Great Corby,Wetheral,573
+4658,Baldock,Letchworth Garden City,10280
+4659,Letchworth Garden City,Letchworth Garden City,33249
+4660,Nether Padley,Nether Padley,338
+4661,Lower Farringdon,Upper Farringdon/Lower Farringdon,310
+4662,Worsthorne,Burnley,1028
+4663,Goosnargh,Goosnargh,1072
+4664,Chorley,Preston,36183
+4665,Guiseley,West Yorkshire,11960
+4666,Waverton,Chester,4081
+4667,Sharpthorne,Sharpthorne/West Hoathly,737
+4668,Mundford,Mundford,1526
+4669,Maidenhead,Maidenhead,63580
+4670,Fishbourne,Chichester,2325
+4671,Little Shelford,Cambridge,840
+4672,New Longton,Preston,2489
+4673,Hartley (Tunbridge Wells),Cranbrook,506
+4674,Perranporth,Perranporth,2940
+4675,Basingstoke,Basingstoke,107355
+4676,Causeway End,Felsted/Bannister Green,321
+4677,Chipping Campden,Chipping Campden,2037
+4678,Little Irchester,Wellingborough,326
+4679,Swanley,Swanley,16226
+4680,Horwich,Greater Manchester,19492
+4681,Thornton (Wyre),Blackpool,18941
+4682,Ruddington,Nottingham,7020
+4683,Minster (Thanet),Minster (Thanet),3007
+4684,Westfield,Westfield (County of Herefordshire),779
+4685,Chorleywood,Greater London,12948
+4686,Shevington Vale,Shevington Vale/Shevington,5197
+4687,South Harting,South Harting,767
+4688,Hemingford Grey,St Ives (Huntingdonshire),3135
+4689,Broadmayne,Broadmayne/West Knighton,868
+4690,Hedon,Hedon,8194
+4691,Newlyn,Penzance,3536
+4692,Worthing,Brighton and Hove,109120
+4693,Hackleton,Hackleton,1078
+4694,Hipsburn,Lesbury,675
+4695,Eye (City of Peterborough),Eye (City of Peterborough),3737
+4696,Tiptoe,Tiptoe,495
+4697,Saltdean,Saltdean/Woodingdean,12936
+4698,Great Blakenham,Claydon,1235
+4699,Crockenhill,Swanley,1521
+4700,Bottom Boat,West Yorkshire,1169
+4701,Romiley,Greater Manchester,34696
+4702,Clifton (City of Nottingham),Nottingham,22407
+4703,South Elmsall,South Elmsall/South Kirkby,10366
+4704,Bignall End,Bignall End/Audley,3276
+4705,Lambeth,Greater London,303086
+4706,Wretton,Stoke Ferry,369
+4707,Nutley,Uckfield,1255
+4708,Cheswick Green,West Midlands,2197
+4709,Hutton Rudby,Hutton Rudby,1572
+4710,Ashton-in-Makerfield,Liverpool,28762
+4711,Dunholme,Welton (West Lindsey),2054
+4712,Islington,Greater London,206348
+4713,Frinton-on-Sea,Walton-on-the-Naze,4687
+4714,Prescot,Liverpool,37911
+4715,Devoran,Carnon Downs,662
+4716,Morgan's Vale,Morgan's Vale,2504
+4717,Sale,Greater Manchester,134022
+4718,Barnt Green,Bromsgrove,3536
+4719,South Kirkby,South Elmsall/South Kirkby,8533
+4720,Hartfield,Upper Hartfield,650
+4721,South Horrington,Wells,807
+4722,Compton,Compton/Otterbourne,1323
+4723,Barnby Dun,Doncaster,3413
+4724,Botley (Chiltern),Amersham/Chesham,680
+4725,Eccles,Greater Manchester,38756
+4726,Welton,Welton (West Lindsey),4327
+4727,Cottingham,Kingston upon Hull,15182
+4728,Grain,Grain,1648
+4729,Blunsdon St Andrew,Swindon,1631
+4730,Distington,Distington,1445
+4731,Newburgh,Parbold,1056
+4732,Ramsden Heath,Basildon,1896
+4733,Ruddington Grange,Nottingham,196
+4734,Sunningwell,Abingdon,414
+4735,Dewsbury,West Yorkshire,62945
+4736,Flax Bourton,Cambridge Batch/Flax Bourton,322
+4737,Syston,Leicester,12804
+4738,Morley,West Yorkshire,29673
+4739,Bickershaw,Greater Manchester,747
+4740,Staining,Blackpool,1368
+4741,Lyneham Airfield,Lyneham Airfield,4208
+4742,Gillingham,Medway Towns,104157
+4743,Tollerton,Tollerton (Rushcliffe),1544
+4744,Wargrave,Wargrave,2764
+4745,Lynemouth,Ellington/Lynemouth,1858
+4746,Pelton,Sunderland,5278
+4747,Rothwell,West Yorkshire,19512
+4748,Althorpe,Burringham,442
+4749,Coldfair Green,Leiston,852
+4750,Reepham,Cherry Willingham,915
+4751,Aldershot,Farnborough/Aldershot,57211
+4752,Ovingham,Prudhoe,1222
+4753,Puriton,Puriton,1678
+4754,Long Duckmanton,Duckmanton,593
+4755,Sibford Gower,Sibford Gower/Sibford Ferris,508
+4756,Weldon,Corby,1883
+4757,Hale (New Forest),Morgan's Vale,246
+4758,Weeley,Little Clacton,1098
+4759,Old Arley,New Arley,519
+4760,Cradley,Westfield (County of Herefordshire),273
+4761,Netherne On-The-Hill,Greater London,1458
+4762,Dunstable,Luton,30184
+4763,Trimley St Mary,Felixstowe,5607
+4764,Braunton,Braunton,7353
+4765,Warden,Leysdown-on-Sea,1763
+4766,Great Chishill,Great Chishill,678
+4767,Marldon,Paignton/Torquay,1906
+4768,Hazel Grove,Greater Manchester,19365
+4769,Northfleet,Greater London,27628
+4770,Betchworth,Betchworth,641
+4771,Fen End,Fen End,193
+4772,Halton,Wendover,571
+4773,New Milton,Bournemouth/Poole,19969
+4774,Heckmondwike,West Yorkshire,12085
+4775,Dormansland,Dormansland,1931
+4776,Chew Moor,Westhoughton,900
+4777,Ottershaw,Greater London,3413
+4778,Caldecote,Caldecote,1737
+4779,Brookwood,Greater London,1395
+4780,Ashtead,Greater London,13901
+4781,Fradley,Fradley South,665
+4782,Southam,Bishop's Cleeve,958
+4783,Wyke,Farnborough/Aldershot,276
+4784,Middleton (Ryedale),Pickering,348
+4785,The Sands,The Sands/Moor Park,418
+4786,St Day,St Day,2082
+4787,Altrincham,Greater Manchester,52419
+4788,Moulsford,Moulsford/South Stoke,601
+4789,Cleadon,Tyneside,4508
+4790,Hullbridge,Southend-on-Sea,6097
+4791,Bilston,West Midlands,29556
+4792,Woodbridge,Ipswich,11341
+4793,Bramford,Ipswich,1746
+4794,Steeton,Cross Hills,4167
+4795,Winchester,Winchester,45184
+4796,Histon,Cambridge,7866
+4797,Chelwood Gate,Chelwood Gate,600
+4798,Denton,Greater Manchester,36591
+4799,Plymstock,Plymouth,25221
+4800,Ash,Hartley,273
+4801,Irlam,Greater Manchester,19933
+4802,Bedworth,Coventry,30648
+4803,Southwell,Weston (Weymouth and Portland),1772
+4804,Brighton and Hove,Brighton and Hove,229700
+4805,Grayswood,Haslemere,529
+4806,Whickham,Tyneside,16652
+4807,Lostock Gralam,Northwich,1950
+4808,Eastchurch,Eastchurch,734
+4809,Sunniside,Tyneside,3390
+4810,Tutts Clump,Stanford Dingley,278
+4811,Kirkby-in-Ashfield,Mansfield,26927
+4812,Yatton,Yatton,7203
+4813,Woodham Ferrers,Bicknacre,619
+4814,Denby Bottles,Kilburn,1106
+4815,North Littleton,Offenham/South Littleton,603
+4816,Lower Langford,Churchill (North Somerset),308
+4817,Campton,Shefford,303
+4818,Buckfastleigh,Buckfastleigh,3326
+4819,Abbotts Ann,Anna Valley,605
+4820,Tickton,Tickton,1420
+4821,Middleton (Rochdale),Greater Manchester,42972
+4822,Swinton,Greater Manchester,25362
+4823,Sandhurst,Farnborough/Aldershot,20495
+4824,St Austell,St Austell,23864
+4825,Swallownest,Sheffield,15022
+4826,Stoke Poges,Slough,3962
+4827,Streatley,Goring,892
+4828,Dudley (Dudley),West Midlands,79379
+4829,Reydon,Southwold,2582
+4830,Charlton Mackrell,Charlton Adam,372
+4831,Finchampstead,Finchampstead,668
+4832,Pilsley,Clay Cross/North Wingfield,2271
+4833,Great Harwood,Accrington/Rossendale,10800
+4834,Witton Gilbert,Sacriston,2419
+4835,Tintwistle,Greater Manchester,1400
+4836,Clayton West,Skelmanthorpe/Clayton West,4031
+4837,Potten End,Berkhamsted,1356
+4838,Groby,Leicester,6782
+4839,Knottingley,Pontefract,13971
+4840,Stowupland,Stowmarket,1748
+4841,Cullompton,Cullompton,7439
+4842,Wednesfield,West Midlands,25303
+4843,Stoke Ferry,Stoke Ferry,1020
+4844,Waterbeach,Waterbeach,5210
+4845,Farley Green,Farley Green,321
+4846,Bay View,Leysdown-on-Sea,579
+4847,Holywell Row,Mildenhall,355
+4848,Hooley,Greater London,978
+4849,Queen's Hills,Norwich,2165
+4850,Fairford Airfield,Fairford Airfield,828
+4851,Boxted Cross,Boxted,654
+4852,Longlane,Newbury/Thatcham,464
+4853,Kennington,Oxford,4562
+4854,Little Burstead,Billericay,207
+4855,Ainsworth,Greater Manchester,1585
+4856,Ince-in-Makerfield,Wigan,12243
+4857,Freshford,Limpley Stoke,314
+4858,Rayne,Braintree,2096
+4859,Holme-on-Spalding-Moor,Holme-on-Spalding-Moor,2521
+4860,Salford,Greater Manchester,103886
+4861,Halifax,West Yorkshire,88134
+4862,Cambridge Batch,Cambridge Batch/Flax Bourton,393
+4863,Elmesthorpe,Earl Shilton,509
+4864,Backwell,Nailsea,4158
+4865,Towngate,Towngate,1184
+4866,Crowthorne,Reading,14263
+4867,Tokers Green,Reading,335
+4868,Trowell,Nottingham,953
+4869,Broadley Common,Greater London,335
+4870,Bromsgrove,Bromsgrove,33461
+4871,Holcombe,Teignmouth,572
+4872,Little Eaton,Derby,1920
+4873,Grindleford,Nether Padley,571
+4874,Little Singleton,Blackpool,300
+4875,Woodcroft,Chepstow,284
+4876,Scawthorpe,Adwick le Street,259
+4877,Cheapside,Greater London,773
+4878,St Blazey,St Blazey,9958
+4879,Boorley Green,South Hampshire,600
+4880,Thearne,Dunswell/Thearne,477
+4881,New Brancepeth,Ushaw Moor,1144
+4882,Gatley,Greater Manchester,20997
+4883,Bloxwich,West Midlands,47288
+4884,Beeston (Central Bedfordshire),Sandy,774
+4885,Kelly Bray,Callington,1088
+4886,Crow,Ringwood,141
+4887,Pickering,Pickering,6588
+4888,South Hetton,Sunderland,3032
+4889,West Itchenor,West Itchenor,289
+4890,East Hanney,East Hanney,748
+4891,Woburn Sands,Milton Keynes,5959
+4892,Heathfield,Heathfield (Wealden),7732
+4893,Balderton,Newark-on-Trent,2190
+4894,Wivelsfield Green,Wivelsfield Green,735
+4895,Collett's Green,Collett's Green,1137
+4896,High Lane,New Mills,4608
+4897,Euxton,Preston,8118
+4898,Weston,Weston (Weymouth and Portland),6069
+4899,Parkeston,Harwich,985
+4900,Kingswinford,West Midlands,50801
+4901,Uckfield,Uckfield,15213
+4902,Wells,Wells,10536
+4903,Hetton-le-Hole,Sunderland,12127
+4904,Danesfield,Hurley/Danesfield,667
+4905,Trowbridge,Trowbridge,39409
+4906,Redhill,Redhill (Reigate and Banstead),34498
+4907,Addlestone,Greater London,15883
+4908,Weston Rhyn,Weston Rhyn,1939
+4909,Cherry Willingham,Cherry Willingham,3057
+4910,Ushaw Moor,Ushaw Moor,3941
+4911,Haydock,Liverpool,16521
+4912,Denstone,Rocester/Denstone,1220
+4913,Moore,Runcorn,588
+4914,Bedmond,Greater London,930
+4915,Ashley,Loggerheads,683
+4916,Stapleford Abbotts,Greater London,646
+4917,Stonnall,West Midlands,1338
+4918,Ballinger Common,Ballinger Common/Lee Common,404
+4919,Houghton,Carlisle,1147
+4920,Pye Bridge,Alfreton/South Normanton,309
+4921,Coleford,Coleford (Forest of Dean),5103
+4922,Broadbottom,Greater Manchester,1022
+4923,Smethwick,West Midlands,48765
+4924,Sutton in Ashfield,Mansfield,45848
+4925,Kidlington,Kidlington,15046
+4926,Jacksdale,Selston/Brinsley,3158
+4927,Honey Hill,Canterbury,360
+4928,Choppington,Stakeford,994
+4929,Chigwell,Greater London,10365
+4930,Ossett,West Yorkshire,21231
+4931,Mansfield Woodhouse,Mansfield,18574
+4932,Langley,Sutton Lane Ends,616
+4933,Southend-on-Sea,Southend-on-Sea,175547
+4934,Ramsden,Finstock,342
+4935,Earswick,York,876
+4936,Grassington,Grassington,1126
+4937,Crowmarsh Gifford,Wallingford,1207
+4938,Girton,Cambridge,2221
+4939,Netherton,West Yorkshire,3686
+4940,Brierley Hill,West Midlands,31430
+4941,Wallasey,Birkenhead,60284
+4942,George Green,Slough,950
+4943,Tye Green (Braintree),Braintree,1168
+4944,St Piers School,Dormansland,619
+4945,Harwich,Harwich,19738
+4946,Barrow upon Soar,Sileby/Barrow upon Soar,5956
+4947,Kendal,Kendal,28586
+4948,South Shields,Tyneside,75337
+4949,Arborfield Garrison,Reading,2968
+4950,Langley Heath,Sutton Valence/Langley Heath,960
+4951,East Goscote,East Goscote,2866
+4952,Carnon Downs,Carnon Downs,1363
+4953,Goldsithney,Goldsithney,1502
+4954,Fryerning,Ingatestone,255
+4955,Morton (North East Derbyshire),Stonebroom,1195
+4956,Scotby,Carlisle,2017
+4957,Corsham,Corsham,13432
+4958,Carharrack,St Day,1348
+4959,Carlton (Leeds),West Yorkshire,842
+4960,Mirfield,West Yorkshire,19330
+4961,Coppull,Coppull,7959
+4962,Norwich,Norwich,186682
+4963,Almondsbury,Bristol,855
+4964,Highleigh,Highleigh/Street End,319
+4965,Higham Ferrers,Rushden,8083
+4966,Sandford,Wareham,2096
+4967,Norton-on-Derwent,Norton-on-Derwent/Malton,7049
+4968,Gibraltar,Wootton (Bedford),555
+4969,Welham Green,Hatfield,2806
+4970,Stourbridge,West Midlands,63298
+4971,Darfield,Barnsley/Dearne Valley,551
+4972,Westhoughton,Westhoughton,24126
+4973,Carlton (Suffolk Coastal),Saxmundham,581
+4974,Felixstowe,Felixstowe,23564
+4975,Melton Constable,Briston,1145
+4976,Coldeast,Coldeast,1289
+4977,Bromley,Greater London,305246
+4978,Streethouse,Sharlston,1609
+4979,Yate,Yate,30022
+4980,Sutton Abinger,Peaslake,343
+4981,Goldthorpe,Thurnscoe/Bolton Upon Dearne,6051
+4982,Whitehaven,Whitehaven,23986
+4983,Baildon,West Yorkshire,15944
+4984,Shefford,Shefford,5954
+4985,Lees,Greater Manchester,13062
+4986,Clifton (Central Bedfordshire),Shefford,2306
+4987,Steyning,Steyning,6557
+4988,Liddington,Wanborough,376
+4989,New Arley,New Arley,1890
+4990,St Margarets,Greater London,3872
+4991,Ightham,Ightham,2084
+4992,Broom,Bidford-on-Avon,550
+4993,Nuneaton,Nuneaton,86552
+4994,Minchinhampton,Stroud,2875
+4995,Kirby Hill,Boroughbridge,553
+4996,Wisbech,Wisbech,31573
+4997,Little Waltham,Chelmsford,1004
+4998,Chatham,Medway Towns,76792
+4999,Lingfield,Lingfield,3553
+5000,Great Eccleston,Great Eccleston,1257
+5001,Dukinfield,Greater Manchester,20909
+5002,Winchelsea,Winchelsea Beach,508
+5003,Bolingey,Perranporth,270
+5004,Falmouth,Falmouth,22686
+5005,Springwell,Sunderland,2074
+5006,Copmanthorpe,Copmanthorpe,3674
+5007,How Wood,Greater London,6834
+5008,Bugle,Bugle,2150
+5009,Farnworth,Greater Manchester,26939
+5010,Grassmoor,Clay Cross/North Wingfield,3048
+5011,Sutton Weaver,Runcorn,495
+5012,Sawbridgeworth,Greater London,9800
+5013,Lower Shiplake,Wargrave,1445
+5014,Higham on the Hill,Higham on the Hill,840
+5015,Whitstable,Herne Bay/Whitstable,32100
+5016,Burley Street,Burley,384
+5017,Cleckheaton,West Yorkshire,11648
+5018,Halesowen,West Midlands,58135
+5019,Nailsea,Nailsea,16060
+5020,Haringey,Greater London,254926
+5021,Edenfield,Greater Manchester,2053
+5022,Farndon (Newark and Sherwood),Newark-on-Trent,2405
+5023,Ashford (Spelthorne),Greater London,28036
+5024,Ashurst,Totton,3212
+5025,Sutton Coldfield,West Midlands,109015
+5026,Hughenden Valley,High Wycombe,1915
+5027,Northwood,Greater London,5253
+5028,Manchester,Greater Manchester,510746
+5029,Narborough/Enderby,Leicester,12996
+5030,Brize Norton,Carterton,595
+5031,Begbroke,Kidlington,783
+5032,Great Notley,Braintree,7749
+5033,North Wingfield,Clay Cross/North Wingfield,9205
+5034,Sutton Courtenay,Didcot,2421
+5035,Matlock Bath,Cromford,640
+5036,Maresfield,Uckfield,1190
+5037,St Eval,St Eval,472
+5038,Snaith,Snaith,3001
+5039,Hardwick Wood,Chesterfield,252
+5040,Burnley,Burnley,81548
+5041,Soham,Soham,9165
+5042,Eldon Lane,Bishop Auckland,1142
+5043,Wolviston,Teesside,877
+5044,Hatfield,Hatfield,37577
+5045,Griffydam,Coleorton/Griffydam,334
+5046,Callington,Callington,4698
+5047,West Hanney,East Hanney,490
+5048,Bristol International Airport,Felton (North Somerset),142
+5049,Burnham-on-Sea,Burnham-on-Sea,23325
+5050,Ingatestone,Ingatestone,5365
+5051,Broad Oak (Canterbury),Sturry,798
+5052,Bingley,West Yorkshire,22493
+5053,Marlow Bottom,Marlow,3438
+5054,Great Gransden,Great Gransden,1023
+5055,Blackwater,Farnborough/Aldershot,7195
+5056,Crosby,Liverpool,50044
+5057,Whitehill,Sunderland,1370
+5058,Sandown,Sandown/Shanklin,11868
+5059,Water,Accrington/Rossendale,872
+5060,Dunswell,Dunswell/Thearne,485
+5061,Frating Green,Frating Green,284
+5062,Buckland,Betchworth,300
+5063,Osgodby,Selby,811
+5064,Havering's Grove,Billericay,312
+5065,Hessle,Kingston upon Hull,14515
+5066,Heydon,Great Chishill,243
+5067,Rudgwick,Rudgwick,1955
+5068,Mappleborough Green,Redditch,334
+5069,Horbling,Billingborough,436
+5070,Bishop Auckland,Bishop Auckland,24908
+5071,Immingham,Immingham,10750
+5072,Leadgate,Consett,4309
+5073,Clifford,Boston Spa,1390
+5074,Siddington,Cirencester,828
+5075,Leysdown-on-Sea,Leysdown-on-Sea,677
+5076,Rhodes,Greater Manchester,2626
+5077,Downham,Basildon,343
+5078,South Ferriby,South Ferriby,651
+5079,Kelsall,Kelsall,2444
+5080,Bootle,Liverpool,51394
+5081,Stenalees,Bugle,723
+5082,Lower Upham,Upham/Lower Upham,322
+5083,Alverstone Garden Village,Winford (Isle of Wight),499
+5084,Dormans Park,Crawley,606
+5085,Blackhall Colliery,Peterlee,4785
+5086,Ruardean,Ruardean,1231
+5087,Threemilestone,Truro,2709
+5088,City of Westminster,Greater London,218791
+5089,Tutbury,Tutbury/Hatton,3076
+5090,Cosby,Leicester,3506
+5091,Brough,Brough (East Riding of Yorkshire),12472
+5092,Ouston,Sunderland,5303
+5093,Polegate,Eastbourne,9034
+5094,Curridge,Newbury/Thatcham,413
+5095,Haworth,West Yorkshire,6379
+5096,Hurley,Hurley/Danesfield,672
+5097,Ryarsh,Addington,329
+5098,Gamesley,Greater Manchester,3263
+5099,Northill,Northill/Ickwell,338
+5100,Pirbright,Greater London,1075
+5101,Yorkletts,Yorkletts,372
+5102,Chirk Bank,Weston Rhyn,563
+5103,Islip,Thrapston,829
+5104,Great Wyrley,Cannock,18353
+5105,Thrapston,Thrapston,6239
+5106,Lympne,Lympne,1430
+5107,Broadstairs,Thanet,23632
+5108,Manton,Marlborough,303
+5109,Banstead,Greater London,10653
+5110,West Wellow,West Wellow,1941
+5111,Cheadle,Greater Manchester,13467
+5112,Waltham,Grimsby,6057
+5113,Holton,Oxford,460
+5114,Rawtenstall,Accrington/Rossendale,23128
+5115,Houghton Regis,Luton,16606
+5116,Rowley Regis,West Midlands,34260
+5117,Workington,Workington,22098
+5118,Chipping Sodbury,Yate,4384
+5119,Ashmore Green,Newbury/Thatcham,837
+5120,Runcton,Chichester,339
+5121,Betley,Betley,658
+5122,Billingham,Teesside,35392
+5123,Norton Fitzwarren,Taunton,1938
+5124,Hebburn,Tyneside,19148
+5125,Midsomer Norton,Midsomer Norton/Radstock,12415
+5126,Eye (Mid Suffolk),Eye (Mid Suffolk),2154
+5127,Brent,Greater London,311260
+5128,Millhouse Green,Penistone,1139
+5129,Higham,Shorne Ridgeway,2632
+5130,Aldridge,West Midlands,39463
+5131,Kimberley,Nottingham,11353
+5132,Macclesfield,Macclesfield,56581
+5133,Windsor,Windsor,31225
+5134,Smallford,Greater London,316
+5135,Henlow,Shefford,2253
+5136,Fernhurst,Fernhurst,1822
+5137,Walkden,Greater Manchester,21194
+5138,Broad Blunsdon,Swindon,1537
+5139,Darlaston,West Midlands,18803
+5140,Pondwell,Ryde,226
+5141,New Houghton,Mansfield,1290
+5142,Heage,Heage/Crich,2713
+5143,Whitburn,Sunderland,5102
+5144,Leekbrook,Leekbrook,327
+5145,Burton Latimer,Kettering,7449
+5146,East Keswick,Bardsey,1146
+5147,Hucknall,Nottingham,32107
+5148,Crich,Heage/Crich,1812
+5149,Stoborough Green,Stoborough Green,869
+5150,Oldbury (Sandwell),West Midlands,23964
+5151,Maypole,Greater London,1890
+5152,Dodworth,Barnsley/Dearne Valley,5900
+5153,Porton,Winterbourne Gunner/Porton,921
+5154,Heskin Green,Eccleston,412
+5155,New Gate,Preston,318
+5156,Lanner,Redruth,2352
+5157,Glapwell,Glapwell,1503
+5158,Eversley,Finchampstead,366
+5159,Bearpark,Ushaw Moor,2283
+5160,Stalybridge,Greater Manchester,26482
+5161,Stapleford,Nottingham,16190
+5162,Felton,Felton (North Somerset),637
+5163,Moorends,Thorne,5455
+5164,North Ferriby,Brough (East Riding of Yorkshire),3630
+5165,Headley Down,Bordon,4943
+5166,Bury St Edmunds,Bury St Edmunds,41113
+5167,Duporth,St Austell,481
+5168,Odiham,Odiham,2078
+5169,Willaston,Willaston,2428
+5170,Nounsley,Hatfield Peverel,699
+5171,Romsey,Romsey,16998
+5172,Rotherfield,Town Row,1230
+5173,Caterham,Greater London,21437
+5174,Teversham,Cambridge,929
+5175,Thatcham,Newbury/Thatcham,26017
+5176,Sheringham,Sheringham,7367
+5177,Carterton,Carterton,15769
+5178,Newstead,Mansfield,1768
+5179,Holbeach Drove,Gedney Hill,335
+5180,Badshot Lea,Farnborough/Aldershot,1582
+5181,Eastbourne,Eastbourne,109185
+5182,Darwen,Blackburn,28155
+5183,Withnoe,Launceston,1313
+5184,Shaw (Wiltshire),Whitley (Wiltshire),522
+5185,Welwyn,Welwyn Garden City,3497
+5186,Horbury,West Yorkshire,10361
+5187,Whatton-in-the-Vale,Aslockton,597
+5188,Stanbridge,Stanbridge,713
+5189,Byram,Pontefract,1434
+5190,Braintree,Braintree,41634
+5191,Bawtry,Bawtry,3573
+5192,Fornham St Martin,Bury St Edmunds,988
+5193,Great Casterton,Stamford,600
+5194,Carlton (Gedling),Nottingham,49235
+5195,Stratton,Bude,1920
+5196,Woodside,Greater London,476
+5197,Fiskerton,Fiskerton (Newark and Sherwood),902
+5198,Hunger Hill,Westhoughton,1234
+5199,Wallingford,Wallingford,7918
+5200,Swaffham Bulbeck,Swaffham Bulbeck,251
+5201,Bouldnor,Yarmouth,321
+5202,Horsham,Horsham,48041
+5203,Partridge Green,Partridge Green,2039
+5204,Briston,Briston,1912
+5205,South Littleton,Offenham/South Littleton,1142
+5206,Horsham St Faith,Norwich,1049
+5207,Coalpit Heath,Bristol,196
+5208,Bacup,Accrington/Rossendale,13323
+5209,Stanborough,Welwyn Garden City,322
+5210,Tyldesley,Greater Manchester,16142
+5211,Castleford,Castleford,39192
+5212,Parton,Whitehaven,914
+5213,Hampton in Arden,West Midlands,1678
+5214,Woodingdean,Saltdean/Woodingdean,9793
+5215,Billingborough,Billingborough,1401
+5216,Heywood,Greater Manchester,28205
+5217,Landbeach,Waterbeach,585
+5218,Bramhall,Greater Manchester,17436
+5219,Dullingham,Dullingham/Stetchworth,767
+5220,Lenham Heath,Charing Heath,196
+5221,West Hythe,Lympne,274
+5222,Hextable,Swanley,4092
+5223,Hartley (Sevenoaks),Hartley,16029
+5224,Thurnscoe,Thurnscoe/Bolton Upon Dearne,8687
+5225,Woldingham,Woldingham,1199
+5226,Radstock,Midsomer Norton/Radstock,9419
+5227,Yalding,Yalding,1365
+5228,Gunness,Keadby,750
+5229,Symonds Yat West,Symonds Yat West/Whitchurch,314
+5230,Crawley,Crawley,106943
+5231,Worsbrough,Barnsley/Dearne Valley,9119
+5232,Littlehampton,Brighton and Hove,55706
+5233,Tower Hill,Horsham,319
+5234,Goole,Goole,20810
+5235,Ide,Exeter,526
+5236,Kewstoke,Weston-Super-Mare,811
+5237,Nettlestone,Ryde,1857
+5238,Little Gransden,Great Gransden,296
+5239,Mexborough,Barnsley/Dearne Valley,15244
+5240,Threshfield,Grassington,666
+5241,East Wittering,East Wittering,5647
+5242,Chichester,Chichester,28657
+5243,Littlethorpe,Leicester,1766
+5244,Delph,Greater Manchester,2224
+5245,Sturry,Sturry,5085
+5246,Otterbourne,Compton/Otterbourne,1246
+5247,Borough Green,Ightham,4554
+5248,Stoneyhills,Burnham-on-Crouch,656
+5249,Cromer,Cromer,7949
+5250,Ewell,Greater London,51727
+5251,Upham,Upham/Lower Upham,341
+5252,Sowerby Bridge,West Yorkshire,4601
+5253,Moor Park,The Sands/Moor Park,347
+5254,Chivenor Airfield,Braunton,2172
+5255,High Ackworth,Ackworth Moor Top,667
+5256,Charlton Adam,Charlton Adam,701
+5257,Throckley,Tyneside,5507
+5258,Ellington,Ellington/Lynemouth,2426
+5259,Wormley,Wormley,1506
+5260,Penryn,Falmouth,8439
+5261,Borehamwood,Greater London,35489
+5262,Dedham Heath,Dedham,295
+5263,Leigh Woods,Bristol,553
+5264,Littleworth,Partridge Green,302
+5265,Edith Weston,Edith Weston,818
+5266,Hyde (New Forest),Frogham,608
+5267,South Earlswood,Crawley,4450
+5268,Royton,Greater Manchester,23812
+5269,Kibworth Harcourt,Kibworth Harcourt,5433
+5270,Thornton (Bradford),West Yorkshire,5289
+5271,Pinvin,Pershore,501
+5272,Cawston,Rugby,2522
+5273,Shipley,West Yorkshire,28694
+5274,Shorne Ridgeway,Shorne Ridgeway,1024
+5275,Terry's Green,Earlswood,306
+5276,Droylsden,Greater Manchester,24134
+5277,Thorne,Thorne,11840
+5278,Felcourt,Crawley,547
+5279,Buckfast,Buckfastleigh,305
+5280,Kingsley Green,Fernhurst,284
+5281,Stake Pool,Stake Pool/Pilling,769
+5282,Shireoaks,Worksop,1432
+5283,Stetchworth,Dullingham/Stetchworth,704
+5284,Wharncliffe Side,Oughtibridge,1355
+5285,Ruardean Woodside,Ruardean,618
+5286,Westonzoyland,Westonzoyland,1686
+5287,Banbury,Banbury,46525
+5288,West Parley,Bournemouth/Poole,346
+5289,Aslockton,Aslockton,974
+5290,Carr Hall,Burnley,1184
+5291,Whitley,Whitley (Wiltshire),1914
+5292,Swallowfield,Swallowfield/Riseley,656
+5293,Earlswood,Earlswood,655
+5294,Baker's Wood,Baker's Wood,1021
+5295,Sevenoaks,Sevenoaks,29506
+5296,Bollington,Macclesfield,7373
+5297,Bitterscote,Tamworth,403
+5298,Shevington,Shevington Vale/Shevington,5114
+5299,Blackburn,Blackburn,117963
+5300,City of London,Greater London,7152
+5301,Tilsworth,Stanbridge,331
+5302,Kempston,Bedford,19350
+5303,Cirencester,Cirencester,16325
+5304,Broad Oak (Rother),Broad Oak/Cackle Street,802
+5305,Westhumble,Dorking,649
+5306,Chobham,Greater London,2771
+5307,Colney,Norwich,153
+5308,East Runton,Cromer,852
+5309,Hyde Lea,Stafford,745
+5310,Whetstone,Leicester,12760
+5311,Barlby,Selby,2884
+5312,Pirbright Camp,Greater London,1959
+5313,Hemingbrough,Hemingbrough,1900
+5314,Brighouse,West Yorkshire,33286
+5315,Shotton Colliery,Peterlee,4359
+5316,Walton Highway,West Walton,1044
+5317,Nelson (Pendle),Burnley,29463
+5318,Whitefield,Greater Manchester,20975
+5319,Topsham,Exeter,3730
+5320,Truro,Truro,20332
+5321,Arnold,Nottingham,37768
+5322,Stamford,Stamford,19701
+5323,Broseley,Telford,5257
+5324,Crays Hill,Basildon,305
+5325,Commercial End,Swaffham Bulbeck,457
+5326,Boroughbridge,Boroughbridge,3610
+5327,Taunton,Taunton,60479
+5328,Temple Cloud,Clutton/Temple Cloud,1292
+5329,Ashton-under-Lyne,Greater Manchester,45198
+5330,High Clarence,Teesside,773
+5331,Eckington,Sheffield,7386
+5332,Marsh Lane,Sheffield,895
+5333,Broad Campden,Chipping Campden,251
+5334,South Stoke,Moulsford/South Stoke,507
+5335,New Mills,New Mills,12291
+5336,Bembridge,Bembridge,3688
+5337,Bournmoor,Sunderland,2082
+5338,Great Gonerby,Grantham,1835
+5339,Oaklands,Welwyn Garden City,7711
+5340,Knockholt Pound,Knockholt Pound/Halstead,917
+5341,Great Doddington,Wellingborough,1123
+5342,Gedney Hill,Gedney Hill,737
+5343,Poole,Bournemouth/Poole,154718
+5344,Eccleston,Eccleston,4234
+5345,Windermere,Windermere,5243
+5346,Ackworth Moor Top,Ackworth Moor Top,5281
+5347,Harden,Wilsden,1600
+5348,Arborfield Cross,Reading,710
+5349,Harrowbarrow,Gunnislake,621
+5350,Craghead,Stanley (County Durham),943
+5351,Brayton,Selby,3653
+5352,Brightwell-cum-Sotwell,Wallingford,1223
+5353,Rushden,Rushden,29501
+5354,Fradley South,Fradley South,2153
+5355,Alsager,Alsager,13347
+5356,Oswaldtwistle,Accrington/Rossendale,11803
+5357,Doe Lea,Glapwell,699
+5358,Linford,East Tilbury,849
+5359,Horndean,South Hampshire,46924
+5360,Martlesham,Ipswich,1202
+5361,Bodicote,Banbury,2126
+5362,Sandleheath,Fordingbridge,1592
+5363,Monkton Heathfield,Taunton,1519
+5364,Great Preston,Kippax,1165
+5365,Tatling End,Baker's Wood,301
+5366,Bramley Park,Eastchurch,401
+5367,Preston (East Riding of Yorkshire),Hedon,2164
+5368,Thorpe End,Norwich,1221
+5369,Frogham,Frogham,320
+5370,Southwick,Brighton and Hove,11551
+5371,Bathpool,Taunton,685
+5372,Dartmouth,Dartmouth,5064
+5373,Lee Common,Ballinger Common/Lee Common,346
+5374,Coseley,West Midlands,23104
+5375,Blackminster,Badsey,104
+5376,Christchurch,Bournemouth/Poole,54210
+5377,Tyrrell's Wood,Headley (Mole Valley),131
+5378,Loggerheads,Loggerheads,2940
+5379,Salfords,Crawley,1491
+5380,Hammersmith and Fulham,Greater London,182655
+5381,Box,Corsham,1202
+5382,Birkenhead,Birkenhead,142968
+5383,Fulwood,Preston,35830
+5384,Great Yarmouth,Great Yarmouth,38693
+5385,Easebourne,Midhurst,1600
+5386,Scholes,West Yorkshire,2317
+5387,Ebford,Exton (East Devon),391
+5388,Hampton Lovett,Droitwich,330
+5389,Ingleby Barwick,Teesside,20378
+5390,Poyle,Slough,3567
+5391,Breaston,Nottingham,7545
+5392,Monkton,Minster (Thanet),661
+5393,Costessey,Norwich,2440
+5394,North Hykeham,Lincoln,14719
+5395,Eversley Centre,Eversley Centre/Eversley Cross,666
+5396,Finstock,Finstock,797
+5397,Wivelsfield,Wivelsfield Green,356
+5398,Rowly,Cranleigh,640
+5399,Hattersley,Greater Manchester,4825
+5400,Merton,Greater London,199693
+5401,Fairfield,Kidderminster,1529
+5402,Rushmere St Andrew,Ipswich,614
+5403,The Bank,Stoke-on-Trent,674
+5404,West Cowick,Snaith,304
+5405,Saxmundham,Saxmundham,3644
+5406,Camden,Greater London,220306
+5407,Barton Mills,Mildenhall,639
+5408,Winford,Winford (Isle of Wight),1111
+5409,Rearsby,East Goscote,1097
+5410,Wivenhoe,Wivenhoe,7637
+5411,West Knighton,Broadmayne/West Knighton,711
+5412,Upper Beeding,Steyning,3070
+5413,Didcot,Didcot,26920
+5414,Birchanger,Birchanger,596
+5415,Chadwell St Mary,Grays,9864
+5416,Chilsworthy,Gunnislake,299
+5417,Waltham Cross,Greater London,10069
+5418,Eastwood,Nottingham,18422
+5419,Rosudgeon,Goldsithney,492
+5420,Bordon,Bordon,16035
+5421,Camborne,Redruth,20436
+5422,Little Abington,Great Abington/Little Abington,538
+5423,Blackheath,West Midlands,6518
+5424,Taverham,Norwich,15631
+5425,Wood End,Wood End (Stratford-on-Avon),336
+5426,Little Lever,Greater Manchester,12803
+5427,Moor End,Holme-on-Spalding-Moor,339
+5428,Potters Corner,Ashford (Ashford),642
+5429,Atherton,Greater Manchester,70542
+5430,Lane End,Lane End,2851
+5431,Withnell,Brinscall,898
+5432,West Hill,Nailsea,325
+5433,St Ives,St Ives (Huntingdonshire),16384
+5434,Powick,Collett's Green,401
+5435,Stonebroom,Stonebroom,3296
+5436,Birchall,Leekbrook,641
+5437,Pill,Bristol,4828
+5438,Marlborough,Marlborough,8092
+5439,Hambledon,Wormley,264
+5440,Hertford,Hertford/Ware,26658
+5441,Whelpley Hill,Bovingdon,298
+5442,West Bridgford,Nottingham,45509
+5443,Bletchley,Milton Keynes,37114
+5444,Binley Woods,Coventry,2665
+5445,Berkhamsted,Berkhamsted,20641
+5446,Sharlston,Sharlston,2419
+5447,Knaresborough,Harrogate,15484
+5448,Cumnor,Oxford,894
+5449,Willenhall,West Midlands,51429
+5450,Eton,Windsor,2123
+5451,Helston,Helston,11311
+5452,Cutthorpe,Chesterfield,532
+5453,Cleehill,Cleehill,916
+5454,Bulkington,Nuneaton,6146
+5455,Eversley Cross,Eversley Centre/Eversley Cross,599
+5456,Wilsden,Wilsden,3924
+5457,Cranbrook,Cranbrook,3862
+5458,Yaxley,Eye (Mid Suffolk),588
+5459,Paley Street,Maidenhead,415
+5460,East Morton,West Yorkshire,1169
+5461,Kelvedon,Kelvedon,4717
+5462,Alsagers Bank,Bignall End/Audley,1149
+5463,Biggin Hill,Greater London,2282
+5464,Ramsgate,Thanet,40515
+5465,Adlington,Preston,9211
+5466,Kippax,Kippax,10083
+5467,Penzance,Penzance,16336
+5468,Hammerwich,Burntwood,691
+5469,Ford,Yapton,1152
+5470,Marks Tey,Colchester,2418
+5471,Sheffield,Sheffield,518090
+5472,Hellaby,Maltby,825
+5473,Cheadle Hulme,Greater Manchester,24362
+5474,Radcliffe,Greater Manchester,29950
+5475,Coalville,Coalville,34575
+5476,Stoke Mandeville,Aylesbury,2771
+5477,Kingswear,Dartmouth,546
+5478,Riseley,Swallowfield/Riseley,587
+5479,Garstang,Garstang,6779
+5480,Cromford,Cromford,1433
+5481,Tipton,West Midlands,42407
+5482,Wythall,West Midlands,1912
+5483,Piddington,Hackleton,330
+5484,Burstow,Crawley,185
+5485,Kingston upon Thames,Greater London,163883
+5486,Woolsington,Woolsington,293
+5487,Stoke sub Hamdon,Stoke sub Hamdon,1672
+5488,Parbold,Parbold,2582
+5489,Taplow,Maidenhead,518
+5490,South Petherton,South Petherton,2747
+5491,Bridlington,Bridlington,35154
+5492,Aspley Heath,Wood End (Stratford-on-Avon),606
+5493,Litherland,Liverpool,18507
+5494,Kirkham,Kirkham,11915
+5495,Major's Green,West Midlands,1002
+5496,Rudby,Hutton Rudby,396
+5497,Catterall,Garstang,2336
+5498,Austerfield,Bawtry,536
+5499,Holymoorside,Chesterfield,1403
+5500,Waresley,Hartlebury,1270
+5501,Upper Farringdon,Upper Farringdon/Lower Farringdon,354
+5502,Barnsley,Barnsley/Dearne Valley,91297
+5503,Platt Bridge,Wigan,10315
+5504,Luton,Luton,211228
+5505,Wath upon Dearne,Barnsley/Dearne Valley,33427
+5506,Quorn (Quorndon),Mountsorrel,5177
+5507,Cold Ash,Newbury/Thatcham,1765
+5508,Catcliffe,Sheffield,2108
+5509,Styal,Greater Manchester,433
+5510,Burscough,Burscough,8799
+5511,Dursley,Dursley,14542
+5512,Desford,Desford,3179
+5513,Greatham,Greatham (East Hampshire),447
+5514,Hackney,Greater London,245643
+5515,Horsley,Stroud,820
+5516,Harrogate,Harrogate,73576
+5517,Godalming,Godalming,22689
+5518,Deepcut,Farnborough/Aldershot,2128
+5519,Enfield,Greater London,307854
+5520,Kingsteignton,Newton Abbot,10451
+5521,Shrivenham,Shrivenham/Watchfield,2347
+5522,Yapton,Yapton,4307
+5523,Seer Green,Chalfont St Giles,2954
+5524,Rolleston on Dove,Burton upon Trent,2962
+5525,Lower Pilsley,Clay Cross/North Wingfield,1216
+5526,Bebington,Birkenhead,57336
+5527,East Cowes,Cowes,7010
+5528,Frampton Cotterell/Winterbourne,Bristol,14694
+5529,St Ann's Chapel,Gunnislake,775
+5530,Robin Hood,West Yorkshire,3573
+5531,Cringleford,Norwich,2963
+5532,Norton sub Hamdon,Stoke sub Hamdon,743
+5533,Long Eaton,Nottingham,37760
+5534,West Bromwich (East),West Midlands,18985
+5535,Bidford-on-Avon,Bidford-on-Avon,4497
+5536,Bolton Upon Dearne,Thurnscoe/Bolton Upon Dearne,6744
+5537,Fritchley,Heage/Crich,497
+5538,Lytham St Anne's,Blackpool,42953
+5539,Wellington,Wellington (Taunton Deane),11213
+5540,Shavington,Crewe,3834
+5541,Ickwell,Northill/Ickwell,298
+5542,Failsworth,Greater Manchester,18844
+5543,Skelmanthorpe,Skelmanthorpe/Clayton West,4549
+5544,Warton,Carnforth,1805
+5545,Haslingden,Accrington/Rossendale,15969
+5546,Grimsargh,Preston,2341
+5547,Colyford,Colyton,563
+5548,Heysham,Lancaster/Morecambe,15633
+5549,Hordle,Bournemouth/Poole,1355
+5550,Chickerell,Weymouth,3152
+5551,Wetheral,Wetheral,1032
+5552,Cleethorpes,Grimsby,39505
+5553,Walton-on-Thames,Greater London,66566
+5554,Pudsey,West Yorkshire,32216
+5555,Grayshott,Grayshott,6668
+5556,Brigsley,Grimsby,355
+5557,Culdrose Airfield,Helston,873
+5558,Oldbury (Shropshire),Bridgnorth,342
+5559,Todwick,Kiveton Park,1634
+5560,Launton,Bicester,1204
+5561,Smeeton Westerby,Kibworth Harcourt,357
+5562,Cross in Hand,Heathfield (Wealden),725
+5563,Chilham,Shalmsford Street,294
+5564,Altham,Burnley,343
+5565,Cackle Street,Broad Oak/Cackle Street,620
+5566,Middleyard,Stroud,580
+5567,Keevil,Keevil,441
+5568,Pontefract,Pontefract,29305
+5569,Stretford,Greater Manchester,26813
+5570,Menston,West Yorkshire,4369
+5571,Summit,Greater Manchester,1568
+5572,Collingtree,Northampton,790
+5573,Winchelsea Beach,Winchelsea Beach,854
+5574,Brinscall,Brinscall,1388
+5575,Boston Spa,Boston Spa,4662
+5576,Barnet,Greater London,358918
+5577,Teignmouth,Teignmouth,15129
+5578,Trawden,Burnley,1970
+5579,Ickleford,Hitchin,1833
+5580,Crewe,Crewe,71722
+5581,West Walton,West Walton,687
+5582,Gravesend,Greater London,55467
+5583,Rowlands Castle,South Hampshire,2530
+5584,Hatfield Peverel,Hatfield Peverel,3251
+5585,Frimley,Farnborough/Aldershot,19094
+5586,Saham Toney,Watton,1507
+5587,Palgrave,Diss,905
+5588,Tye Green (Colchester),Great Horkesley,465
+5589,Sutton Lane Ends,Sutton Lane Ends,949
+5590,Blackrod,Greater Manchester,4548
+5591,Ashingdon,Southend-on-Sea,347
+5592,East Ogwell,Newton Abbot,467
+5593,Wraysbury,Greater London,7377
+5594,Feock,Feock/Penpol,553
+5595,Newton Abbot,Newton Abbot,25556
+5596,Morecambe,Lancaster/Morecambe,33432
+5597,Aston,Stevenage,569
+5598,Wheatley,Oxford,4092
+5599,Sileby,Sileby/Barrow upon Soar,8433
+5600,Grove,Weston (Weymouth and Portland),990
+5601,Cleveleys,Blackpool,10754
+5602,Witherley,Atherstone,664
+5603,Coalway,Coleford (Forest of Dean),3037
+5604,Penpol,Feock/Penpol,514
+5605,Paulton,Midsomer Norton/Radstock,5302
+5606,Stakeford,Stakeford,8642
+5607,Bowgreave,Garstang,415
+5608,East Tilbury,East Tilbury,4622
+5609,Yateley,Farnborough/Aldershot,14829
+5610,Stonehouse,Stroud,7400
+5611,Linton,Burton upon Trent,1938
+5612,Colney Heath,Hatfield,1294
+5613,Armthorpe,Doncaster,14457
+5614,Fen Ditton,Cambridge,760
+5615,Stainforth,Dunscroft,6282
+5616,Thorpe Hesley,Sheffield,4427
+5617,Southwark,Greater London,288283
+5618,Tower Hamlets,Greater London,254098
+5619,Hutton,Preston,2022
+5620,Beeston Regis,Sheringham,723
+5621,Dedham,Dedham,719
+5622,Worthington,Wigan,1083
+5623,Low Ackworth,Ackworth Moor Top,954
+5624,Ickburgh,Mundford,309
+5625,Keighley,West Yorkshire,53331
+5626,Burnham-on-Crouch,Burnham-on-Crouch,6905
+5627,Middlestown,West Yorkshire,2366
+5628,East Hendred,East Hendred,1116
+5629,Longsdon,Leek,279
+5630,Selston,Selston/Brinsley,7019
+5631,Bexley,Greater London,284754
+5632,Fornham All Saints,Bury St Edmunds,711
+5633,Charnock Richard,Coppull,1055
+5634,Havant,South Hampshire,45125
+5635,Golborne,Greater Manchester,24167
+5636,Hardington Moor,Hardington Moor/Hardington Mandeville,295
+5637,Cheshunt,Greater London,45832
+5638,Sacriston,Sacriston,4611
+5639,Shaw (Oldham),Greater Manchester,18815
+5640,Newhey,Greater Manchester,2964
+5641,Blofield,Brundall,1908
+5642,Earl Shilton,Earl Shilton,19069
+5643,Leverington,Wisbech,916
+5644,Natland,Kendal,561
+5645,South Harefield,Harefield,1788
+5646,Shanklin,Sandown/Shanklin,9072
+5647,Catherington,South Hampshire,388
+5648,Harrow,Greater London,238815
+5649,Whitnash,Royal Leamington Spa,8094
+5650,Wilden,Stourport-on-Severn,474
+5651,Woldingham Garden Village,Woldingham,303
+5652,Hythe,Folkestone,15092
+5653,Down Field,Soham,669
+5654,Mossley,Greater Manchester,10772
+5655,Maltby,Maltby,16688
+5656,Totton,Totton,28676
+5657,Berry Hill,Coleford (Forest of Dean),2257
+5658,Portslade-by-Sea,Brighton and Hove,19921
+5659,Wothorpe,Stamford,291
+5660,Old Hunstanton,Hunstanton,628
+5661,Cross Hills,Cross Hills,7564
+5662,West Hoathly,Sharpthorne/West Hoathly,709
+5663,Pilling,Stake Pool/Pilling,714
+5664,Ellistown,Coalville,2626
+5665,Theale,Reading,2835
+5666,Lingfield Common,Lingfield,367
+5667,West Kirby,West Kirby/Hoylake,14959
+5668,Blaydon,Tyneside,15155
+5669,Killamarsh,Sheffield,9251
+5670,Southwold,Southwold,1098
+5671,Milnrow,Greater Manchester,10015
+5672,Bishop's Cleeve,Bishop's Cleeve,13273
+5673,Strumpshaw,Lingwood,226
+5674,Burringham,Burringham,737
+5675,Lesbury,Lesbury,332
+5676,Ringwood,Ringwood,13943
+5677,North Warnborough,Odiham,1087
+5678,Lower Weare,Lower Weare,325
+5679,Dorking,Dorking,17098
+5680,Rawmarsh,Sheffield,18498
+5681,Stoke St Gregory,Meare Green/Stoke St Gregory,306
+5682,Felsted,Felsted/Bannister Green,1315
+5683,Addington,Addington,528
+5684,Barrowford,Burnley,5521
+5685,Bournemouth,Bournemouth/Poole,187503
+5686,Kearsley,Greater Manchester,11150
+5687,Combe St Nicholas,Combe St Nicholas,713
+5688,Ashford (Ashford),Ashford (Ashford),67528
+5689,Great Abington,Great Abington/Little Abington,617
+5690,Waltham Forest,Greater London,257769
+5691,Southborough,Royal Tunbridge Wells,11138
+5692,Welwyn Garden City,Welwyn Garden City,48380
+5693,Chalfont St Giles,Chalfont St Giles,5003
+5694,Cowes,Cowes,14216
+5695,Horam,Horam,1837
+5696,Cudworth,Barnsley/Dearne Valley,12635
+5697,Sandiacre,Nottingham,9600
+5698,Doncaster,Doncaster,109805
+5699,Selby,Selby,17511
+5700,Hartlepool,Hartlepool,88855
+5701,Wickford,Basildon,33486
+5702,Wyboston,St Neots,559
+5703,Broomhall/Windlesham/Virginia Water,Greater London,23580
+5704,Eastleigh,South Hampshire,78716
+5705,Birmingham,West Midlands,1085810
+5706,Kettering,Kettering,56226
+5707,Headley,Headley (Mole Valley),643
+5708,Winterbourne Gunner,Winterbourne Gunner/Porton,1118
+5709,Shedfield,Waltham Chase,887
+5710,Lymington,Lymington,15218
+5711,Walter's Ash,High Wycombe,3853
+5712,Redbridge,Greater London,293251
+5713,Churt,Grayshott,973
+5714,Royston,Barnsley/Dearne Valley,10069
+5715,Diss,Diss,9829
+5716,Goring,Goring,3187
+5717,Longton,Preston,8800
+5718,Newcastle upon Tyne,Tyneside,268064
+5719,Esher,Greater London,50904
+5720,Ryton,Tyneside,15999
+5721,Rochdale,Greater Manchester,107926
+5722,St Albans,Greater London,82146
+5723,Bardsey,Bardsey,1730
+5724,North Walney,North Walney,9952
+5725,Kiveton Park,Kiveton Park,7069
+5726,Catshill,Bromsgrove,10416
+5727,Swannington,Coalville,1044
+5728,Queenborough,Minster (Swale),3407
+5729,Canterbury,Canterbury,54880
+5730,Normanton,Castleford,21317
+5731,Folkestone,Folkestone,51337
+5732,Badsey,Badsey,2497
+5733,St Neots,St Neots,30252
+5734,Fareham,South Hampshire,42210
+5735,Sunderland,Sunderland,174286
+5736,Ripley,Nottingham,19315
+5737,Farnham,Farnborough/Aldershot,25604
+5738,Bolton,Greater Manchester,194189
+5739,Guildford,Greater London,77057
+5740,Northampton,Northampton,215173
+5741,Heanor,Nottingham,25644
+5742,Burntwood,Burntwood,28553
+5743,Carrington,Greater Manchester,483
+5744,Abingdon,Abingdon,38262
+5745,Keadby,Keadby,1488
+5746,Stanton-by-Dale,Nottingham,505
+5747,Worsley,Greater Manchester,9108
+5748,Gloucestershire Airport,Gloucester,233
+5749,High Wycombe,High Wycombe,120256
+5750,Bradford,West Yorkshire,349561
+5751,Blackwell,Bromsgrove,1704
+5752,East Grinstead,Crawley,29084
+5753,Brownhills,West Midlands,20373
+5754,Atherstone,Atherstone,10573
+5755,Burton upon Trent,Burton upon Trent,72299
+5756,Bamber Bridge,Preston,67497
+5757,Wilmslow,Greater Manchester,35945
+5758,Gloucester,Gloucester,136362
+5759,Otley,West Yorkshire,14215
+5760,Bushey,Greater London,25328
+5761,Gateshead,Tyneside,120046
+5762,Newport Pagnell,Milton Keynes,15118
+5763,Ilkeston,Nottingham,38640
+5764,Newton-le-Willows,Greater Manchester,22114
+5765,Bartley,Totton,2281
+5766,Tilbury,Grays,12450
+5767,Droitwich,Droitwich,23504
+5768,Mountsorrel,Mountsorrel,12120
+5769,Chesterfield,Chesterfield,88483
+5770,Bovingdon,Bovingdon,4997
+5771,Billericay,Billericay,34274
+5772,Crawley Down,Crawley,4598
+5773,Bideford,Bideford,18029
+5774,Wendover,Wendover,7131
+5775,Jarrow,Tyneside,43431
+5776,Southampton,South Hampshire,253651
+5777,Tamworth,Tamworth,73924
+5778,Newbury,Newbury/Thatcham,38762
+5779,Hale (Trafford),Greater Manchester,16624
+5780,Weymouth,Weymouth,54539
+5781,Bracknell,Greater London,77256
+5782,Burley,Burley,1000
+5783,Cinderford,Cinderford,10508
+5784,Cookham,High Wycombe,5108
+5785,Ferndown,Bournemouth/Poole,26559
+5786,Little Clacton,Little Clacton,2822
+5787,Cannock,Cannock,67768
+5788,Royal Tunbridge Wells,Royal Tunbridge Wells,57772
+5789,Preston,Preston,97886
+5790,Oldham,Greater Manchester,96555
+5791,Mildenhall,Mildenhall,13388
+5792,Stoke-on-Trent,Stoke-on-Trent,270726
+5793,Town Row,Town Row,612
+5794,Hillingdon,Greater London,278929
+5795,Accrington,Accrington/Rossendale,35456
+5796,Bedford,Bedford,87590
+5797,Peterlee,Peterlee,27871
+5798,Stoneyford,Cullompton,361
+5799,Exeter,Exeter,113507
+5800,Bristol,Bristol,535907
+5801,Congresbury,Yatton,3048
+5802,Corby,Corby,54927
+5803,Reigate,Redhill (Reigate and Banstead),22123
+5804,Limpley Stoke,Limpley Stoke,778
+5805,Stourport-on-Severn,Stourport-on-Severn,20112
+5806,Prudhoe,Prudhoe,10853
+5807,Hastings,Hastings,91053
+5808,Audley,Bignall End/Audley,3184
+5809,Stockport,Greater Manchester,105878
+5810,Harefield,Harefield,4785
+5811,Rugby,Rugby,70628
+5812,Four Marks,Four Marks,4799
+5813,Ambergate,Heage/Crich,1607
+5814,Havering,Greater London,235372
+5815,Marlow,Marlow,14823
+5816,Newburn,Tyneside,2537
+5817,Aylesbury,Aylesbury,71977
+5818,Solihull,West Midlands,123187
+5819,Dunball,Puriton,290
+5820,Ipswich,Ipswich,144957
+5821,Liversedge,West Yorkshire,17697
+5822,Penistone,Penistone,9817
+5823,Basildon,Basildon,107123
+5824,Offenham,Offenham/South Littleton,1409
+5825,Worksop,Worksop,41820
+5826,Chertsey,Greater London,13753
+5827,Chelmsford,Chelmsford,110507
+5828,Worden,Preston,3832
+5829,Standish,Wigan,13701
+5830,Fazeley,Tamworth,7637
+5831,Andover,Andover,41761
+5832,Watton,Watton,8417
+5833,Hounslow,Greater London,254250
+5834,Warlingham,Greater London,9092
+5835,Drybrook,Cinderford,2434
+5836,Wingerworth,Chesterfield,6049
+5837,Woking,Greater London,105367
+5838,Chesham,Amersham/Chesham,22356
+5839,North Mundham,Chichester,333
+5840,Woodley,Reading,35470
+5841,Yeadon,West Yorkshire,19668
+5842,Clay Cross,Clay Cross/North Wingfield,12925
+5843,Charing Heath,Charing Heath,410
+5844,Runcorn,Runcorn,61789
+5845,Wellingborough,Wellingborough,49128
+5846,Telford,Telford,142723
+5847,Ditton,Ditton,25982
+5848,East Wellow,West Wellow,630
+5849,Domewood,Crawley,1254
+5850,Egham,Greater London,25996
+5851,Portsmouth,South Hampshire,238137
+5852,Wolverhampton,West Midlands,210319
+5853,Staines,Greater London,25736
+5854,Torquay,Paignton/Torquay,49094
+5855,Nottingham,Nottingham,289301
+5856,Rockwell Green,Wellington (Taunton Deane),2609
+5857,Paignton,Paignton/Torquay,64410
+5858,Gomeldon,Winterbourne Gunner/Porton,573
+5859,Grimsby,Grimsby,88243
+5860,West Hallam,Nottingham,6016
+5861,Weston-Super-Mare,Weston-Super-Mare,83641
+5862,Beeston (Broxtowe),Nottingham,51479
+5863,Warwick,Royal Leamington Spa,31345
+5864,Filton,Bristol,59495
+5865,Stafford,Stafford,68472
+5866,West Kingsdown,West Kingsdown,5484
+5867,Rotherham,Sheffield,109691
+5868,Upthorpe,Dursley,450
+5869,Whalley,Whalley,3345
+5870,Leyland,Preston,38805
+5871,Leeds,West Yorkshire,474632
+5872,Mansfield,Mansfield,77551
+5873,Kingston upon Hull,Kingston upon Hull,284321
+5874,Churchill,Churchill (North Somerset),1070
+5875,Swadlincote,Burton upon Trent,45000
+5876,Friskney,Friskney/Fold Hill,349
+5877,Great Holland,Walton-on-the-Naze,717
+5878,Northwich,Northwich,45471
+5879,Iver Heath,Iver Heath,8065
+5880,Upper Hartfield,Upper Hartfield,335
+5881,Watchfield,Shrivenham/Watchfield,1702
+5882,Exton,Exton (East Devon),1399
+5883,Rainford,Liverpool,5831
+5884,Stroud,Stroud,32670
+5885,Lancaster,Lancaster/Morecambe,48085
+5886,Harlow,Greater London,82059
+5887,Wokingham,Reading,42728
+5888,Kidsgrove,Stoke-on-Trent,26293
+5889,Littleborough,Greater Manchester,12370
+5890,Camberley,Farnborough/Aldershot,38038
+5891,Slough,Slough,155298
+5892,Tynemouth,Tyneside,67519
+5893,Peaslake,Peaslake,2388
+5894,Alfreton,Alfreton/South Normanton,22763
+5895,Colchester,Colchester,119441
+5896,Derby,Derby,255394
+5897,Wimborne Minster,Bournemouth/Poole,15174
+5898,Kingsnorth (Ashford),Ashford (Ashford),6563
+5899,Ryde,Ryde,23999
+5900,Cramlington,Cramlington,27683
+5901,Grantham,Grantham,41998
+5902,Barking and Dagenham,Greater London,185911
+5903,Wombwell,Barnsley/Dearne Valley,23355
+5904,Chester-le-Street,Sunderland,37164
+5905,Kesgrave,Ipswich,18975
+5906,Woodchester,Stroud,1206
+5907,Rocester,Rocester/Denstone,1700
+5908,Epsom,Greater London,31474
+5909,Hooton,Willaston,385
+5910,Walhampton,Lymington,590
+5911,Minster (Swale),Minster (Swale),18760
+5912,Horsforth,West Yorkshire,18895
+5913,Hoylake,West Kirby/Hoylake,10909
+5914,Coventry,Coventry,325949
+5915,Anna Valley,Anna Valley,2288
+5916,Rayleigh,Southend-on-Sea,95580
+5917,Wigan,Wigan,103608
+5918,Partington,Greater Manchester,7912
+5919,Dudley (North Tyneside),Cramlington,5497
+5920,Waltham Chase,Waltham Chase,3055
+5921,Leeming,Leeming,2445
+5922,High Garrett,Braintree,830
+5923,Middlesbrough,Teesside,174700
+5924,Waltham Abbey,Greater London,18743
+5925,Consett,Consett,24828
+5926,Whitworth,Greater Manchester,7500
+5927,Peterborough,Peterborough,161707
+5928,Elstree,Greater London,1986
+5929,Carlisle,Carlisle,75306
+5930,Royal Leamington Spa,Royal Leamington Spa,55733
+5931,Poulton-le-Fylde,Blackpool,17430
+5932,Newham,Greater London,307984
+5933,Stanley,Stanley (County Durham),20995
+5934,Bramley,Greater London,4207
+5935,Bexhill,Hastings,42369
+5936,Plymouth,Plymouth,234982
+5937,Leicester,Leicester,443760
+5938,Leek,Leek,19624
+5939,Wallsend,Tyneside,43826
+5940,Huddersfield,West Yorkshire,162949
+5941,Wheelton,Wheelton/Great Knowley,1037
+5942,Hunstanton,Hunstanton,8704
+5943,Cambridge,Cambridge,145818
+5944,Knowl Hill,Knowl Hill,910
+5945,Colne,Burnley,18806
+5946,Park Street,Greater London,2522
+5947,Weybridge,Greater London,29837
+5948,North Bradley,Trowbridge,1543
+5949,Glossop,Greater Manchester,33020
+5950,Weeley Heath,Little Clacton,670
+5951,Hoddesdon,Greater London,42253
+5952,Staveley,Chesterfield,15313
+5953,Bury,Greater Manchester,77211
+5954,Redruth,Redruth,19902
+5955,Amersham,Amersham/Chesham,23086
+5956,Swanscombe,Greater London,19835
+5957,Wetherby,Wetherby,11242
+5958,Malton,Norton-on-Derwent/Malton,4888
+5959,Locks Heath/Warsash/Whiteley,South Hampshire,43359
+5960,Medstead,Four Marks,875
+5961,Nailsworth,Stroud,7728
+5962,Leiston,Leiston,5643
+5963,Skelmersdale,Wigan,34455
+5964,Whittingham,Goosnargh,326
+5965,Washington,Sunderland,67085
+5966,Ellesmere Port,Birkenhead,61090
+5967,Worplesdon,Greater London,1537
+5968,Awsworth,Nottingham,2517
+5969,Shortfield Common,Farnborough/Aldershot,911
+5970,Rickmansworth,Greater London,23973
+5971,Pilley,Lymington,638
+5972,Camblesforth,Camblesforth,1568
+5973,Carnforth,Carnforth,6115
+5974,Newcastle-under-Lyme,Stoke-on-Trent,75082
+5975,Swindon,Swindon,182441
+5976,Walsall,West Midlands,67594
+5977,Gunnislake,Gunnislake,2349
+5978,Stanford Dingley,Stanford Dingley,179
+5979,Oxford,Oxford,159994
+5980,Shoreham-by-Sea,Brighton and Hove,48487
+5981,Duckmanton,Duckmanton,1109
+5982,Rochester,Medway Towns,62982
+5983,Speldhurst,Speldhurst,1251
+5984,Hoyland,Barnsley/Dearne Valley,17710
+5985,Hemel Hempstead,Greater London,94932
+5986,Brierfield,Burnley,9559
+5987,Copthorne,Crawley,4265
+5988,Coleorton,Coleorton/Griffydam,345
+5989,Lincoln,Lincoln,100160
+5990,Worcester,Worcester,100153
+5991,Stowmarket,Stowmarket,19280
+5992,Grays,Grays,66843
+5993,Hartlebury,Hartlebury,255
+5994,Batley,West Yorkshire,80485
+5995,Rochford,Southend-on-Sea,17739
+5996,Margate,Thanet,61223
+5997,Haslemere,Haslemere,13122
+5998,Plaitford,West Wellow,358
+5999,Cranleigh,Cranleigh,9905
+6000,Bicester,Bicester,32642
+6001,Bridgnorth,Bridgnorth,12315
+6002,Wareham,Wareham,5496
+6003,Mimbridge,Greater London,373
+6004,Croydon,Greater London,345936
+6005,Hersden,Sturry,1503
+6006,South Normanton,Alfreton/South Normanton,15388
+6007,Sutton Valence,Sutton Valence/Langley Heath,1349
+6008,Liverpool,Liverpool,552267
+6009,Merley,Bournemouth/Poole,6005
+6010,Blackpool,Blackpool,147663
+6011,Oughtibridge,Oughtibridge,3584
+6012,Wakefield,West Yorkshire,99251
+6013,Boxted,Boxted,350
+6014,Bude,Bude,5091
+6015,Richmond upon Thames,Greater London,185393
+6016,Bannister Green,Felsted/Bannister Green,1055
+6017,Gosport,South Hampshire,71529
+6018,Seaton,Workington,5022
+6019,Thornaby-on-Tees,Teesside,24741
+6020,Adwick le Street,Adwick le Street,19222
+6021,Horney Common,Uckfield,794
+6022,Lyne,Greater London,889
+6023,Houghton-le-Spring,Sunderland,13863
+6024,Herne Bay,Herne Bay/Whitstable,38385
+6025,Tadley,Tadley,15836
+6026,Furness Vale,New Mills,1069
+6027,Bowness-on-Windermere,Windermere,2522
+6028,Leatherhead,Greater London,32522
+6029,West Bromwich,West Midlands,72945
+6030,Whitley Bay,Tyneside,36702
+6031,Horley,Crawley,22693
+6032,Newark-on-Trent,Newark-on-Trent,37084
+6033,Great Horkesley,Great Horkesley,2011
+6034,Pershore,Pershore,7125
+6035,St Helens,Liverpool,102885
+6036,Stockton-on-Tees,Teesside,82729
+6037,Hitchin,Hitchin,34266
+6038,Burley in Wharfedale,West Yorkshire,7041
+6039,Reading,Reading,218705
+6040,Hedge End,South Hampshire,25117
+6041,Westergate,Westergate,9783
+6042,Ealing,Greater London,338952
+6043,Forest Row,Crawley,4096
+6044,Littleton,Winchester,890
+6045,Loughton,Greater London,31106
+6046,Woodend,Kippax,4717
+6047,Newick,Newick,2677
+6048,Greenwich,Greater London,260080
+6049,North Chailey,Newick,1049
+6050,Clayhill,High Wycombe,311
+6051,Denby Common,Nottingham,495
+6052,Everton,Everton,523
+6053,Tincklers Bridge,Towngate,240
+6054,Milton Keynes,Milton Keynes,171750
+6055,Redditch,Redditch,81919
+6056,Baker Street,Grays,598
+6057,Wadeford,Combe St Nicholas,316
+6058,Picket Piece,Andover,515
+6059,Whitchurch,Symonds Yat West/Whitchurch,258
+6060,Hambrook,Bristol,349
+6061,Newchapel,Newchapel,253
+6062,Sneath Common,Great Moulton/Sneath Common,363
+6063,Chelwood Common,Chelwood Gate,352
+6064,Little Eccleston,Great Eccleston,400
+6065,Touchen-end,Maidenhead,318
+6066,Abbotswood,Romsey,163
+6067,Fold Hill,Friskney/Fold Hill,283
+6068,Mapledurwell,Basingstoke,287
+6069,Dean Row,Greater Manchester,116
+6070,Helford Passage,Helford Passage,197
+6071,Longham,Bournemouth/Poole,427
+6072,Easton,Itchen Abbas/Easton,375
+6073,Street End,Highleigh/Street End,318
+6074,Hull Bridge,Tickton,311
+6075,Saighton Camp,Chester,432
+6076,Bullingstone,Speldhurst,185
+6077,East Harting,South Harting,320
+6078,Boothsdale,Kelsall,277
+6079,Hook Park Estate,South Hampshire,328
+6080,Shipley Bridge,Crawley,296
+6081,Over Stratton,South Petherton,317
+6082,Lover,Morgan's Vale,290
+6083,Winkfield Street,Greater London,469
+6084,Bolter End,Lane End,349
+6085,Pant,,1998
+6086,Farndon (Cheshire West and Chester),Farndon/Holt,1653
+6087,Holt,Farndon/Holt,1113
+6088,Chester,Chester,86011
+6089,Knighton (Powys),,3007
+6090,Hay-on-Wye,,1954
+6091,Churchstoke,,708
+6092,Chirk,,4007
+6093,Presteigne,,2056
+6094,Threapwood,,351
+6095,Pulford,Rossett,272
+6096,Crundale,,584
+6097,Llangwm,,875
+6098,Llanybyther,,1218
+6099,Bontnewydd,,951
+6100,Llanberis,,1844
+6101,Glyn Ceiriog,,804
+6102,Ynysybwl,,3503
+6103,Y Felinheli,,2284
+6104,Llanddewi Brefi,,640
+6105,Grovesend,,1131
+6106,Pentre Halkyn,,1094
+6107,Penrhyn-coch,,1316
+6108,Llandevaud,,376
+6109,Clawdd Poncen,,300
+6110,Borth,,1269
+6111,Soughton,,1710
+6112,Three Crosses,,1583
+6113,Llansanffraid Glan Conwy,,1735
+6114,Newborough (Isle of Anglesey),,892
+6115,Ruthin,,5461
+6116,Tircoed,,884
+6117,South Cornelly,,471
+6118,Llanfechell,,589
+6119,Groes-faen,,685
+6120,Pant-yr-awel,,734
+6121,Henllan,,862
+6122,Ferryside,,846
+6123,Gwynfryn,,303
+6124,Abermule,,900
+6125,Pontneddfechan,,366
+6126,Trelogan,,671
+6127,Trimsaran,,1584
+6128,Llanrhidian,,512
+6129,Resolven,,2068
+6130,Sudbrook,,322
+6131,Fishguard,,3419
+6132,Llanbedr-Dyffryn-Clwyd,,306
+6133,Conwy,,3873
+6134,Gresford,,5010
+6135,Berriew,,283
+6136,Letterston,,1245
+6137,Bull Bay,,287
+6138,Rhosneigr,,1008
+6139,Tenby,,4696
+6140,Caergeiliog,,355
+6141,Broughton (Flintshire),,5974
+6142,The Narth,,369
+6143,Llandovery,,2065
+6144,Tavernspite,,349
+6145,Bryncrug,,622
+6146,Crossgates,,327
+6147,Llechryd,,875
+6148,Argoed,,891
+6149,Llanyre,,279
+6150,Ystrad Aeron,,596
+6151,Deiniolen,,1379
+6152,Penley,,606
+6153,Betws-yn-Rhos,,312
+6154,Mynyddygarreg,,299
+6155,Blaengwynfi,,1362
+6156,Abercrave,,696
+6157,Rhydymwyn,,537
+6158,Cwrt Y Gollen,,487
+6159,Cefn Cribwr,,1324
+6160,Trefor,,814
+6161,Llandyrnog,,747
+6162,Cemaes,,1187
+6163,Llanarth,,503
+6164,Pontyberem,,1695
+6165,Parc-Seymour,,744
+6166,Lampeter,,2970
+6167,Newbridge-on-Wye,,566
+6168,Tal-y-bont (Ceredigion),,662
+6169,Pontrhydfendigaid,,712
+6170,Dwyran,,603
+6171,Blaenau Ffestiniog,,3662
+6172,Waunfawr,,1190
+6173,Froncysyllte,,606
+6174,Llangristiolus,,384
+6175,Trefriw,,605
+6176,Llanellen,,506
+6177,Pwllmeyric,,635
+6178,Pont Rhyd-y-cyff,,1505
+6179,Talybont-on-Usk,,219
+6180,Forden,,745
+6181,Rhuddlan,,3709
+6182,Pentlepoir,,1211
+6183,Rhosybol,,712
+6184,Leeswood,,2282
+6185,Betws-Y-Coed,,255
+6186,Morfa Nefyn,,857
+6187,Abertillery,,10946
+6188,Machynlleth,,2235
+6189,Pencoed,,9166
+6190,Carway,,672
+6191,Penmaenmawr,,2535
+6192,St Nicholas,,417
+6193,Llanrhystud,,646
+6194,Moelfre,,710
+6195,Newtown (Powys),,11357
+6196,Bronllys,,491
+6197,Ogmore-by-Sea,,878
+6198,Usk,,2834
+6199,Llanharry,,3035
+6200,Pembroke Dock,,9753
+6201,Johnston,,1941
+6202,Rosemarket,,613
+6203,Llandissilio,,513
+6204,Kerry,,785
+6205,Northop,,1001
+6206,Pyle,,13701
+6207,Pentyrch,,2287
+6208,St Asaph,,3355
+6209,Brynna,,6686
+6210,Pontycymer,,4288
+6211,Bryn,,923
+6212,Dolgarrog,,446
+6213,Machen,,2362
+6214,Gwernymynydd,,1141
+6215,Penygroes,,1793
+6216,Glyncoch,,4020
+6217,Cross Inn,,292
+6218,Caerleon,,8747
+6219,Govilon,,1447
+6220,Rhosesmor,,575
+6221,Overton (Wrexham),,965
+6222,Cwm,,2739
+6223,Whitland,,1514
+6224,Mountain Ash,,11230
+6225,Laugharne,,817
+6226,Freshwater East,,250
+6227,Llangors,,371
+6228,Blaenannerch,,131
+6229,Tregynon,,892
+6230,Llanmadoc,,365
+6231,Gilwern,,2263
+6232,Hengell Uchaf Estate,,388
+6233,Denbigh,,8514
+6234,Valley,,2361
+6235,Llanddona,,691
+6236,Sennybridge,,230
+6237,Penrhyndeudraeth,,1546
+6238,Llanwrtyd Wells,,630
+6239,Llan Ffestiniog,,864
+6240,Llanerchymedd,,1133
+6241,Pontarddulais,,9073
+6242,Abertridwr,,6504
+6243,Llansanffraid-ym-Mechain,,747
+6244,Glanaman,,4384
+6245,Talysarn,,1086
+6246,Nantgaredig,,524
+6247,Talgarth,,1268
+6248,Henfynyw,,512
+6249,Llanon,,598
+6250,Montgomery,,986
+6251,Pentraeth,,557
+6252,Reynoldston,,439
+6253,Trawsfynydd,,628
+6254,Waterston,,335
+6255,St Brides Major,,741
+6256,St Donat's,,555
+6257,Harlech,,1762
+6258,Capel Bangor,,256
+6259,Cwmavon,,5336
+6260,Creigiau,,2380
+6261,Trefnant,,993
+6262,Peniel,,358
+6263,Coedhirwaun,,1299
+6264,Llanhilleth,,2990
+6265,Maenclochog,,731
+6266,St Arvans,,765
+6267,Craig-cefn-parc,,874
+6268,Brecon,,8250
+6269,Llanrhaeadr-ym-Mochnant,,408
+6270,Pontlliw,,1645
+6271,Talacre,,347
+6272,Cil-y-coed,,11200
+6273,Markham,,1495
+6274,Flint Mountain,,670
+6275,Penyffordd,,3554
+6276,Four Crosses,,1438
+6277,Llannon,,869
+6278,St Florence,,756
+6279,Crickhowell,,2063
+6280,Lixwm,,610
+6281,Kidwelly,,2782
+6282,Pembroke,,7552
+6283,Llay,,4681
+6284,Llanfyllin,,1105
+6285,Hill Mountain,,673
+6286,Tonyrefail,,9317
+6287,Bedlinog,,1112
+6288,Deri,,1006
+6289,Penperlleni,,1311
+6290,Dyffryn Cellwen,,727
+6291,Llangattock,,662
+6292,Cwmann,,872
+6293,Spittal,,494
+6294,Waunllapria,,714
+6295,Llanwrda,,287
+6296,Criccieth,,1753
+6297,Bangor-on-Dee,,1110
+6298,Clunderwen,,677
+6299,Penally,,848
+6300,Benllech,,2236
+6301,Malltraeth,,255
+6302,Fochriw,,1250
+6303,Guilsfield,,1220
+6304,Llandrindod Wells,,5309
+6305,Tregarth,,1307
+6306,Seven Sisters,,2123
+6307,Llanbedr,,385
+6308,Pen-clawdd,,1935
+6309,Bryngwran,,405
+6310,Higher Kinnerton,,1697
+6311,Cilgerran,,865
+6312,Blaenau,,425
+6313,Arddleen,,418
+6314,Underwood,,1976
+6315,Llandysul,,1484
+6316,Heol-y-Cyw,,538
+6317,Bethel,,1171
+6318,Coelbren,,537
+6319,Beaumaris,,1370
+6320,Milford Haven,,13582
+6321,Rogiet,,1813
+6322,Dwygyfylchi,,1355
+6323,Llanbedrog,,613
+6324,Rhossili,,278
+6325,New Tredegar,,4208
+6326,Bodelwyddan,,1794
+6327,Norton (Powys),,375
+6328,Wick (The Vale of Glamorgan),,698
+6329,Cross Lanes,,609
+6330,Waun-Lwyd,,1556
+6331,Llansteffan,,424
+6332,Llwyngwril,,526
+6333,Caerwys,,950
+6334,Llanfihangel yn Nhowyn,,757
+6335,Llanilar,,1085
+6336,Llandogo,,547
+6337,Llanfair Caereinion,,1055
+6338,Llandudno,,15371
+6339,Pen-twyn (Caerphilly),,1540
+6340,Cosheston,,828
+6341,Rhayader,,1824
+6342,Pencader,,1107
+6343,Hundleton,,435
+6344,Rhoose,,6160
+6345,Llanidloes,,2929
+6346,Aberaeron,,1422
+6347,Hook (Pembrokeshire),,838
+6348,Crymych,,704
+6349,Ferndale,,7338
+6350,Penrhiw-llan,,521
+6351,Crynant,,1602
+6352,Amlwch,,3211
+6353,Llanrwst,,3323
+6354,Bonvilston,,392
+6355,Tregaron,,1213
+6356,Ewenny,,768
+6357,Clyro,,781
+6358,New Brighton,,838
+6359,Treuddyn,,1360
+6360,Aberdovey,,725
+6361,Gwalchmai,,715
+6362,Llangoed,,849
+6363,Tanyfron,,2090
+6364,Goodwick,,1720
+6365,Penparc,,470
+6366,Llangollen,,3466
+6367,Tywyn,,3097
+6368,Mold,,10058
+6369,Morfa Bychan,,526
+6370,Templeton,,627
+6371,Llandinam,,576
+6372,Bow Street,,1572
+6373,Roch,,463
+6374,Lamphey,,593
+6375,Jameston,,634
+6376,Clarbeston Road,,318
+6377,Solva,,710
+6378,Bettws,,2253
+6379,Cynwyd,,542
+6380,Penysarn,,595
+6381,Bodedern,,1051
+6382,Pont Henri,,987
+6383,Nefyn,,1373
+6384,Pen-y-ffordd,,748
+6385,Llandeilo,,1795
+6386,Llanfair Pwllgwyngyll,,3107
+6387,Marchwiel,,1092
+6388,Barmouth,,2315
+6389,New Quay,,694
+6390,Porthcawl,,15672
+6391,Bala,,1974
+6392,Abersoch,,783
+6393,Llangefni,,4864
+6394,St Fagans,,282
+6395,Chwilog,,640
+6396,Holyhead,,11431
+6397,Waungilwen,,1338
+6398,Glyncorrwg,,1096
+6399,Southgate,,2004
+6400,Wenvoe,,1155
+6401,Ynysmaerdy,,205
+6402,Llangeinor,,973
+6403,Pontyates,,1449
+6404,Llangybi,,444
+6405,Llandre,,679
+6406,Corwen,,477
+6407,Murton (Swansea),,3500
+6408,Meidrim,,582
+6409,Aberfan,,3547
+6410,Brawdy,,620
+6411,Crofty,,1012
+6412,Bwlchgwyn,,855
+6413,Caersws,,816
+6414,Port-Eynon,,226
+6415,Cwmllynfell,,1405
+6416,Llandybie,,2813
+6417,Raglan,,1183
+6418,Abergwili,,589
+6419,Newcastle Emlyn,,1883
+6420,Rhostryfan,,675
+6421,Broad Haven,,880
+6422,St Ishmael's,,478
+6423,Blackmill,,654
+6424,Cowbridge,,3804
+6425,Trefechan,,1042
+6426,Llanrug,,1916
+6427,Narberth,,2265
+6428,Pendine,,346
+6429,Hirwaun,,7247
+6430,Stepaside,,619
+6431,Pwllheli,,4076
+6432,Clydach,,692
+6433,Tredegar,,14855
+6434,Groeslon,,880
+6435,Builth Wells,,2829
+6436,Mostyn,,1606
+6437,Barry,,54673
+6438,Trearddur,,1537
+6439,Ffairfach,,534
+6440,Pontrhydyfen,,830
+6441,Llanfairfechan,,3637
+6442,Abercynon,,5983
+6443,Menai Bridge,,4958
+6444,Carno,,730
+6445,Dolgellau,,2688
+6446,Llangadog,,650
+6447,Catbrook,,412
+6448,Mynytho,,536
+6449,Monmouth,,10110
+6450,Sageston,,857
+6451,Coedpoeth,,5723
+6452,Porthmadog,,2981
+6453,Keeston,,324
+6454,Carmarthen,,15854
+6455,Dinas Cross,,815
+6456,Haverfordwest,,14596
+6457,Llangynidr,,1036
+6458,Merthyr Tydfil,,43820
+6459,Newport (Pembrokeshire),,851
+6460,Llanbradach,,3746
+6461,Blaenavon,,5647
+6462,Neyland,,3708
+6463,St Davids,,1408
+6464,Tal-y-bont (Gwynedd),,1540
+6465,Crymlyn Burrows,,303
+6466,Caerwent,,1201
+6467,Pen-twyn (Monmouthshire),,358
+6468,Meifod,,317
+6469,Cerrigydrudion,,289
+6470,Pentre-cwrt,,247
+6471,Wrexham,Wrexham,61603
+6472,Castleton,Marshfield (Newport),735
+6473,Abersychan,Newport (Newport),7573
+6474,New Hedges,Saundersfoot,594
+6475,Rhostyllen,Wrexham,2766
+6476,Pantymwyn,Gwernaffield-y-Waun/Pantymwyn,829
+6477,Abercarn,Newport (Newport),5352
+6478,Parcllyn,Aberporth,407
+6479,Bangor,Bangor,17988
+6480,Kinmel Bay,Kinmel Bay/Abergele,9497
+6481,Wattsville,Newport (Newport),1065
+6482,Ynysddu,Cwmfelinfach/Ynysddu,959
+6483,St Clears,St Clears,1989
+6484,Pwll-trap,St Clears,674
+6485,Llanbadarn Fawr,Aberystwyth,656
+6486,Maesteg,Maesteg,18888
+6487,Treharris,Treharris,7705
+6488,Ammanford,Ammanford,7945
+6489,Shotton,Buckley,16775
+6490,Gronant,Gronant,1075
+6491,Llangennech,Llanelli,4324
+6492,Hendreforgan,Hendreforgan/Gilfach Goch,2475
+6493,Croeserw,Maesteg,1569
+6494,Pembrey,Burry Port,2154
+6495,Rachub,Bethesda,936
+6496,Aberbargoed,Newport (Newport),994
+6497,Glyn-neath,Glyn-neath,4278
+6498,Loughor,Gorseinon,4824
+6499,Blaina,Ebbw Vale,4808
+6500,Llanfoist,Abergavenny,1228
+6501,Hope,Hope (Flintshire),4284
+6502,Newbridge,Newport (Newport),9590
+6503,Gwaun-Cae-Gurwen,Gwaun-Cae-Gurwen/Brynamman,3084
+6504,Brynmawr,Ebbw Vale,5530
+6505,Efail Isaf,Church Village,1258
+6506,Begelly,Kilgetty,761
+6507,Blaengwrach,Glyn-neath,1141
+6508,Saron,Ammanford,867
+6509,Gorsedd,Flint,391
+6510,Undy,Undy,5914
+6511,Sydallt,Hope (Flintshire),422
+6512,Caeathro,Caernarfon,237
+6513,Caernarfon,Caernarfon,9493
+6514,Abergavenny,Abergavenny,13423
+6515,Rhosllanerchrugog,Rhosllanerchrugog,13501
+6516,Nant-y-moel,Ogmore Vale/Nant-y-moel,2344
+6517,Prestatyn,Rhyl/Prestatyn,16783
+6518,Dyserth,Rhyl/Prestatyn,2269
+6519,Shirenewton,Mynydd-bach/Shirenewton,267
+6520,Gowerton,Swansea,8183
+6521,RAF Station St Athan,Llantwit Major,5554
+6522,Llanddulas,Llanddulas/Mynydd Marian,1268
+6523,Northop Hall,Buckley,1530
+6524,Penybanc,Ammanford,1126
+6525,Connah's Quay,Buckley,16774
+6526,Treherbert,Tonypandy,5440
+6527,Glais,Swansea,838
+6528,Pentre Maelor,Pentre Maelor,305
+6529,Abertysswg,Rhymney,1462
+6530,Buckley,Buckley,19639
+6531,Chepstow,Chepstow,12350
+6532,Gaerwen,Gaerwen,1160
+6533,Cymmer,Maesteg,544
+6534,Treorchy,Tonypandy,7694
+6535,Rhondda,Tonypandy,13333
+6536,Cwmfelinfach,Cwmfelinfach/Ynysddu,1383
+6537,Llantwit Major,Llantwit Major,8427
+6538,Gwespyr,Gronant,183
+6539,Tonypandy,Tonypandy,17789
+6540,Gwernaffield-y-Waun,Gwernaffield-y-Waun/Pantymwyn,905
+6541,Mynydd Marian,Llanddulas/Mynydd Marian,1076
+6542,Sarn,Bridgend,10805
+6543,Burry Port,Burry Port,6156
+6544,Upper Killay,Swansea,1331
+6545,Llantrisant,Llantrisant,13264
+6546,Pwll,Llanelli,1389
+6547,Dinas Powis,Cardiff,7490
+6548,Ruabon,Rhosllanerchrugog,3357
+6549,Cefn-mawr,Rhosllanerchrugog,7051
+6550,Risca,Newport (Newport),14958
+6551,Pontypridd,Cardiff,30457
+6552,Bradley,Wrexham,1323
+6553,Penrhyn Bay,Colwyn Bay,4432
+6554,Kilgetty,Kilgetty,1207
+6555,Tylorstown,Tonypandy,3641
+6556,Caerphilly,Cardiff,41402
+6557,Gorseinon,Gorseinon,15757
+6558,Llanmaes,Llantwit Major,403
+6559,Walwen,Flint,1336
+6560,Aberporth,Aberporth,1241
+6561,Bethesda,Bethesda,3799
+6562,Pontlottyn,Rhymney,1924
+6563,Meliden,Rhyl/Prestatyn,2066
+6564,Llanelli,Llanelli,43878
+6565,Trelales,Bridgend,818
+6566,Sandycroft,Buckley,6724
+6567,Tumble,Ammanford,4302
+6568,Nelson (Caerphilly),Treharris,4647
+6569,St Dogmaels,Cardigan,1117
+6570,Rossett,Rossett,2007
+6571,Rhigos,Rhigos,718
+6572,Llysfaen,Llanddulas/Mynydd Marian,330
+6573,Trevor,Rhosllanerchrugog,1453
+6574,Fairbourne,Fairbourne,721
+6575,Ystradgynlais,Swansea,10248
+6576,Fernhill,Aberdare,1387
+6577,Church Village,Church Village,13783
+6578,Rhymney,Rhymney,5151
+6579,Brynsadler,Llantrisant,1158
+6580,Pontllan-fraith,Newport (Newport),9220
+6581,Pontypool,Newport (Newport),28334
+6582,Rhyl,Rhyl/Prestatyn,25149
+6583,Saundersfoot,Saundersfoot,2767
+6584,Welshpool,Welshpool,5948
+6585,Nantyglo,Ebbw Vale,4635
+6586,Marshfield,Marshfield (Newport),2319
+6587,Abergele,Kinmel Bay/Abergele,9208
+6588,Penrhyn-side,Colwyn Bay,447
+6589,Ogmore Vale,Ogmore Vale/Nant-y-moel,3117
+6590,Colwyn Bay,Colwyn Bay,29405
+6591,Cardigan,Cardigan,4184
+6592,Beddau,Church Village,8236
+6593,Penarth,Cardiff,27226
+6594,Bargod,Newport (Newport),11537
+6595,Aberdare,Aberdare,29748
+6596,Blackwood,Newport (Newport),24042
+6597,Ystrad Mynach,Newport (Newport),19204
+6598,Swansea,Swansea,179485
+6599,Bridgend,Bridgend,46757
+6600,Cardiff,Cardiff,335145
+6601,Taff's Well,Cardiff,5567
+6602,Holywell,Flint,9808
+6603,Aberystwyth,Aberystwyth,18093
+6604,Brynamman,Gwaun-Cae-Gurwen/Brynamman,2608
+6605,Neath,Swansea,50658
+6606,Pen-y-groes,Ammanford,5717
+6607,Tycroes,Ammanford,3752
+6608,Ebbw Vale,Ebbw Vale,18095
+6609,Gilfach Goch,Hendreforgan/Gilfach Goch,1920
+6610,Cwmbran,Newport (Newport),46915
+6611,Deeside Industrial Park,Buckley,2134
+6612,Llandudno Junction,Bryn Pydew,10658
+6613,Flint,Flint,14907
+6614,Port Talbot,Swansea,37276
+6615,Porth,Tonypandy,14648
+6616,Pontardawe,Swansea,12333
+6617,Newport,Newport (Newport),128060
+6618,Bryn Pydew,Bryn Pydew,451
+6619,Pentre Berw,Gaerwen,391
+6620,Mynydd-bach,Mynydd-bach/Shirenewton,390

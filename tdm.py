@@ -17,9 +17,29 @@ ZONE_INFO_COLUMNS = ['ID', 'Name', 'Local Authority', 'Region', 'Type', 'Centre'
 # All region codes for Great Britain
 REGIONS = ['EAST', 'EM', 'GB', 'LON', 'NE', 'NW', 'SCOTLAND', 'SE', 'SW', 'WALES', 'WM', 'YH']
 
-# ZONE_TYPES = {
-#   1 : {}
-# }
+# TODO: Add Scotland (Glasgow, Edinburgh...)
+ZONE_TYPE_TO_CITY_OR_CONURBATION = {
+  4: [
+    "Sheffield",
+    "Leeds",
+    "Newcastle upon Tyne"
+  ],
+  5: [
+    "Liverpool",
+    "Manchester",
+    "Birmingham"
+  ],
+  6: [
+    "Sheffield",
+    "West Yorkshire",
+    "Tyneside"
+  ],
+  7: [
+    "Liverpool",
+    "Greater Manchester"
+    "West Midlands"
+  ]
+}
 
 class Coord:
   def __init__(self, lat, long):
@@ -85,7 +105,7 @@ class Zone:
     return f"{self.code}: {self.to_array()}"
 
 
-def parse_csv(csv_file):
+def parse_trip_end_csv(csv_file):
   # Read trip-end data from input csv
   te_df = pd.read_csv(f"{csv_file}.csv", header=2)
 
@@ -162,29 +182,79 @@ def parse_zone_shapefile(region):
   return zone_info
 
 
+def get_local_auth(geography):
+  geography_split = geography.split(" - ")
+
+  if ("BUASD" in geography):
+    return geography_split[1].replace(" BUASD", "")
+  else:
+    return geography.replace(" BUA", "")
+  
+
+def get_conurbation(geography):
+  geography_split = geography.split(" - ")
+
+  if ("BUASD" in geography):
+    return geography_split[0]
+  else:
+    return ""
+
+
+def parse_census_csv(csv_file):
+  # Read census data from input csv
+  census_df = pd.read_csv(f"{csv_file}.csv")
+
+  # Parse geography to get local authority and conurbation
+  census_df['Local Authority'] = census_df['geography'].map(get_local_auth)
+  census_df['Conurbation'] = census_df['geography'].map(get_conurbation)
+
+  # Remove uneeded columns and reorder for readability
+  EXCLUDED_COLUMNS = ["date", "geography", "geography code", "Rural Urban", "Males", "Females", "Lives in a household", "Lives in a communal establishment", "Schoolchild or full-time student aged 4 and over at their non term-time address", "Area (Hectares)", "Density (number of persons per hectare)"]
+  census_df = census_df.drop(columns=EXCLUDED_COLUMNS)
+  census_df = census_df[['Local Authority', 'Conurbation', 'Population']]
+
+  # Save to csv
+  census_df.to_csv(f"{csv_file}_parsed.csv")
+
+  return census_df
+
+
 def get_zone_info(region):
   zone_info_filename = f"zone_data/{region}_info.csv"
   return pd.read_csv(zone_info_filename)
 
 
+# Set types of each zone 1-17
 def get_zone_info_with_types(region):
+  # Read in existing zone info from file
   zone_info = get_zone_info(region)
 
-  # london_only = zone_info[zone_info['Region'] == 'London']
-  # print(london_only['Local Authority'].unique())
-
-  london_zone_types = pd.read_csv("zone_data/london_zone_types.csv")
+  # 2-3: Parse london inner/outer boroughs for unique local authorities
+  london_zone_types = pd.read_csv("zone_data/zone_types/london_inner_outer.csv")
   inner_only = london_zone_types[london_zone_types['Location'] == 'Inner']
   inner_london_authorities = inner_only['Local Authority'].unique()
   outer_only = london_zone_types[london_zone_types['Location'] == 'Outer']
   outer_london_authorities = outer_only['Local Authority'].unique()
 
+  # 4-7: Parse area census for unique local authorites for each city or conurbation
+  area_census = pd.read_csv("zone_data/built_up_area_census_2011_parsed.csv")
+  ne_central_conurbation = ZONE_TYPE_TO_CITY_OR_CONURBATION[4]
+  w_central_conurbation = ZONE_TYPE_TO_CITY_OR_CONURBATION[5]
+  # ne_conurbation_surrounds = 
+  # w_conurbation_surrounds = 
+  # 6 N & E Conurbation Surrounds
+  # 7 West Conurbation Surrounds
+
+  # Set zone types for given local authorities
   zone_info.loc[zone_info['Local Authority'].isin(inner_london_authorities), 'Type'] = 2
   zone_info.loc[zone_info['Local Authority'].isin(outer_london_authorities), 'Type'] = 3
 
-  zone_info = zone_info.set_index('Code')
   
-  zone_info.to_csv('zone_data/zone_info_with_types.csv')
+
+  # Reset index and save to file
+  zone_info = zone_info.set_index('Code')
+  zone_info.to_csv(f'zone_data/{region}_info.csv')
+
   return zone_info
 
 
@@ -213,16 +283,18 @@ def write_types_to_shapefile(region, info):
   zone_sf_r.close()
   zone_sf_w.close()
 
+
 def main():
   # pd.set_option('display.max_rows', None)
 
   # print(parse_csv("trip_end_data/gm_rail_2025"))
 
-  # print(parse_zone_shapefile('GB'))
+  # print(parse_zone_shapefile('LON'))
 
-  zone_info_with_types = get_zone_info_with_types('GB')
-  write_types_to_shapefile('GB', zone_info_with_types)
+  print(parse_census_csv("zone_data/zone_types/built_up_area_census_2011"))
 
+  # zone_info_with_types = get_zone_info_with_types('LON')
+  # write_types_to_shapefile('LON', zone_info_with_types)
 
 
   # print("Calculating distances...")
