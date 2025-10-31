@@ -32,13 +32,24 @@ ZONE_TYPE_TO_CITY_OR_CONURBATION = {
   6: [
     'Sheffield',
     'West Yorkshire',
-    'Tyneside'
+    'Tyneside',
+    'Doncaster',
+    'Barnsley/Dearne Valley'
   ],
   7: [
     'Liverpool',
-    'Greater Manchester'
+    'Greater Manchester',
     'West Midlands'
   ]
+}
+
+# Rural Urban Code to description
+RUC11CD_TO_RUC11 = {
+  'A1': 'Urban major conurbation',
+  'B1': 'Urban minor conurbation',
+  'C1': 'Urban city and town',
+  'D1': 'Rural town and fringe',
+  'E1': 'Rural village and dispersed'
 }
 
 class Coord:
@@ -124,7 +135,7 @@ def parse_trip_end_csv(csv_file):
   te_df = te_df[~te_df['Level'].isin(EXCLUDED_LEVELS)]
 
   # Format with more relevant columns/index
-  te_df = te_df.rename(columns={"Level": ZONE_AXIS})
+  te_df = te_df.rename(columns={'Level':ZONE_AXIS})
   te_df = te_df.drop(columns='Name')
   te_df = te_df.set_index(ZONE_AXIS)
 
@@ -219,15 +230,67 @@ def parse_census_csv(csv_file):
   return census_df
 
 
+# Read in existing info from file
 def get_zone_info(region):
   zone_info_filename = f"zone_data/{region}_info.csv"
   return pd.read_csv(zone_info_filename)
 
 
-# Set types of each zone 1-17
-def get_zone_info_with_types(region):
-  # Read in existing zone info from file
+# Get zone info with Rural Urban Codes
+# TODO: Add scotland
+def get_zone_info_with_RUC(region):
+  # Read info from existing file, drop existing RUC columns
   zone_info = get_zone_info(region)
+  zone_info = zone_info.drop(columns=['RUC11CD', 'RUC11'])
+
+  # Read 'Rural Urban' data for england and wales zone codes
+  ruc_df = pd.read_csv("zone_data/zone_types/MSOA_RUC_england_wales_2011.csv")
+
+  # Remove unwanted columns, keep just RUC11CD and RUC11
+  ruc_df = ruc_df.drop(columns=['FID','MSOA11NM'])
+  ruc_df = ruc_df.rename(columns={'MSOA11CD':ZONE_AXIS})
+  ruc_df = ruc_df.set_index(ZONE_AXIS)
+
+  # Add Rural Urban Codes to zone info
+  zone_info = pd.merge(zone_info, ruc_df, on=ZONE_AXIS, how='left')
+
+  # Reset index and save to file
+  zone_info = zone_info.set_index('Code')
+  zone_info.to_csv(f'zone_data/{region}_info.csv')
+
+  return zone_info
+
+
+# Get zone info with population
+# TODO: Add scotland
+def get_zone_info_with_population(region):
+  # Read info from existing file, drop existing population columns
+  zone_info = get_zone_info(region)
+  zone_info = zone_info.drop(columns=['Population', 'Population Density (per hectare)'])
+
+  # Read population data for england and wales
+  pop_df = pd.read_csv("zone_data/zone_types/MSOA_population_england_wales_2011.csv")
+
+  # Remove unwanted columns, keep just population and density
+  EXCLUDED_COLUMNS = ["date", "geography", "Rural Urban", "Males", "Females", "Lives in a household", "Lives in a communal establishment", "Schoolchild or full-time student aged 4 and over at their non term-time address", "Area (Hectares)"]
+  pop_df = pop_df.drop(columns=EXCLUDED_COLUMNS)
+  pop_df = pop_df.rename(columns={'geography code':ZONE_AXIS, 'Density (number of persons per hectare)':'Population Density (per hectare)'})
+  pop_df = pop_df.set_index(ZONE_AXIS)
+
+  # Add population data to zone info
+  zone_info = pd.merge(zone_info, pop_df, on=ZONE_AXIS, how='left')
+
+  # Reset index and save to file
+  zone_info = zone_info.set_index('Code')
+  zone_info.to_csv(f'zone_data/{region}_info.csv')
+
+  return zone_info
+
+# Get zone info with types of each zone 1-17
+def get_zone_info_with_types(region):
+  zone_info = get_zone_info(region)
+
+  local_auths = zone_info['Local Authority'].unique()
 
   # 2-3: Parse london inner/outer boroughs for unique local authorities
   london_zone_types = pd.read_csv("zone_data/zone_types/london_inner_outer.csv")
@@ -239,17 +302,20 @@ def get_zone_info_with_types(region):
   ne_central_conurbation = ZONE_TYPE_TO_CITY_OR_CONURBATION[4]
   w_central_conurbation = ZONE_TYPE_TO_CITY_OR_CONURBATION[5]
   ne_conurbation_surrounds = area_census[area_census['Conurbation'].isin(ZONE_TYPE_TO_CITY_OR_CONURBATION[6])]['Local Authority'].unique()
+  ne_conurbation_surrounds = list(filter(lambda local_auth: local_auth in ne_conurbation_surrounds, local_auths))
   print(ne_conurbation_surrounds)
   w_conurbation_surrounds = area_census[area_census['Conurbation'].isin(ZONE_TYPE_TO_CITY_OR_CONURBATION[7])]['Local Authority'].unique()
+  w_conurbation_surrounds = list(filter(lambda local_auth: local_auth in w_conurbation_surrounds, local_auths))
   print(w_conurbation_surrounds)
 
   # Set zone types for given local authorities
+  zone_info = zone_info.assign(Type=0)
   zone_info.loc[zone_info['Local Authority'].isin(inner_london), 'Type'] = 2
   zone_info.loc[zone_info['Local Authority'].isin(outer_london), 'Type'] = 3
-  zone_info.loc[zone_info['Local Authority'].isin(ne_central_conurbation), 'Type'] = 4
-  zone_info.loc[zone_info['Local Authority'].isin(w_central_conurbation), 'Type'] = 5
   zone_info.loc[zone_info['Local Authority'].isin(ne_conurbation_surrounds), 'Type'] = 6
   zone_info.loc[zone_info['Local Authority'].isin(w_conurbation_surrounds), 'Type'] = 7
+  zone_info.loc[(zone_info['Local Authority'].isin(ne_central_conurbation)) & (zone_info['RUC11CD'] == 'A1'), 'Type'] = 4
+  zone_info.loc[(zone_info['Local Authority'].isin(w_central_conurbation)) & (zone_info['RUC11CD'] == 'A1'), 'Type'] = 5
 
   # Reset index and save to file
   zone_info = zone_info.set_index('Code')
@@ -289,13 +355,15 @@ def main():
 
   # print(parse_csv("trip_end_data/gm_rail_2025"))
 
-  # print(parse_zone_shapefile('LON'))
+  print(parse_zone_shapefile('YH'))
 
   # print(parse_census_csv("zone_data/zone_types/built_up_area_census_2011"))
 
-  zone_info_with_types = get_zone_info_with_types('GB')
-  write_types_to_shapefile('GB', zone_info_with_types)
+  # print(get_zone_info_with_RUC('GB'))
+  # print(get_zone_info_with_population('GB'))
 
+  # zone_info_with_types = get_zone_info_with_types('GB')
+  # write_types_to_shapefile('GB', zone_info_with_types)
 
   # print("Calculating distances...")
 
