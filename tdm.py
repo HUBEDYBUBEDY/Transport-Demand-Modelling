@@ -20,24 +20,24 @@ REGIONS = ['EAST', 'EM', 'GB', 'LON', 'NE', 'NW', 'SCOTLAND', 'SE', 'SW', 'WALES
 # TODO: Add Scotland (Glasgow, Edinburgh...)
 ZONE_TYPE_TO_CITY_OR_CONURBATION = {
   4: [
-    "Sheffield",
-    "Leeds",
-    "Newcastle upon Tyne"
+    'Sheffield',
+    'Leeds',
+    'Newcastle upon Tyne'
   ],
   5: [
-    "Liverpool",
-    "Manchester",
-    "Birmingham"
+    'Liverpool',
+    'Manchester',
+    'Birmingham'
   ],
   6: [
-    "Sheffield",
-    "West Yorkshire",
-    "Tyneside"
+    'Sheffield',
+    'West Yorkshire',
+    'Tyneside'
   ],
   7: [
-    "Liverpool",
-    "Greater Manchester"
-    "West Midlands"
+    'Liverpool',
+    'Greater Manchester'
+    'West Midlands'
   ]
 }
 
@@ -231,25 +231,25 @@ def get_zone_info_with_types(region):
 
   # 2-3: Parse london inner/outer boroughs for unique local authorities
   london_zone_types = pd.read_csv("zone_data/zone_types/london_inner_outer.csv")
-  inner_only = london_zone_types[london_zone_types['Location'] == 'Inner']
-  inner_london_authorities = inner_only['Local Authority'].unique()
-  outer_only = london_zone_types[london_zone_types['Location'] == 'Outer']
-  outer_london_authorities = outer_only['Local Authority'].unique()
+  inner_london = london_zone_types[london_zone_types['Location'] == 'Inner']['Local Authority'].unique()
+  outer_london = london_zone_types[london_zone_types['Location'] == 'Outer']['Local Authority'].unique()
 
   # 4-7: Parse area census for unique local authorites for each city or conurbation
-  area_census = pd.read_csv("zone_data/built_up_area_census_2011_parsed.csv")
+  area_census = pd.read_csv("zone_data/zone_types/built_up_area_census_2011_parsed.csv")
   ne_central_conurbation = ZONE_TYPE_TO_CITY_OR_CONURBATION[4]
   w_central_conurbation = ZONE_TYPE_TO_CITY_OR_CONURBATION[5]
-  # ne_conurbation_surrounds = 
-  # w_conurbation_surrounds = 
-  # 6 N & E Conurbation Surrounds
-  # 7 West Conurbation Surrounds
+  ne_conurbation_surrounds = area_census[area_census['Conurbation'].isin(ZONE_TYPE_TO_CITY_OR_CONURBATION[6])]['Local Authority'].unique()
+  print(ne_conurbation_surrounds)
+  w_conurbation_surrounds = area_census[area_census['Conurbation'].isin(ZONE_TYPE_TO_CITY_OR_CONURBATION[7])]['Local Authority'].unique()
+  print(w_conurbation_surrounds)
 
   # Set zone types for given local authorities
-  zone_info.loc[zone_info['Local Authority'].isin(inner_london_authorities), 'Type'] = 2
-  zone_info.loc[zone_info['Local Authority'].isin(outer_london_authorities), 'Type'] = 3
-
-  
+  zone_info.loc[zone_info['Local Authority'].isin(inner_london), 'Type'] = 2
+  zone_info.loc[zone_info['Local Authority'].isin(outer_london), 'Type'] = 3
+  zone_info.loc[zone_info['Local Authority'].isin(ne_central_conurbation), 'Type'] = 4
+  zone_info.loc[zone_info['Local Authority'].isin(w_central_conurbation), 'Type'] = 5
+  zone_info.loc[zone_info['Local Authority'].isin(ne_conurbation_surrounds), 'Type'] = 6
+  zone_info.loc[zone_info['Local Authority'].isin(w_conurbation_surrounds), 'Type'] = 7
 
   # Reset index and save to file
   zone_info = zone_info.set_index('Code')
@@ -291,10 +291,10 @@ def main():
 
   # print(parse_zone_shapefile('LON'))
 
-  print(parse_census_csv("zone_data/zone_types/built_up_area_census_2011"))
+  # print(parse_census_csv("zone_data/zone_types/built_up_area_census_2011"))
 
-  # zone_info_with_types = get_zone_info_with_types('LON')
-  # write_types_to_shapefile('LON', zone_info_with_types)
+  zone_info_with_types = get_zone_info_with_types('GB')
+  write_types_to_shapefile('GB', zone_info_with_types)
 
 
   # print("Calculating distances...")
