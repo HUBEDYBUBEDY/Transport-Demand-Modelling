@@ -415,32 +415,32 @@ E02000939,1406,Wandsworth 017,Wandsworth,London,2,"(528143.2877868568, 174252.38
 E02000940,1407,Wandsworth 018,Wandsworth,London,2,"(525608.1869503777, 174183.58340847667)",A1,Urban major conurbation,7835.0,111.8
 E02000941,1408,Wandsworth 019,Wandsworth,London,2,"(526378.0605006289, 174163.78027673243)",A1,Urban major conurbation,9941.0,93.7
 E02000942,1409,Wandsworth 020,Wandsworth,London,2,"(524781.741066086, 173896.26623140683)",A1,Urban major conurbation,9665.0,95.6
-E02002271,2710,Kirklees 001,Kirklees,Yorkshire and The Humber,0,"(420011.83527238126, 428307.49645145726)",A1,Urban major conurbation,7100.0,10.6
-E02002272,2711,Kirklees 002,Kirklees,Yorkshire and The Humber,0,"(422751.9876680397, 426868.0790726535)",A1,Urban major conurbation,9445.0,17.5
-E02002273,2712,Kirklees 003,Kirklees,Yorkshire and The Humber,0,"(417735.9820923981, 426647.2644127127)",A1,Urban major conurbation,6174.0,8.0
-E02002274,2713,Kirklees 004,Kirklees,Yorkshire and The Humber,0,"(420485.7337713178, 426117.4102518093)",A1,Urban major conurbation,6999.0,19.7
-E02002275,2714,Kirklees 005,Kirklees,Yorkshire and The Humber,0,"(418825.37124501774, 425226.6739385671)",A1,Urban major conurbation,8558.0,34.5
-E02002276,2715,Kirklees 006,Kirklees,Yorkshire and The Humber,0,"(423271.86972209794, 425284.75215655094)",A1,Urban major conurbation,7281.0,23.7
-E02002277,2716,Kirklees 007,Kirklees,Yorkshire and The Humber,0,"(426249.6751633639, 424219.2945838167)",A1,Urban major conurbation,6510.0,15.8
-E02002278,2717,Kirklees 008,Kirklees,Yorkshire and The Humber,0,"(418276.43583813665, 424348.5403483797)",A1,Urban major conurbation,6372.0,20.4
-E02002279,2718,Kirklees 009,Kirklees,Yorkshire and The Humber,0,"(420657.7426460033, 424489.8821310543)",A1,Urban major conurbation,6174.0,19.8
-E02002280,2719,Kirklees 010,Kirklees,Yorkshire and The Humber,0,"(423916.3623393297, 424286.37522473064)",A1,Urban major conurbation,6248.0,41.6
-E02002281,2720,Kirklees 011,Kirklees,Yorkshire and The Humber,0,"(421896.73689409764, 423828.28976808797)",A1,Urban major conurbation,11399.0,50.3
-E02002282,2721,Kirklees 012,Kirklees,Yorkshire and The Humber,0,"(423003.7223052216, 423706.1832025217)",A1,Urban major conurbation,7203.0,62.9
-E02002283,2722,Kirklees 013,Kirklees,Yorkshire and The Humber,0,"(424536.79373033746, 423187.2373013938)",A1,Urban major conurbation,7833.0,48.5
-E02002284,2723,Kirklees 014,Kirklees,Yorkshire and The Humber,0,"(426061.0937860667, 423098.98063449765)",A1,Urban major conurbation,6054.0,20.9
-E02002285,2724,Kirklees 015,Kirklees,Yorkshire and The Humber,0,"(419387.5126503949, 422575.7737859464)",A1,Urban major conurbation,7991.0,9.8
-E02002286,2725,Kirklees 016,Kirklees,Yorkshire and The Humber,0,"(422829.9121513699, 422480.2471295321)",A1,Urban major conurbation,6076.0,41.0
-E02002287,2726,Kirklees 017,Kirklees,Yorkshire and The Humber,0,"(424092.53991425945, 422114.1802832512)",A1,Urban major conurbation,6933.0,36.6
-E02002288,2727,Kirklees 018,Kirklees,Yorkshire and The Humber,0,"(425813.4303668021, 421378.54944474826)",A1,Urban major conurbation,9273.0,29.9
-E02002289,2728,Kirklees 019,Kirklees,Yorkshire and The Humber,0,"(423296.79550167493, 421183.14514408493)",A1,Urban major conurbation,6560.0,32.2
-E02002290,2729,Kirklees 020,Kirklees,Yorkshire and The Humber,0,"(421116.51579472615, 421210.88622226234)",A1,Urban major conurbation,6229.0,17.6
-E02002291,2730,Kirklees 021,Kirklees,Yorkshire and The Humber,0,"(419408.00328234566, 420982.3174061615)",A1,Urban major conurbation,6552.0,30.4
-E02002292,2731,Kirklees 022,Kirklees,Yorkshire and The Humber,0,"(415683.0161404208, 420668.0080419873)",A1,Urban major conurbation,5708.0,10.9
-E02002293,2732,Kirklees 023,Kirklees,Yorkshire and The Humber,0,"(422716.2101839395, 420159.9073856805)",A1,Urban major conurbation,7932.0,32.8
-E02002294,2733,Kirklees 024,Kirklees,Yorkshire and The Humber,0,"(424680.7039558958, 420030.41107092187)",A1,Urban major conurbation,10691.0,31.1
-E02002295,2734,Kirklees 025,Kirklees,Yorkshire and The Humber,0,"(416533.7532993894, 419664.7363244418)",A1,Urban major conurbation,6692.0,24.1
-E02002296,2735,Kirklees 026,Kirklees,Yorkshire and The Humber,0,"(420652.01062554173, 418867.330424378)",A1,Urban major conurbation,6782.0,8.7
+E02002271,2710,Kirklees 001,Kirklees,Yorkshire and The Humber,6,"(420011.83527238126, 428307.49645145726)",A1,Urban major conurbation,7100.0,10.6
+E02002272,2711,Kirklees 002,Kirklees,Yorkshire and The Humber,6,"(422751.9876680397, 426868.0790726535)",A1,Urban major conurbation,9445.0,17.5
+E02002273,2712,Kirklees 003,Kirklees,Yorkshire and The Humber,6,"(417735.9820923981, 426647.2644127127)",A1,Urban major conurbation,6174.0,8.0
+E02002274,2713,Kirklees 004,Kirklees,Yorkshire and The Humber,6,"(420485.7337713178, 426117.4102518093)",A1,Urban major conurbation,6999.0,19.7
+E02002275,2714,Kirklees 005,Kirklees,Yorkshire and The Humber,6,"(418825.37124501774, 425226.6739385671)",A1,Urban major conurbation,8558.0,34.5
+E02002276,2715,Kirklees 006,Kirklees,Yorkshire and The Humber,6,"(423271.86972209794, 425284.75215655094)",A1,Urban major conurbation,7281.0,23.7
+E02002277,2716,Kirklees 007,Kirklees,Yorkshire and The Humber,6,"(426249.6751633639, 424219.2945838167)",A1,Urban major conurbation,6510.0,15.8
+E02002278,2717,Kirklees 008,Kirklees,Yorkshire and The Humber,6,"(418276.43583813665, 424348.5403483797)",A1,Urban major conurbation,6372.0,20.4
+E02002279,2718,Kirklees 009,Kirklees,Yorkshire and The Humber,6,"(420657.7426460033, 424489.8821310543)",A1,Urban major conurbation,6174.0,19.8
+E02002280,2719,Kirklees 010,Kirklees,Yorkshire and The Humber,6,"(423916.3623393297, 424286.37522473064)",A1,Urban major conurbation,6248.0,41.6
+E02002281,2720,Kirklees 011,Kirklees,Yorkshire and The Humber,6,"(421896.73689409764, 423828.28976808797)",A1,Urban major conurbation,11399.0,50.3
+E02002282,2721,Kirklees 012,Kirklees,Yorkshire and The Humber,6,"(423003.7223052216, 423706.1832025217)",A1,Urban major conurbation,7203.0,62.9
+E02002283,2722,Kirklees 013,Kirklees,Yorkshire and The Humber,6,"(424536.79373033746, 423187.2373013938)",A1,Urban major conurbation,7833.0,48.5
+E02002284,2723,Kirklees 014,Kirklees,Yorkshire and The Humber,6,"(426061.0937860667, 423098.98063449765)",A1,Urban major conurbation,6054.0,20.9
+E02002285,2724,Kirklees 015,Kirklees,Yorkshire and The Humber,6,"(419387.5126503949, 422575.7737859464)",A1,Urban major conurbation,7991.0,9.8
+E02002286,2725,Kirklees 016,Kirklees,Yorkshire and The Humber,6,"(422829.9121513699, 422480.2471295321)",A1,Urban major conurbation,6076.0,41.0
+E02002287,2726,Kirklees 017,Kirklees,Yorkshire and The Humber,6,"(424092.53991425945, 422114.1802832512)",A1,Urban major conurbation,6933.0,36.6
+E02002288,2727,Kirklees 018,Kirklees,Yorkshire and The Humber,6,"(425813.4303668021, 421378.54944474826)",A1,Urban major conurbation,9273.0,29.9
+E02002289,2728,Kirklees 019,Kirklees,Yorkshire and The Humber,6,"(423296.79550167493, 421183.14514408493)",A1,Urban major conurbation,6560.0,32.2
+E02002290,2729,Kirklees 020,Kirklees,Yorkshire and The Humber,6,"(421116.51579472615, 421210.88622226234)",A1,Urban major conurbation,6229.0,17.6
+E02002291,2730,Kirklees 021,Kirklees,Yorkshire and The Humber,6,"(419408.00328234566, 420982.3174061615)",A1,Urban major conurbation,6552.0,30.4
+E02002292,2731,Kirklees 022,Kirklees,Yorkshire and The Humber,6,"(415683.0161404208, 420668.0080419873)",A1,Urban major conurbation,5708.0,10.9
+E02002293,2732,Kirklees 023,Kirklees,Yorkshire and The Humber,6,"(422716.2101839395, 420159.9073856805)",A1,Urban major conurbation,7932.0,32.8
+E02002294,2733,Kirklees 024,Kirklees,Yorkshire and The Humber,6,"(424680.7039558958, 420030.41107092187)",A1,Urban major conurbation,10691.0,31.1
+E02002295,2734,Kirklees 025,Kirklees,Yorkshire and The Humber,6,"(416533.7532993894, 419664.7363244418)",A1,Urban major conurbation,6692.0,24.1
+E02002296,2735,Kirklees 026,Kirklees,Yorkshire and The Humber,6,"(420652.01062554173, 418867.330424378)",A1,Urban major conurbation,6782.0,8.7
 E02002831,3256,Leicester 005,Leicester,East Midlands,0,"(460931.9981240781, 307201.1011273953)",C1,Urban city and town,6832.0,54.6
 E02002832,3257,Leicester 006,Leicester,East Midlands,0,"(459594.722676621, 307012.3867816448)",C1,Urban city and town,8072.0,60.3
 E02002833,3258,Leicester 007,Leicester,East Midlands,0,"(460254.6606806295, 306681.6041742862)",C1,Urban city and town,8160.0,95.4
@@ -764,16 +764,16 @@ E02001558,2019,Doncaster 020,Doncaster,Yorkshire and The Humber,6,"(449646.21522
 E02001559,2020,Doncaster 021,Doncaster,Yorkshire and The Humber,6,"(454183.35345033696, 402635.61767160177)",B1,Urban minor conurbation,7742.0,8.9
 E02001560,2021,Doncaster 022,Doncaster,Yorkshire and The Humber,6,"(457335.81545438786, 402967.957577102)",B1,Urban minor conurbation,10508.0,26.4
 E02001561,2022,Doncaster 023,Doncaster,Yorkshire and The Humber,6,"(456494.19685885933, 402020.2723936927)",B1,Urban minor conurbation,6318.0,48.2
-E02002320,2759,Kirklees 050,Kirklees,Yorkshire and The Humber,0,"(412311.2894587316, 413639.1074251348)",A1,Urban major conurbation,6398.0,11.5
-E02002321,2760,Kirklees 051,Kirklees,Yorkshire and The Humber,0,"(418594.0313425347, 413071.2324707148)",C1,Urban city and town,7232.0,3.8
-E02002322,2761,Kirklees 052,Kirklees,Yorkshire and The Humber,0,"(404411.3100598564, 411975.9447995866)",D1,Rural town and fringe,6401.0,1.2
-E02002323,2762,Kirklees 053,Kirklees,Yorkshire and The Humber,0,"(414066.7759402254, 411414.2225100424)",A1,Urban major conurbation,8443.0,7.5
-E02002324,2763,Kirklees 054,Kirklees,Yorkshire and The Humber,0,"(424317.44768163975, 412491.3567777559)",D1,Rural town and fringe,6520.0,3.7
-E02002325,2764,Kirklees 055,Kirklees,Yorkshire and The Humber,0,"(409470.5115073941, 410457.0902666524)",D1,Rural town and fringe,8534.0,3.6
-E02002326,2765,Kirklees 056,Kirklees,Yorkshire and The Humber,0,"(419919.1355423444, 410829.60789332254)",D1,Rural town and fringe,6264.0,4.7
-E02002327,2766,Kirklees 057,Kirklees,Yorkshire and The Humber,0,"(423192.9966081925, 408828.1770912235)",D1,Rural town and fringe,9845.0,4.2
-E02002328,2767,Kirklees 058,Kirklees,Yorkshire and The Humber,0,"(410518.98475137085, 406398.0918814032)",C1,Urban city and town,6976.0,2.0
-E02002329,2768,Kirklees 059,Kirklees,Yorkshire and The Humber,0,"(415889.7581408064, 407013.6535803263)",A1,Urban major conurbation,11956.0,4.6
+E02002320,2759,Kirklees 050,Kirklees,Yorkshire and The Humber,6,"(412311.2894587316, 413639.1074251348)",A1,Urban major conurbation,6398.0,11.5
+E02002321,2760,Kirklees 051,Kirklees,Yorkshire and The Humber,6,"(418594.0313425347, 413071.2324707148)",C1,Urban city and town,7232.0,3.8
+E02002322,2761,Kirklees 052,Kirklees,Yorkshire and The Humber,6,"(404411.3100598564, 411975.9447995866)",D1,Rural town and fringe,6401.0,1.2
+E02002323,2762,Kirklees 053,Kirklees,Yorkshire and The Humber,6,"(414066.7759402254, 411414.2225100424)",A1,Urban major conurbation,8443.0,7.5
+E02002324,2763,Kirklees 054,Kirklees,Yorkshire and The Humber,6,"(424317.44768163975, 412491.3567777559)",D1,Rural town and fringe,6520.0,3.7
+E02002325,2764,Kirklees 055,Kirklees,Yorkshire and The Humber,6,"(409470.5115073941, 410457.0902666524)",D1,Rural town and fringe,8534.0,3.6
+E02002326,2765,Kirklees 056,Kirklees,Yorkshire and The Humber,6,"(419919.1355423444, 410829.60789332254)",D1,Rural town and fringe,6264.0,4.7
+E02002327,2766,Kirklees 057,Kirklees,Yorkshire and The Humber,6,"(423192.9966081925, 408828.1770912235)",D1,Rural town and fringe,9845.0,4.2
+E02002328,2767,Kirklees 058,Kirklees,Yorkshire and The Humber,6,"(410518.98475137085, 406398.0918814032)",C1,Urban city and town,6976.0,2.0
+E02002329,2768,Kirklees 059,Kirklees,Yorkshire and The Humber,6,"(415889.7581408064, 407013.6535803263)",A1,Urban major conurbation,11956.0,4.6
 E02002330,2769,Leeds 001,Leeds,Yorkshire and The Humber,6,"(439488.14521695056, 448310.1940653923)",C1,Urban city and town,6598.0,19.6
 E02002331,2770,Leeds 002,Leeds,Yorkshire and The Humber,6,"(442950.02066194743, 447609.91660999734)",C1,Urban city and town,6592.0,3.1
 E02002332,2771,Leeds 003,Leeds,Yorkshire and The Humber,4,"(419523.144167089, 446147.1323654072)",A1,Urban major conurbation,5849.0,20.1
@@ -1039,20 +1039,20 @@ E02002240,2679,Bradford 058,Bradford,Yorkshire and The Humber,6,"(410033.0704742
 E02002241,2680,Bradford 059,Bradford,Yorkshire and The Humber,6,"(414121.3197970128, 429246.96296519693)",A1,Urban major conurbation,11941.0,43.1
 E02002242,2681,Bradford 060,Bradford,Yorkshire and The Humber,6,"(416212.05127996946, 428941.0447435753)",A1,Urban major conurbation,7751.0,20.2
 E02002243,2682,Bradford 061,Bradford,Yorkshire and The Humber,6,"(415252.449322285, 427256.29140830104)",A1,Urban major conurbation,9336.0,16.6
-E02002244,2683,Calderdale 001,Calderdale,Yorkshire and The Humber,0,"(406592.8795656581, 430603.1946967934)",A1,Urban major conurbation,6011.0,6.5
-E02002245,2684,Calderdale 002,Calderdale,Yorkshire and The Humber,0,"(405980.26334268594, 429382.5000135611)",A1,Urban major conurbation,5627.0,10.4
-E02002246,2685,Calderdale 003,Calderdale,Yorkshire and The Humber,0,"(411723.8042489869, 428050.2400548982)",A1,Urban major conurbation,9651.0,10.9
-E02002247,2686,Calderdale 004,Calderdale,Yorkshire and The Humber,0,"(396752.6003221526, 430271.29638761753)",D1,Rural town and fringe,9374.0,1.0
-E02002248,2687,Calderdale 005,Calderdale,Yorkshire and The Humber,0,"(407335.1857754035, 427496.60865931684)",A1,Urban major conurbation,7523.0,32.7
-E02002249,2688,Calderdale 006,Calderdale,Yorkshire and The Humber,0,"(408201.5290083445, 426855.0762492016)",A1,Urban major conurbation,5522.0,45.1
-E02002250,2689,Calderdale 007,Calderdale,Yorkshire and The Humber,0,"(401309.5181672497, 425415.898937037)",D1,Rural town and fringe,8410.0,2.0
-E02002251,2690,Calderdale 008,Calderdale,Yorkshire and The Humber,0,"(409708.94439104403, 426573.11694804515)",A1,Urban major conurbation,7511.0,10.8
-E02002252,2691,Calderdale 009,Calderdale,Yorkshire and The Humber,0,"(405858.80495294277, 426253.67554609425)",A1,Urban major conurbation,6025.0,10.4
-E02002253,2692,Calderdale 010,Calderdale,Yorkshire and The Humber,0,"(407165.53592960065, 425536.39774112345)",A1,Urban major conurbation,7616.0,47.2
-E02002254,2693,Calderdale 011,Calderdale,Yorkshire and The Humber,0,"(412846.5962032143, 425845.0275169428)",A1,Urban major conurbation,5763.0,11.4
-E02002255,2694,Calderdale 012,Calderdale,Yorkshire and The Humber,0,"(408275.24073298514, 425371.17707865825)",A1,Urban major conurbation,7836.0,56.7
-E02002256,2695,Calderdale 013,Calderdale,Yorkshire and The Humber,0,"(391687.98996746575, 424772.7962096777)",C1,Urban city and town,9317.0,3.8
-E02002257,2696,Calderdale 014,Calderdale,Yorkshire and The Humber,0,"(407692.02828825224, 424620.5333840447)",A1,Urban major conurbation,6202.0,95.2
+E02002244,2683,Calderdale 001,Calderdale,Yorkshire and The Humber,6,"(406592.8795656581, 430603.1946967934)",A1,Urban major conurbation,6011.0,6.5
+E02002245,2684,Calderdale 002,Calderdale,Yorkshire and The Humber,6,"(405980.26334268594, 429382.5000135611)",A1,Urban major conurbation,5627.0,10.4
+E02002246,2685,Calderdale 003,Calderdale,Yorkshire and The Humber,6,"(411723.8042489869, 428050.2400548982)",A1,Urban major conurbation,9651.0,10.9
+E02002247,2686,Calderdale 004,Calderdale,Yorkshire and The Humber,6,"(396752.6003221526, 430271.29638761753)",D1,Rural town and fringe,9374.0,1.0
+E02002248,2687,Calderdale 005,Calderdale,Yorkshire and The Humber,6,"(407335.1857754035, 427496.60865931684)",A1,Urban major conurbation,7523.0,32.7
+E02002249,2688,Calderdale 006,Calderdale,Yorkshire and The Humber,6,"(408201.5290083445, 426855.0762492016)",A1,Urban major conurbation,5522.0,45.1
+E02002250,2689,Calderdale 007,Calderdale,Yorkshire and The Humber,6,"(401309.5181672497, 425415.898937037)",D1,Rural town and fringe,8410.0,2.0
+E02002251,2690,Calderdale 008,Calderdale,Yorkshire and The Humber,6,"(409708.94439104403, 426573.11694804515)",A1,Urban major conurbation,7511.0,10.8
+E02002252,2691,Calderdale 009,Calderdale,Yorkshire and The Humber,6,"(405858.80495294277, 426253.67554609425)",A1,Urban major conurbation,6025.0,10.4
+E02002253,2692,Calderdale 010,Calderdale,Yorkshire and The Humber,6,"(407165.53592960065, 425536.39774112345)",A1,Urban major conurbation,7616.0,47.2
+E02002254,2693,Calderdale 011,Calderdale,Yorkshire and The Humber,6,"(412846.5962032143, 425845.0275169428)",A1,Urban major conurbation,5763.0,11.4
+E02002255,2694,Calderdale 012,Calderdale,Yorkshire and The Humber,6,"(408275.24073298514, 425371.17707865825)",A1,Urban major conurbation,7836.0,56.7
+E02002256,2695,Calderdale 013,Calderdale,Yorkshire and The Humber,6,"(391687.98996746575, 424772.7962096777)",C1,Urban city and town,9317.0,3.8
+E02002257,2696,Calderdale 014,Calderdale,Yorkshire and The Humber,6,"(407692.02828825224, 424620.5333840447)",A1,Urban major conurbation,6202.0,95.2
 E02002880,3300,Nottingham 013,Nottingham,East Midlands,0,"(453695.33413848863, 342410.16098373226)",B1,Urban minor conurbation,8639.0,72.8
 E02002881,3301,Nottingham 014,Nottingham,East Midlands,0,"(451784.23718277685, 342282.4554775361)",B1,Urban minor conurbation,6175.0,31.4
 E02002882,3302,Nottingham 015,Nottingham,East Midlands,0,"(457581.16050546285, 341944.9137849967)",B1,Urban minor conurbation,8201.0,40.9
@@ -1644,124 +1644,124 @@ E02001225,1687,Stockport 039,Stockport,North West,7,"(387394.6839393865, 385342.
 E02001226,1688,Stockport 040,Stockport,North West,7,"(385611.89259840845, 385280.86067511723)",A1,Urban major conurbation,6810.0,28.0
 E02001227,1689,Stockport 041,Stockport,North West,7,"(388212.8553301727, 384706.6836974466)",A1,Urban major conurbation,5699.0,32.5
 E02001228,1690,Stockport 042,Stockport,North West,7,"(389012.5831901483, 382946.57443551294)",A1,Urban major conurbation,5411.0,7.3
-E02001229,1691,Tameside 001,Tameside,North West,0,"(397287.3461497852, 402451.886558413)",A1,Urban major conurbation,9731.0,19.1
-E02001230,1692,Tameside 002,Tameside,North West,0,"(394955.2557772193, 401587.4006253239)",A1,Urban major conurbation,6147.0,10.6
-E02001231,1693,Tameside 003,Tameside,North West,0,"(398513.38870990823, 401254.05244562245)",A1,Urban major conurbation,7150.0,9.8
-E02001232,1694,Tameside 004,Tameside,North West,0,"(395461.3220043556, 400352.91255230195)",A1,Urban major conurbation,8211.0,54.0
-E02001233,1695,Tameside 005,Tameside,North West,0,"(392726.28054471593, 400281.5586932978)",A1,Urban major conurbation,7541.0,32.1
-E02001234,1696,Tameside 006,Tameside,North West,0,"(394109.89639827976, 400180.1729148571)",A1,Urban major conurbation,7615.0,58.0
-E02001235,1697,Tameside 007,Tameside,North West,0,"(394926.26310610096, 399222.66279763595)",A1,Urban major conurbation,6559.0,37.8
-E02001236,1698,Tameside 008,Tameside,North West,0,"(396085.8769335187, 399180.31528509833)",A1,Urban major conurbation,5734.0,41.1
-E02001237,1699,Tameside 009,Tameside,North West,0,"(399773.4024638279, 399546.3156320873)",A1,Urban major conurbation,6855.0,4.6
-E02001238,1700,Tameside 010,Tameside,North West,0,"(391245.2570277513, 399029.2535014889)",A1,Urban major conurbation,7773.0,34.1
-E02001239,1701,Tameside 011,Tameside,North West,0,"(390050.1364026683, 398713.9778904324)",A1,Urban major conurbation,9077.0,47.1
-E02001240,1702,Tameside 012,Tameside,North West,0,"(389315.3630153316, 398598.20678777347)",A1,Urban major conurbation,6184.0,56.4
-E02001241,1703,Tameside 013,Tameside,North West,0,"(392901.8540202941, 398626.324025528)",A1,Urban major conurbation,9483.0,27.3
-E02001242,1704,Tameside 014,Tameside,North West,0,"(391083.7944084815, 397274.8109352741)",A1,Urban major conurbation,5707.0,18.8
-E02001243,1705,Tameside 015,Tameside,North West,0,"(397334.54605019774, 397362.0883811171)",A1,Urban major conurbation,7872.0,16.8
-E02001244,1706,Tameside 016,Tameside,North West,0,"(395811.78477035323, 397682.99366995733)",A1,Urban major conurbation,5511.0,33.6
-E02001245,1707,Tameside 017,Tameside,North West,0,"(393849.9888221987, 397391.3091241203)",A1,Urban major conurbation,7848.0,29.9
-E02001246,1708,Tameside 018,Tameside,North West,0,"(395127.19624973397, 397178.9416498076)",A1,Urban major conurbation,7289.0,44.1
-E02001247,1709,Tameside 019,Tameside,North West,0,"(392377.0226039586, 396981.8387936654)",A1,Urban major conurbation,6926.0,40.3
-E02001248,1710,Tameside 020,Tameside,North West,0,"(394925.4337825604, 395992.54135066527)",A1,Urban major conurbation,10258.0,34.7
-E02001249,1711,Tameside 021,Tameside,North West,0,"(392703.3542967632, 395644.144066329)",A1,Urban major conurbation,6269.0,43.7
-E02001250,1712,Tameside 022,Tameside,North West,0,"(396544.71122642193, 395155.073232325)",A1,Urban major conurbation,6514.0,16.6
-E02001251,1713,Tameside 023,Tameside,North West,0,"(399735.6577757253, 395638.55819780554)",A1,Urban major conurbation,6021.0,7.4
-E02001252,1714,Tameside 024,Tameside,North West,0,"(390656.54810243874, 395470.5557198516)",A1,Urban major conurbation,7491.0,30.8
-E02001253,1715,Tameside 025,Tameside,North West,0,"(391548.80830114573, 394682.1633450392)",A1,Urban major conurbation,5189.0,17.0
-E02001254,1716,Tameside 026,Tameside,North West,0,"(393422.16073568305, 395127.2124491574)",A1,Urban major conurbation,5823.0,43.4
-E02001255,1717,Tameside 027,Tameside,North West,0,"(398092.97769059683, 395102.6495135239)",A1,Urban major conurbation,6071.0,17.3
-E02001256,1718,Tameside 028,Tameside,North West,0,"(394981.6786001356, 394582.47649711167)",A1,Urban major conurbation,10137.0,43.4
-E02001257,1719,Tameside 029,Tameside,North West,0,"(393084.3528300741, 393871.51577795594)",A1,Urban major conurbation,9106.0,36.1
-E02001258,1720,Tameside 030,Tameside,North West,0,"(396063.9113034883, 393185.35946024867)",A1,Urban major conurbation,7232.0,12.5
-E02001259,1721,Trafford 001,Trafford,North West,0,"(382287.7687787709, 396304.39150788484)",A1,Urban major conurbation,10177.0,57.0
-E02001260,1722,Trafford 002,Trafford,North West,0,"(377519.37369902676, 396811.3438665448)",A1,Urban major conurbation,7632.0,11.4
-E02001261,1723,Trafford 003,Trafford,North West,0,"(380354.1287710473, 395681.4962840033)",A1,Urban major conurbation,8277.0,38.9
-E02001262,1724,Trafford 004,Trafford,North West,0,"(381547.24846357375, 395358.15071891365)",A1,Urban major conurbation,8461.0,52.6
-E02001263,1725,Trafford 005,Trafford,North West,0,"(375113.9508116034, 395586.41989189875)",A1,Urban major conurbation,8054.0,22.4
-E02001264,1726,Trafford 006,Trafford,North West,0,"(379222.66830959637, 395925.77852710977)",A1,Urban major conurbation,8149.0,20.4
-E02001265,1727,Trafford 007,Trafford,North West,0,"(373801.48229970725, 394439.733576667)",A1,Urban major conurbation,8108.0,23.5
-E02001266,1728,Trafford 008,Trafford,North West,0,"(378333.54569159396, 394522.5371711252)",A1,Urban major conurbation,6649.0,19.5
-E02001267,1729,Trafford 009,Trafford,North West,0,"(376742.31630968367, 394146.8564879644)",A1,Urban major conurbation,7422.0,27.8
-E02001268,1730,Trafford 010,Trafford,North West,0,"(375666.01782603055, 394319.1268841462)",A1,Urban major conurbation,7196.0,37.6
-E02001269,1731,Trafford 011,Trafford,North West,0,"(379966.9439206877, 394234.2723407918)",A1,Urban major conurbation,8266.0,33.8
-E02001270,1732,Trafford 012,Trafford,North West,0,"(378745.4707486899, 392654.12513720815)",A1,Urban major conurbation,7861.0,39.3
-E02001271,1733,Trafford 013,Trafford,North West,0,"(376934.00803176704, 392791.8468295263)",A1,Urban major conurbation,6547.0,28.1
-E02001272,1734,Trafford 014,Trafford,North West,0,"(379970.3948273301, 391916.74477491743)",A1,Urban major conurbation,7850.0,34.7
-E02001273,1735,Trafford 015,Trafford,North West,0,"(378889.6715076248, 391619.8170314235)",A1,Urban major conurbation,8882.0,47.4
-E02001274,1736,Trafford 016,Trafford,North West,0,"(377201.3432811006, 391450.93720896833)",A1,Urban major conurbation,7874.0,39.5
-E02001275,1737,Trafford 017,Trafford,North West,0,"(373551.6209475734, 391957.6335448758)",A1,Urban major conurbation,8395.0,7.0
-E02001276,1738,Trafford 018,Trafford,North West,0,"(380692.30550341704, 391322.9683524878)",A1,Urban major conurbation,7931.0,33.7
-E02001277,1739,Trafford 019,Trafford,North West,0,"(375913.76124039234, 390284.0362529384)",A1,Urban major conurbation,8823.0,29.4
-E02001278,1740,Trafford 020,Trafford,North West,0,"(377379.7305659561, 390135.12543381396)",A1,Urban major conurbation,8117.0,52.1
-E02001279,1741,Trafford 021,Trafford,North West,0,"(378350.00140101934, 390073.4841580372)",A1,Urban major conurbation,8426.0,48.8
-E02001280,1742,Trafford 022,Trafford,North West,0,"(379357.29868080467, 388777.07698740845)",A1,Urban major conurbation,8268.0,46.0
-E02001281,1743,Trafford 023,Trafford,North West,0,"(378362.90427938366, 388415.14472633525)",A1,Urban major conurbation,7753.0,31.2
-E02001282,1744,Trafford 024,Trafford,North West,0,"(377025.81199385156, 388619.4472362866)",A1,Urban major conurbation,9008.0,47.7
-E02001283,1745,Trafford 025,Trafford,North West,0,"(373120.2002882538, 388870.64505059493)",A1,Urban major conurbation,8645.0,4.0
-E02001284,1746,Trafford 026,Trafford,North West,0,"(377821.80141786824, 386907.51875749393)",A1,Urban major conurbation,8082.0,38.6
-E02001285,1747,Trafford 027,Trafford,North West,0,"(375995.82605960977, 386387.13582771143)",A1,Urban major conurbation,7831.0,19.5
-E02001286,1748,Trafford 028,Trafford,North West,0,"(379326.6199891288, 386124.15931404283)",A1,Urban major conurbation,7894.0,11.2
-E02001287,1749,Wigan 001,Wigan,North West,0,"(355360.61985781125, 411007.4261853964)",A1,Urban major conurbation,5685.0,11.7
-E02001288,1750,Wigan 002,Wigan,North West,0,"(356666.66214108566, 409518.6238481493)",A1,Urban major conurbation,7547.0,12.5
-E02001289,1751,Wigan 003,Wigan,North West,0,"(354164.2878124494, 408710.83411534136)",A1,Urban major conurbation,10082.0,13.5
-E02001290,1752,Wigan 004,Wigan,North West,0,"(359345.5837283356, 409474.30199582875)",D1,Rural town and fringe,6086.0,4.3
-E02001291,1753,Wigan 005,Wigan,North West,0,"(356716.32786481327, 407485.1722827154)",A1,Urban major conurbation,7675.0,31.1
-E02001292,1754,Wigan 006,Wigan,North West,0,"(358346.5150420315, 407233.07885623607)",A1,Urban major conurbation,7864.0,33.5
-E02001293,1755,Wigan 007,Wigan,North West,0,"(361354.3810834947, 406996.39260427095)",A1,Urban major conurbation,6158.0,10.6
-E02001294,1756,Wigan 008,Wigan,North West,0,"(357701.3104477557, 406217.286543199)",A1,Urban major conurbation,7832.0,46.0
-E02001295,1757,Wigan 009,Wigan,North West,0,"(359200.28135137685, 405729.88755293295)",A1,Urban major conurbation,7330.0,55.9
-E02001296,1758,Wigan 010,Wigan,North West,0,"(355831.1273944063, 405993.64445439336)",A1,Urban major conurbation,8933.0,26.4
-E02001297,1759,Wigan 011,Wigan,North West,0,"(354351.8915102001, 405987.8378998231)",A1,Urban major conurbation,6703.0,18.5
-E02001298,1760,Wigan 012,Wigan,North West,0,"(359578.00084408605, 404745.7689017699)",A1,Urban major conurbation,8131.0,15.5
-E02001299,1761,Wigan 013,Wigan,North West,0,"(361580.2767223305, 404598.62495075096)",A1,Urban major conurbation,8850.0,19.2
-E02001300,1762,Wigan 014,Wigan,North West,0,"(355450.72892277484, 404460.5791586769)",A1,Urban major conurbation,7922.0,47.3
-E02001301,1763,Wigan 015,Wigan,North West,0,"(357209.8392591267, 404760.66085004696)",A1,Urban major conurbation,8099.0,24.0
-E02001302,1764,Wigan 016,Wigan,North West,0,"(362618.28800342977, 403923.3340095111)",A1,Urban major conurbation,7846.0,43.8
-E02001303,1765,Wigan 017,Wigan,North West,0,"(367106.52796894964, 404028.3807573728)",A1,Urban major conurbation,8530.0,37.3
-E02001304,1766,Wigan 018,Wigan,North West,0,"(353722.4024320585, 402954.9319737959)",A1,Urban major conurbation,12240.0,11.4
-E02001305,1767,Wigan 019,Wigan,North West,0,"(363903.24569538434, 403342.4713495668)",A1,Urban major conurbation,8197.0,31.9
-E02001306,1768,Wigan 020,Wigan,North West,0,"(357596.45073538565, 403004.521551968)",A1,Urban major conurbation,7302.0,26.5
-E02001307,1769,Wigan 021,Wigan,North West,0,"(355332.15222196426, 402912.1396151791)",A1,Urban major conurbation,11264.0,18.2
-E02001308,1770,Wigan 022,Wigan,North West,0,"(368268.25694116094, 402767.4736296416)",A1,Urban major conurbation,5992.0,26.9
-E02001309,1771,Wigan 023,Wigan,North West,0,"(366645.68376516504, 402440.33415658266)",A1,Urban major conurbation,7669.0,15.5
-E02001310,1772,Wigan 024,Wigan,North West,0,"(359901.5164018552, 402527.98044192645)",A1,Urban major conurbation,8988.0,13.7
-E02001311,1773,Wigan 025,Wigan,North West,0,"(369724.26669836516, 402692.16127122135)",A1,Urban major conurbation,8317.0,22.5
-E02001312,1774,Wigan 026,Wigan,North West,0,"(362080.37416559324, 401628.36741966143)",A1,Urban major conurbation,7790.0,9.7
-E02001313,1775,Wigan 027,Wigan,North West,0,"(365125.7498544984, 401703.78117693204)",A1,Urban major conurbation,7893.0,29.1
-E02001314,1776,Wigan 028,Wigan,North West,0,"(369471.4063557594, 401233.10549976974)",A1,Urban major conurbation,8026.0,36.8
-E02001315,1777,Wigan 029,Wigan,North West,0,"(369809.07066670194, 399017.5069689561)",A1,Urban major conurbation,7689.0,4.3
-E02001316,1778,Wigan 030,Wigan,North West,0,"(365621.8189036192, 400476.628649097)",A1,Urban major conurbation,6546.0,55.1
-E02001317,1779,Wigan 031,Wigan,North West,0,"(367521.98000430164, 400580.6383059835)",A1,Urban major conurbation,8444.0,22.8
-E02001318,1780,Wigan 032,Wigan,North West,0,"(357338.87739580794, 401014.5072708174)",A1,Urban major conurbation,7869.0,18.5
-E02001319,1781,Wigan 033,Wigan,North West,0,"(363316.6016129923, 400434.4582512032)",A1,Urban major conurbation,7356.0,16.3
-E02001320,1782,Wigan 034,Wigan,North West,0,"(367033.24684681697, 399167.75650831586)",A1,Urban major conurbation,7663.0,26.3
-E02001321,1783,Wigan 035,Wigan,North West,0,"(359094.35316350387, 399824.40568886773)",A1,Urban major conurbation,8398.0,15.8
-E02001322,1784,Wigan 036,Wigan,North West,0,"(357351.0986651899, 399224.45444055746)",A1,Urban major conurbation,7448.0,38.7
-E02001323,1785,Wigan 037,Wigan,North West,0,"(365172.064413009, 398854.23538395297)",A1,Urban major conurbation,7535.0,19.5
-E02001324,1786,Wigan 038,Wigan,North West,0,"(360349.3686738568, 398044.16090076335)",A1,Urban major conurbation,8473.0,30.1
-E02001325,1787,Wigan 039,Wigan,North West,0,"(361366.8296737215, 397504.5299641335)",A1,Urban major conurbation,7775.0,8.6
-E02001326,1788,Wigan 040,Wigan,North West,0,"(363288.4866615561, 397840.46110587695)",A1,Urban major conurbation,7702.0,12.7
-E02001327,1789,Knowsley 001,Knowsley,North West,0,"(342337.51180362166, 399740.6844329242)",A1,Urban major conurbation,7451.0,24.6
-E02001328,1790,Knowsley 002,Knowsley,North West,0,"(340698.51424868795, 399893.93913018913)",A1,Urban major conurbation,10145.0,47.3
-E02001329,1791,Knowsley 003,Knowsley,North West,0,"(341209.2406171031, 397992.41941726144)",A1,Urban major conurbation,7603.0,26.8
-E02001330,1792,Knowsley 004,Knowsley,North West,0,"(339873.0943316152, 398122.0997836607)",A1,Urban major conurbation,8706.0,31.8
-E02001331,1793,Knowsley 005,Knowsley,North West,0,"(344094.70864392136, 396231.3295228922)",A1,Urban major conurbation,10062.0,4.2
-E02001332,1794,Knowsley 006,Knowsley,North West,0,"(343030.90055392374, 393349.2028376217)",A1,Urban major conurbation,6644.0,35.8
-E02001333,1795,Knowsley 007,Knowsley,North West,0,"(346462.73299796134, 392416.4475740052)",A1,Urban major conurbation,8200.0,29.9
-E02001334,1796,Knowsley 008,Knowsley,North West,0,"(342976.9896020976, 392277.19980403164)",A1,Urban major conurbation,5780.0,47.3
-E02001335,1797,Knowsley 009,Knowsley,North West,0,"(347760.35336274456, 392076.1272246462)",A1,Urban major conurbation,7668.0,44.3
-E02001336,1798,Knowsley 010,Knowsley,North West,0,"(345198.37815519224, 393030.9910330647)",A1,Urban major conurbation,6833.0,21.0
-E02001337,1799,Knowsley 011,Knowsley,North West,0,"(345112.31524336885, 391821.59240543237)",A1,Urban major conurbation,5933.0,31.7
-E02001338,1800,Knowsley 012,Knowsley,North West,0,"(343128.96975190437, 391353.05209720664)",A1,Urban major conurbation,5935.0,54.4
-E02001339,1801,Knowsley 013,Knowsley,North West,0,"(347026.03091528657, 390856.1719860328)",A1,Urban major conurbation,6739.0,33.8
-E02001340,1802,Knowsley 014,Knowsley,North West,0,"(341778.08805479895, 390693.016172685)",A1,Urban major conurbation,8997.0,48.9
-E02001341,1803,Knowsley 015,Knowsley,North West,0,"(345105.28451283084, 390503.6634015003)",A1,Urban major conurbation,6857.0,29.1
-E02001342,1804,Knowsley 016,Knowsley,North West,0,"(343382.11903982103, 390085.9864256742)",A1,Urban major conurbation,7172.0,21.1
-E02001343,1805,Knowsley 017,Knowsley,North West,0,"(347106.63767880684, 387774.97322210146)",A1,Urban major conurbation,7118.0,3.3
-E02001344,1806,Knowsley 018,Knowsley,North West,0,"(344157.8477877137, 386781.6748027638)",A1,Urban major conurbation,5343.0,21.0
-E02001345,1807,Knowsley 019,Knowsley,North West,0,"(344492.4066574433, 385714.7610773798)",A1,Urban major conurbation,5637.0,43.2
-E02001346,1808,Knowsley 020,Knowsley,North West,0,"(344688.3481483271, 384598.5580780754)",A1,Urban major conurbation,7070.0,21.6
+E02001229,1691,Tameside 001,Tameside,North West,7,"(397287.3461497852, 402451.886558413)",A1,Urban major conurbation,9731.0,19.1
+E02001230,1692,Tameside 002,Tameside,North West,7,"(394955.2557772193, 401587.4006253239)",A1,Urban major conurbation,6147.0,10.6
+E02001231,1693,Tameside 003,Tameside,North West,7,"(398513.38870990823, 401254.05244562245)",A1,Urban major conurbation,7150.0,9.8
+E02001232,1694,Tameside 004,Tameside,North West,7,"(395461.3220043556, 400352.91255230195)",A1,Urban major conurbation,8211.0,54.0
+E02001233,1695,Tameside 005,Tameside,North West,7,"(392726.28054471593, 400281.5586932978)",A1,Urban major conurbation,7541.0,32.1
+E02001234,1696,Tameside 006,Tameside,North West,7,"(394109.89639827976, 400180.1729148571)",A1,Urban major conurbation,7615.0,58.0
+E02001235,1697,Tameside 007,Tameside,North West,7,"(394926.26310610096, 399222.66279763595)",A1,Urban major conurbation,6559.0,37.8
+E02001236,1698,Tameside 008,Tameside,North West,7,"(396085.8769335187, 399180.31528509833)",A1,Urban major conurbation,5734.0,41.1
+E02001237,1699,Tameside 009,Tameside,North West,7,"(399773.4024638279, 399546.3156320873)",A1,Urban major conurbation,6855.0,4.6
+E02001238,1700,Tameside 010,Tameside,North West,7,"(391245.2570277513, 399029.2535014889)",A1,Urban major conurbation,7773.0,34.1
+E02001239,1701,Tameside 011,Tameside,North West,7,"(390050.1364026683, 398713.9778904324)",A1,Urban major conurbation,9077.0,47.1
+E02001240,1702,Tameside 012,Tameside,North West,7,"(389315.3630153316, 398598.20678777347)",A1,Urban major conurbation,6184.0,56.4
+E02001241,1703,Tameside 013,Tameside,North West,7,"(392901.8540202941, 398626.324025528)",A1,Urban major conurbation,9483.0,27.3
+E02001242,1704,Tameside 014,Tameside,North West,7,"(391083.7944084815, 397274.8109352741)",A1,Urban major conurbation,5707.0,18.8
+E02001243,1705,Tameside 015,Tameside,North West,7,"(397334.54605019774, 397362.0883811171)",A1,Urban major conurbation,7872.0,16.8
+E02001244,1706,Tameside 016,Tameside,North West,7,"(395811.78477035323, 397682.99366995733)",A1,Urban major conurbation,5511.0,33.6
+E02001245,1707,Tameside 017,Tameside,North West,7,"(393849.9888221987, 397391.3091241203)",A1,Urban major conurbation,7848.0,29.9
+E02001246,1708,Tameside 018,Tameside,North West,7,"(395127.19624973397, 397178.9416498076)",A1,Urban major conurbation,7289.0,44.1
+E02001247,1709,Tameside 019,Tameside,North West,7,"(392377.0226039586, 396981.8387936654)",A1,Urban major conurbation,6926.0,40.3
+E02001248,1710,Tameside 020,Tameside,North West,7,"(394925.4337825604, 395992.54135066527)",A1,Urban major conurbation,10258.0,34.7
+E02001249,1711,Tameside 021,Tameside,North West,7,"(392703.3542967632, 395644.144066329)",A1,Urban major conurbation,6269.0,43.7
+E02001250,1712,Tameside 022,Tameside,North West,7,"(396544.71122642193, 395155.073232325)",A1,Urban major conurbation,6514.0,16.6
+E02001251,1713,Tameside 023,Tameside,North West,7,"(399735.6577757253, 395638.55819780554)",A1,Urban major conurbation,6021.0,7.4
+E02001252,1714,Tameside 024,Tameside,North West,7,"(390656.54810243874, 395470.5557198516)",A1,Urban major conurbation,7491.0,30.8
+E02001253,1715,Tameside 025,Tameside,North West,7,"(391548.80830114573, 394682.1633450392)",A1,Urban major conurbation,5189.0,17.0
+E02001254,1716,Tameside 026,Tameside,North West,7,"(393422.16073568305, 395127.2124491574)",A1,Urban major conurbation,5823.0,43.4
+E02001255,1717,Tameside 027,Tameside,North West,7,"(398092.97769059683, 395102.6495135239)",A1,Urban major conurbation,6071.0,17.3
+E02001256,1718,Tameside 028,Tameside,North West,7,"(394981.6786001356, 394582.47649711167)",A1,Urban major conurbation,10137.0,43.4
+E02001257,1719,Tameside 029,Tameside,North West,7,"(393084.3528300741, 393871.51577795594)",A1,Urban major conurbation,9106.0,36.1
+E02001258,1720,Tameside 030,Tameside,North West,7,"(396063.9113034883, 393185.35946024867)",A1,Urban major conurbation,7232.0,12.5
+E02001259,1721,Trafford 001,Trafford,North West,7,"(382287.7687787709, 396304.39150788484)",A1,Urban major conurbation,10177.0,57.0
+E02001260,1722,Trafford 002,Trafford,North West,7,"(377519.37369902676, 396811.3438665448)",A1,Urban major conurbation,7632.0,11.4
+E02001261,1723,Trafford 003,Trafford,North West,7,"(380354.1287710473, 395681.4962840033)",A1,Urban major conurbation,8277.0,38.9
+E02001262,1724,Trafford 004,Trafford,North West,7,"(381547.24846357375, 395358.15071891365)",A1,Urban major conurbation,8461.0,52.6
+E02001263,1725,Trafford 005,Trafford,North West,7,"(375113.9508116034, 395586.41989189875)",A1,Urban major conurbation,8054.0,22.4
+E02001264,1726,Trafford 006,Trafford,North West,7,"(379222.66830959637, 395925.77852710977)",A1,Urban major conurbation,8149.0,20.4
+E02001265,1727,Trafford 007,Trafford,North West,7,"(373801.48229970725, 394439.733576667)",A1,Urban major conurbation,8108.0,23.5
+E02001266,1728,Trafford 008,Trafford,North West,7,"(378333.54569159396, 394522.5371711252)",A1,Urban major conurbation,6649.0,19.5
+E02001267,1729,Trafford 009,Trafford,North West,7,"(376742.31630968367, 394146.8564879644)",A1,Urban major conurbation,7422.0,27.8
+E02001268,1730,Trafford 010,Trafford,North West,7,"(375666.01782603055, 394319.1268841462)",A1,Urban major conurbation,7196.0,37.6
+E02001269,1731,Trafford 011,Trafford,North West,7,"(379966.9439206877, 394234.2723407918)",A1,Urban major conurbation,8266.0,33.8
+E02001270,1732,Trafford 012,Trafford,North West,7,"(378745.4707486899, 392654.12513720815)",A1,Urban major conurbation,7861.0,39.3
+E02001271,1733,Trafford 013,Trafford,North West,7,"(376934.00803176704, 392791.8468295263)",A1,Urban major conurbation,6547.0,28.1
+E02001272,1734,Trafford 014,Trafford,North West,7,"(379970.3948273301, 391916.74477491743)",A1,Urban major conurbation,7850.0,34.7
+E02001273,1735,Trafford 015,Trafford,North West,7,"(378889.6715076248, 391619.8170314235)",A1,Urban major conurbation,8882.0,47.4
+E02001274,1736,Trafford 016,Trafford,North West,7,"(377201.3432811006, 391450.93720896833)",A1,Urban major conurbation,7874.0,39.5
+E02001275,1737,Trafford 017,Trafford,North West,7,"(373551.6209475734, 391957.6335448758)",A1,Urban major conurbation,8395.0,7.0
+E02001276,1738,Trafford 018,Trafford,North West,7,"(380692.30550341704, 391322.9683524878)",A1,Urban major conurbation,7931.0,33.7
+E02001277,1739,Trafford 019,Trafford,North West,7,"(375913.76124039234, 390284.0362529384)",A1,Urban major conurbation,8823.0,29.4
+E02001278,1740,Trafford 020,Trafford,North West,7,"(377379.7305659561, 390135.12543381396)",A1,Urban major conurbation,8117.0,52.1
+E02001279,1741,Trafford 021,Trafford,North West,7,"(378350.00140101934, 390073.4841580372)",A1,Urban major conurbation,8426.0,48.8
+E02001280,1742,Trafford 022,Trafford,North West,7,"(379357.29868080467, 388777.07698740845)",A1,Urban major conurbation,8268.0,46.0
+E02001281,1743,Trafford 023,Trafford,North West,7,"(378362.90427938366, 388415.14472633525)",A1,Urban major conurbation,7753.0,31.2
+E02001282,1744,Trafford 024,Trafford,North West,7,"(377025.81199385156, 388619.4472362866)",A1,Urban major conurbation,9008.0,47.7
+E02001283,1745,Trafford 025,Trafford,North West,7,"(373120.2002882538, 388870.64505059493)",A1,Urban major conurbation,8645.0,4.0
+E02001284,1746,Trafford 026,Trafford,North West,7,"(377821.80141786824, 386907.51875749393)",A1,Urban major conurbation,8082.0,38.6
+E02001285,1747,Trafford 027,Trafford,North West,7,"(375995.82605960977, 386387.13582771143)",A1,Urban major conurbation,7831.0,19.5
+E02001286,1748,Trafford 028,Trafford,North West,7,"(379326.6199891288, 386124.15931404283)",A1,Urban major conurbation,7894.0,11.2
+E02001287,1749,Wigan 001,Wigan,North West,7,"(355360.61985781125, 411007.4261853964)",A1,Urban major conurbation,5685.0,11.7
+E02001288,1750,Wigan 002,Wigan,North West,7,"(356666.66214108566, 409518.6238481493)",A1,Urban major conurbation,7547.0,12.5
+E02001289,1751,Wigan 003,Wigan,North West,7,"(354164.2878124494, 408710.83411534136)",A1,Urban major conurbation,10082.0,13.5
+E02001290,1752,Wigan 004,Wigan,North West,7,"(359345.5837283356, 409474.30199582875)",D1,Rural town and fringe,6086.0,4.3
+E02001291,1753,Wigan 005,Wigan,North West,7,"(356716.32786481327, 407485.1722827154)",A1,Urban major conurbation,7675.0,31.1
+E02001292,1754,Wigan 006,Wigan,North West,7,"(358346.5150420315, 407233.07885623607)",A1,Urban major conurbation,7864.0,33.5
+E02001293,1755,Wigan 007,Wigan,North West,7,"(361354.3810834947, 406996.39260427095)",A1,Urban major conurbation,6158.0,10.6
+E02001294,1756,Wigan 008,Wigan,North West,7,"(357701.3104477557, 406217.286543199)",A1,Urban major conurbation,7832.0,46.0
+E02001295,1757,Wigan 009,Wigan,North West,7,"(359200.28135137685, 405729.88755293295)",A1,Urban major conurbation,7330.0,55.9
+E02001296,1758,Wigan 010,Wigan,North West,7,"(355831.1273944063, 405993.64445439336)",A1,Urban major conurbation,8933.0,26.4
+E02001297,1759,Wigan 011,Wigan,North West,7,"(354351.8915102001, 405987.8378998231)",A1,Urban major conurbation,6703.0,18.5
+E02001298,1760,Wigan 012,Wigan,North West,7,"(359578.00084408605, 404745.7689017699)",A1,Urban major conurbation,8131.0,15.5
+E02001299,1761,Wigan 013,Wigan,North West,7,"(361580.2767223305, 404598.62495075096)",A1,Urban major conurbation,8850.0,19.2
+E02001300,1762,Wigan 014,Wigan,North West,7,"(355450.72892277484, 404460.5791586769)",A1,Urban major conurbation,7922.0,47.3
+E02001301,1763,Wigan 015,Wigan,North West,7,"(357209.8392591267, 404760.66085004696)",A1,Urban major conurbation,8099.0,24.0
+E02001302,1764,Wigan 016,Wigan,North West,7,"(362618.28800342977, 403923.3340095111)",A1,Urban major conurbation,7846.0,43.8
+E02001303,1765,Wigan 017,Wigan,North West,7,"(367106.52796894964, 404028.3807573728)",A1,Urban major conurbation,8530.0,37.3
+E02001304,1766,Wigan 018,Wigan,North West,7,"(353722.4024320585, 402954.9319737959)",A1,Urban major conurbation,12240.0,11.4
+E02001305,1767,Wigan 019,Wigan,North West,7,"(363903.24569538434, 403342.4713495668)",A1,Urban major conurbation,8197.0,31.9
+E02001306,1768,Wigan 020,Wigan,North West,7,"(357596.45073538565, 403004.521551968)",A1,Urban major conurbation,7302.0,26.5
+E02001307,1769,Wigan 021,Wigan,North West,7,"(355332.15222196426, 402912.1396151791)",A1,Urban major conurbation,11264.0,18.2
+E02001308,1770,Wigan 022,Wigan,North West,7,"(368268.25694116094, 402767.4736296416)",A1,Urban major conurbation,5992.0,26.9
+E02001309,1771,Wigan 023,Wigan,North West,7,"(366645.68376516504, 402440.33415658266)",A1,Urban major conurbation,7669.0,15.5
+E02001310,1772,Wigan 024,Wigan,North West,7,"(359901.5164018552, 402527.98044192645)",A1,Urban major conurbation,8988.0,13.7
+E02001311,1773,Wigan 025,Wigan,North West,7,"(369724.26669836516, 402692.16127122135)",A1,Urban major conurbation,8317.0,22.5
+E02001312,1774,Wigan 026,Wigan,North West,7,"(362080.37416559324, 401628.36741966143)",A1,Urban major conurbation,7790.0,9.7
+E02001313,1775,Wigan 027,Wigan,North West,7,"(365125.7498544984, 401703.78117693204)",A1,Urban major conurbation,7893.0,29.1
+E02001314,1776,Wigan 028,Wigan,North West,7,"(369471.4063557594, 401233.10549976974)",A1,Urban major conurbation,8026.0,36.8
+E02001315,1777,Wigan 029,Wigan,North West,7,"(369809.07066670194, 399017.5069689561)",A1,Urban major conurbation,7689.0,4.3
+E02001316,1778,Wigan 030,Wigan,North West,7,"(365621.8189036192, 400476.628649097)",A1,Urban major conurbation,6546.0,55.1
+E02001317,1779,Wigan 031,Wigan,North West,7,"(367521.98000430164, 400580.6383059835)",A1,Urban major conurbation,8444.0,22.8
+E02001318,1780,Wigan 032,Wigan,North West,7,"(357338.87739580794, 401014.5072708174)",A1,Urban major conurbation,7869.0,18.5
+E02001319,1781,Wigan 033,Wigan,North West,7,"(363316.6016129923, 400434.4582512032)",A1,Urban major conurbation,7356.0,16.3
+E02001320,1782,Wigan 034,Wigan,North West,7,"(367033.24684681697, 399167.75650831586)",A1,Urban major conurbation,7663.0,26.3
+E02001321,1783,Wigan 035,Wigan,North West,7,"(359094.35316350387, 399824.40568886773)",A1,Urban major conurbation,8398.0,15.8
+E02001322,1784,Wigan 036,Wigan,North West,7,"(357351.0986651899, 399224.45444055746)",A1,Urban major conurbation,7448.0,38.7
+E02001323,1785,Wigan 037,Wigan,North West,7,"(365172.064413009, 398854.23538395297)",A1,Urban major conurbation,7535.0,19.5
+E02001324,1786,Wigan 038,Wigan,North West,7,"(360349.3686738568, 398044.16090076335)",A1,Urban major conurbation,8473.0,30.1
+E02001325,1787,Wigan 039,Wigan,North West,7,"(361366.8296737215, 397504.5299641335)",A1,Urban major conurbation,7775.0,8.6
+E02001326,1788,Wigan 040,Wigan,North West,7,"(363288.4866615561, 397840.46110587695)",A1,Urban major conurbation,7702.0,12.7
+E02001327,1789,Knowsley 001,Knowsley,North West,7,"(342337.51180362166, 399740.6844329242)",A1,Urban major conurbation,7451.0,24.6
+E02001328,1790,Knowsley 002,Knowsley,North West,7,"(340698.51424868795, 399893.93913018913)",A1,Urban major conurbation,10145.0,47.3
+E02001329,1791,Knowsley 003,Knowsley,North West,7,"(341209.2406171031, 397992.41941726144)",A1,Urban major conurbation,7603.0,26.8
+E02001330,1792,Knowsley 004,Knowsley,North West,7,"(339873.0943316152, 398122.0997836607)",A1,Urban major conurbation,8706.0,31.8
+E02001331,1793,Knowsley 005,Knowsley,North West,7,"(344094.70864392136, 396231.3295228922)",A1,Urban major conurbation,10062.0,4.2
+E02001332,1794,Knowsley 006,Knowsley,North West,7,"(343030.90055392374, 393349.2028376217)",A1,Urban major conurbation,6644.0,35.8
+E02001333,1795,Knowsley 007,Knowsley,North West,7,"(346462.73299796134, 392416.4475740052)",A1,Urban major conurbation,8200.0,29.9
+E02001334,1796,Knowsley 008,Knowsley,North West,7,"(342976.9896020976, 392277.19980403164)",A1,Urban major conurbation,5780.0,47.3
+E02001335,1797,Knowsley 009,Knowsley,North West,7,"(347760.35336274456, 392076.1272246462)",A1,Urban major conurbation,7668.0,44.3
+E02001336,1798,Knowsley 010,Knowsley,North West,7,"(345198.37815519224, 393030.9910330647)",A1,Urban major conurbation,6833.0,21.0
+E02001337,1799,Knowsley 011,Knowsley,North West,7,"(345112.31524336885, 391821.59240543237)",A1,Urban major conurbation,5933.0,31.7
+E02001338,1800,Knowsley 012,Knowsley,North West,7,"(343128.96975190437, 391353.05209720664)",A1,Urban major conurbation,5935.0,54.4
+E02001339,1801,Knowsley 013,Knowsley,North West,7,"(347026.03091528657, 390856.1719860328)",A1,Urban major conurbation,6739.0,33.8
+E02001340,1802,Knowsley 014,Knowsley,North West,7,"(341778.08805479895, 390693.016172685)",A1,Urban major conurbation,8997.0,48.9
+E02001341,1803,Knowsley 015,Knowsley,North West,7,"(345105.28451283084, 390503.6634015003)",A1,Urban major conurbation,6857.0,29.1
+E02001342,1804,Knowsley 016,Knowsley,North West,7,"(343382.11903982103, 390085.9864256742)",A1,Urban major conurbation,7172.0,21.1
+E02001343,1805,Knowsley 017,Knowsley,North West,7,"(347106.63767880684, 387774.97322210146)",A1,Urban major conurbation,7118.0,3.3
+E02001344,1806,Knowsley 018,Knowsley,North West,7,"(344157.8477877137, 386781.6748027638)",A1,Urban major conurbation,5343.0,21.0
+E02001345,1807,Knowsley 019,Knowsley,North West,7,"(344492.4066574433, 385714.7610773798)",A1,Urban major conurbation,5637.0,43.2
+E02001346,1808,Knowsley 020,Knowsley,North West,7,"(344688.3481483271, 384598.5580780754)",A1,Urban major conurbation,7070.0,21.6
 E02001347,1809,Liverpool 001,Liverpool,North West,5,"(338686.19641571556, 396977.9773800839)",A1,Urban major conurbation,7653.0,33.8
 E02001348,1810,Liverpool 002,Liverpool,North West,5,"(336850.0212943703, 397148.7092013356)",A1,Urban major conurbation,7222.0,68.3
 E02001349,1811,Liverpool 003,Liverpool,North West,5,"(336157.8790058768, 396473.72335979156)",A1,Urban major conurbation,7966.0,64.2
@@ -1820,109 +1820,109 @@ E02001402,1863,Liverpool 056,Liverpool,North West,5,"(338712.46554214595, 384888
 E02001403,1864,Liverpool 057,Liverpool,North West,5,"(339998.57389785256, 384041.4624599062)",A1,Urban major conurbation,6035.0,34.1
 E02001404,1865,Liverpool 058,Liverpool,North West,5,"(342342.96475703054, 382062.5890229756)",A1,Urban major conurbation,7260.0,8.2
 E02001405,1866,Liverpool 059,Liverpool,North West,5,"(344494.1671462087, 383205.29836677416)",A1,Urban major conurbation,9609.0,45.0
-E02001406,1867,St. Helens 001,St. Helens,North West,0,"(348521.8995096576, 400554.5289008551)",C1,Urban city and town,7779.0,2.9
-E02001407,1868,St. Helens 002,St. Helens,North West,0,"(352827.49254952825, 400233.5203513802)",D1,Rural town and fringe,6179.0,8.4
-E02001408,1869,St. Helens 003,St. Helens,North West,0,"(354798.34105246613, 398631.0603655343)",A1,Urban major conurbation,5753.0,6.2
-E02001409,1870,St. Helens 004,St. Helens,North West,0,"(351615.26031574974, 397795.9921171768)",A1,Urban major conurbation,9815.0,17.7
-E02001410,1871,St. Helens 005,St. Helens,North West,0,"(357482.86958297057, 397418.37190812477)",A1,Urban major conurbation,5837.0,8.5
-E02001411,1872,St. Helens 006,St. Helens,North West,0,"(355192.82306257525, 396485.213282267)",A1,Urban major conurbation,5871.0,24.7
-E02001412,1873,St. Helens 007,St. Helens,North West,0,"(348694.32371988567, 397281.1922855048)",A1,Urban major conurbation,8823.0,12.6
-E02001413,1874,St. Helens 008,St. Helens,North West,0,"(353317.5852264846, 396544.60556022736)",A1,Urban major conurbation,9682.0,54.1
-E02001414,1875,St. Helens 009,St. Helens,North West,0,"(347649.16801341873, 395904.6593866559)",A1,Urban major conurbation,5355.0,9.9
-E02001415,1876,St. Helens 010,St. Helens,North West,0,"(357234.80193136894, 395987.5040963145)",A1,Urban major conurbation,6592.0,29.3
-E02001416,1877,St. Helens 011,St. Helens,North West,0,"(353833.9000831117, 395591.3888414002)",A1,Urban major conurbation,5926.0,30.0
-E02001417,1878,St. Helens 012,St. Helens,North West,0,"(350676.08544785803, 395357.90119840624)",A1,Urban major conurbation,7187.0,42.4
-E02001418,1879,St. Helens 013,St. Helens,North West,0,"(357081.055839352, 395133.8596471376)",A1,Urban major conurbation,5235.0,23.8
-E02001419,1880,St. Helens 014,St. Helens,North West,0,"(352387.9002367402, 394997.1932586779)",A1,Urban major conurbation,6818.0,20.4
-E02001420,1881,St. Helens 015,St. Helens,North West,0,"(359468.3897325421, 395059.4920678481)",A1,Urban major conurbation,10206.0,13.9
-E02001421,1882,St. Helens 016,St. Helens,North West,0,"(349662.3595125854, 394816.5597991161)",A1,Urban major conurbation,10509.0,41.8
-E02001422,1883,St. Helens 017,St. Helens,North West,0,"(354122.74853662786, 394511.6905247)",A1,Urban major conurbation,6362.0,26.1
-E02001423,1884,St. Helens 018,St. Helens,North West,0,"(348310.7692123917, 393851.43077890185)",A1,Urban major conurbation,6324.0,14.4
-E02001424,1885,St. Helens 019,St. Helens,North West,0,"(350758.2573736242, 393205.39521159226)",A1,Urban major conurbation,13529.0,17.3
-E02001425,1886,St. Helens 020,St. Helens,North West,0,"(352842.32111461123, 392607.1525521603)",A1,Urban major conurbation,10460.0,34.8
-E02001426,1887,St. Helens 021,St. Helens,North West,0,"(349232.0193096457, 391591.42782701086)",A1,Urban major conurbation,5400.0,38.6
-E02001427,1888,St. Helens 022,St. Helens,North West,0,"(353626.92091361305, 390777.2560349878)",A1,Urban major conurbation,10213.0,5.5
-E02001428,1889,St. Helens 023,St. Helens,North West,0,"(349420.4434861957, 390418.53527166875)",A1,Urban major conurbation,5453.0,10.4
-E02001429,1890,Sefton 001,Sefton,North West,0,"(336361.5981961148, 421526.30249328254)",C1,Urban city and town,6751.0,12.3
-E02001430,1891,Sefton 002,Sefton,North West,0,"(336760.3278640844, 418759.55794419855)",C1,Urban city and town,7142.0,21.9
-E02001431,1892,Sefton 003,Sefton,North West,0,"(335325.0108445555, 418545.553513502)",C1,Urban city and town,7288.0,34.8
-E02001432,1893,Sefton 004,Sefton,North West,0,"(332672.32418450504, 420153.9209999487)",C1,Urban city and town,8398.0,13.5
-E02001433,1894,Sefton 005,Sefton,North West,0,"(336305.6825451328, 417349.523329644)",C1,Urban city and town,7642.0,44.4
-E02001434,1895,Sefton 006,Sefton,North West,0,"(335598.9326852136, 416678.6680736439)",C1,Urban city and town,7210.0,35.8
-E02001435,1896,Sefton 007,Sefton,North West,0,"(333798.95061869867, 416289.01074123284)",C1,Urban city and town,8058.0,55.3
-E02001436,1897,Sefton 008,Sefton,North West,0,"(334824.5234853439, 415521.05097019207)",C1,Urban city and town,8704.0,25.6
-E02001437,1898,Sefton 009,Sefton,North West,0,"(331103.4966018154, 415682.2392434848)",C1,Urban city and town,9586.0,11.2
-E02001438,1899,Sefton 010,Sefton,North West,0,"(332947.8055078617, 414099.2582694832)",C1,Urban city and town,7500.0,43.4
-E02001439,1900,Sefton 011,Sefton,North West,0,"(331858.45954160567, 412448.3797068298)",C1,Urban city and town,6291.0,28.3
-E02001440,1901,Sefton 012,Sefton,North West,0,"(329725.5562408032, 411794.05874849006)",C1,Urban city and town,5811.0,9.7
-E02001441,1902,Sefton 013,Sefton,North West,0,"(329183.7183629317, 409025.6083403054)",C1,Urban city and town,6564.0,4.9
-E02001442,1903,Sefton 014,Sefton,North West,0,"(330057.41328308405, 407701.1355639391)",C1,Urban city and town,5887.0,25.4
-E02001443,1904,Sefton 015,Sefton,North West,0,"(327208.5536813387, 405719.30189633474)",C1,Urban city and town,5664.0,11.5
-E02001444,1905,Sefton 016,Sefton,North West,0,"(330963.1621096864, 404462.0318682812)",C1,Urban city and town,5730.0,4.3
-E02001445,1906,Sefton 017,Sefton,North West,0,"(336797.4788309486, 404399.8386659282)",A1,Urban major conurbation,7021.0,10.3
-E02001446,1907,Sefton 018,Sefton,North West,0,"(338466.3501778514, 403098.8706309072)",A1,Urban major conurbation,6837.0,28.1
-E02001447,1908,Sefton 019,Sefton,North West,0,"(338630.4667828163, 401710.39969180943)",A1,Urban major conurbation,5964.0,17.1
-E02001448,1909,Sefton 020,Sefton,North West,0,"(336869.56969664025, 401787.3466615745)",A1,Urban major conurbation,6930.0,29.0
-E02001449,1910,Sefton 021,Sefton,North West,0,"(332353.1223622169, 401951.81941443344)",A1,Urban major conurbation,9241.0,5.5
-E02001450,1911,Sefton 022,Sefton,North West,0,"(330034.66288619285, 400486.32495282695)",A1,Urban major conurbation,8187.0,19.0
-E02001451,1912,Sefton 023,Sefton,North West,0,"(335279.373442103, 399901.53517499374)",A1,Urban major conurbation,6205.0,49.5
-E02001452,1913,Sefton 024,Sefton,North West,0,"(333853.78902850085, 399515.1830409812)",A1,Urban major conurbation,6623.0,40.0
-E02001453,1914,Sefton 025,Sefton,North West,0,"(332629.40815079695, 399518.3241550375)",A1,Urban major conurbation,8676.0,56.0
-E02001454,1915,Sefton 026,Sefton,North West,0,"(339325.47736912407, 400519.4741553253)",A1,Urban major conurbation,7371.0,7.3
-E02001455,1916,Sefton 027,Sefton,North West,0,"(336931.4085963918, 398761.3130175526)",A1,Urban major conurbation,7197.0,22.2
-E02001456,1917,Sefton 028,Sefton,North West,0,"(331105.3979935131, 398446.4129880738)",A1,Urban major conurbation,7521.0,46.4
-E02001457,1918,Sefton 029,Sefton,North West,0,"(335589.19819120393, 398773.1777951097)",A1,Urban major conurbation,6771.0,26.9
-E02001458,1919,Sefton 030,Sefton,North West,0,"(332023.02583160717, 398534.8541872868)",A1,Urban major conurbation,7668.0,71.2
-E02001459,1920,Sefton 031,Sefton,North West,0,"(334015.73076287337, 398307.49824317766)",A1,Urban major conurbation,7267.0,49.8
-E02001460,1921,Sefton 032,Sefton,North West,0,"(332464.3803032502, 397575.54891608417)",A1,Urban major conurbation,7528.0,24.4
-E02001461,1922,Sefton 033,Sefton,North West,0,"(334734.6827601254, 397574.3538414191)",A1,Urban major conurbation,6326.0,40.4
-E02001462,1923,Sefton 034,Sefton,North West,0,"(332836.9485981219, 396594.47209492046)",A1,Urban major conurbation,7529.0,34.2
-E02001463,1924,Sefton 035,Sefton,North West,0,"(335268.2980120008, 396845.4695712595)",A1,Urban major conurbation,6850.0,44.4
-E02001464,1925,Sefton 036,Sefton,North West,0,"(334046.6507297561, 396236.00140058383)",A1,Urban major conurbation,6867.0,71.9
-E02001465,1926,Sefton 037,Sefton,North West,0,"(333148.9875691287, 395055.3674699024)",A1,Urban major conurbation,6395.0,18.1
-E02001466,1927,Sefton 038,Sefton,North West,0,"(335016.27853227424, 395250.67923442763)",A1,Urban major conurbation,8590.0,60.9
-E02001467,1928,Wirral 001,Wirral,North West,0,"(330958.27494640177, 394128.9081474958)",A1,Urban major conurbation,7547.0,55.2
-E02001468,1929,Wirral 002,Wirral,North West,0,"(331567.38137963956, 393035.7561389649)",A1,Urban major conurbation,7841.0,77.6
-E02001469,1930,Wirral 003,Wirral,North West,0,"(328972.4431748271, 393603.3097884269)",A1,Urban major conurbation,7829.0,34.3
-E02001470,1931,Wirral 004,Wirral,North West,0,"(330040.03212720767, 392486.14151604904)",A1,Urban major conurbation,8593.0,58.6
-E02001471,1932,Wirral 005,Wirral,North West,0,"(331773.03026749246, 392074.62276865775)",A1,Urban major conurbation,7525.0,79.9
-E02001472,1933,Wirral 006,Wirral,North West,0,"(327055.907853711, 392692.28174648713)",A1,Urban major conurbation,7064.0,16.7
-E02001473,1934,Wirral 007,Wirral,North West,0,"(330468.70589401067, 391564.1987169428)",A1,Urban major conurbation,7660.0,63.6
-E02001474,1935,Wirral 008,Wirral,North West,0,"(332410.29431341926, 390894.4954137422)",A1,Urban major conurbation,7100.0,59.2
-E02001475,1936,Wirral 009,Wirral,North West,0,"(327166.8833884915, 390470.4808473425)",A1,Urban major conurbation,6168.0,23.6
-E02001476,1937,Wirral 010,Wirral,North West,0,"(330873.4690718176, 390365.79537605343)",A1,Urban major conurbation,7626.0,29.1
-E02001477,1938,Wirral 011,Wirral,North West,0,"(328885.0782486938, 390388.2770572812)",A1,Urban major conurbation,7510.0,21.0
-E02001478,1939,Wirral 012,Wirral,North West,0,"(325967.49125628016, 390023.7501858299)",A1,Urban major conurbation,7909.0,41.4
-E02001479,1940,Wirral 013,Wirral,North West,0,"(322818.1075194735, 391297.2103068584)",A1,Urban major conurbation,6173.0,8.6
-E02001480,1941,Wirral 014,Wirral,North West,0,"(319204.3113064311, 390985.46329237777)",A1,Urban major conurbation,7738.0,23.4
-E02001481,1942,Wirral 015,Wirral,North West,0,"(329364.5606612688, 389093.0086734156)",A1,Urban major conurbation,8109.0,29.5
-E02001482,1943,Wirral 016,Wirral,North West,0,"(332167.92845698714, 389201.8346765732)",A1,Urban major conurbation,7723.0,27.0
-E02001483,1944,Wirral 017,Wirral,North West,0,"(325637.8346496501, 388818.69980350375)",A1,Urban major conurbation,7396.0,39.1
-E02001484,1945,Wirral 018,Wirral,North West,0,"(326993.7878920441, 388335.1362764034)",A1,Urban major conurbation,7663.0,28.6
-E02001485,1946,Wirral 019,Wirral,North West,0,"(328123.4238549392, 388192.0158815093)",A1,Urban major conurbation,6382.0,39.3
-E02001486,1947,Wirral 020,Wirral,North West,0,"(330282.59736459196, 388171.30471390614)",A1,Urban major conurbation,8248.0,31.6
-E02001487,1948,Wirral 021,Wirral,North West,0,"(332446.9517552373, 387969.2773417515)",A1,Urban major conurbation,9284.0,50.8
-E02001488,1949,Wirral 022,Wirral,North West,0,"(331113.5402964754, 387320.5760585763)",A1,Urban major conurbation,8480.0,69.1
-E02001489,1950,Wirral 023,Wirral,North West,0,"(325081.2208133353, 386947.84065699315)",A1,Urban major conurbation,8293.0,15.6
-E02001490,1951,Wirral 024,Wirral,North West,0,"(329290.3654767221, 386773.0923777343)",A1,Urban major conurbation,8743.0,35.1
-E02001491,1952,Wirral 025,Wirral,North West,0,"(327933.8779780481, 386828.9605757854)",A1,Urban major conurbation,6833.0,34.0
-E02001492,1953,Wirral 026,Wirral,North West,0,"(320277.56031086, 386825.63816748455)",A1,Urban major conurbation,7846.0,18.2
-E02001493,1954,Wirral 027,Wirral,North West,0,"(333520.1943375424, 386870.2463105828)",A1,Urban major conurbation,7970.0,43.5
-E02001494,1955,Wirral 028,Wirral,North West,0,"(322000.81753622566, 384850.86925794155)",A1,Urban major conurbation,7113.0,11.2
-E02001495,1956,Wirral 029,Wirral,North West,0,"(332108.1823149997, 386238.4861190366)",A1,Urban major conurbation,7789.0,51.3
-E02001496,1957,Wirral 030,Wirral,North West,0,"(330383.0769961572, 386082.54033290275)",A1,Urban major conurbation,6026.0,30.4
-E02001497,1958,Wirral 031,Wirral,North West,0,"(333463.7670542595, 385290.4132114058)",A1,Urban major conurbation,7971.0,47.5
-E02001498,1959,Wirral 032,Wirral,North West,0,"(331951.1809768207, 385355.58184915106)",A1,Urban major conurbation,7568.0,40.4
-E02001499,1960,Wirral 033,Wirral,North West,0,"(323912.76134953863, 383554.6282481065)",A1,Urban major conurbation,6691.0,8.1
-E02001500,1961,Wirral 034,Wirral,North West,0,"(327826.55782038305, 384717.3949482245)",A1,Urban major conurbation,7485.0,8.9
-E02001501,1962,Wirral 035,Wirral,North West,0,"(331029.69215300557, 384092.73435135774)",A1,Urban major conurbation,7971.0,10.7
-E02001502,1963,Wirral 036,Wirral,North West,0,"(335364.4218512339, 384132.5818518684)",A1,Urban major conurbation,8342.0,15.8
-E02001503,1964,Wirral 037,Wirral,North West,0,"(326374.7573992756, 382680.45669917663)",A1,Urban major conurbation,7518.0,24.7
-E02001504,1965,Wirral 038,Wirral,North West,0,"(331494.5540753425, 381144.44925497693)",A1,Urban major conurbation,7329.0,3.3
-E02001505,1966,Wirral 039,Wirral,North West,0,"(335060.80439646856, 382085.56015076634)",A1,Urban major conurbation,6428.0,23.2
-E02001506,1967,Wirral 040,Wirral,North West,0,"(325358.92074238166, 380436.37287864106)",A1,Urban major conurbation,8980.0,8.9
-E02001507,1968,Wirral 041,Wirral,North West,0,"(334656.8599476105, 380339.5124114549)",A1,Urban major conurbation,7296.0,33.0
-E02001508,1969,Wirral 042,Wirral,North West,0,"(337407.17203433, 381179.26352794)",A1,Urban major conurbation,8023.0,13.5
+E02001406,1867,St. Helens 001,St. Helens,North West,7,"(348521.8995096576, 400554.5289008551)",C1,Urban city and town,7779.0,2.9
+E02001407,1868,St. Helens 002,St. Helens,North West,7,"(352827.49254952825, 400233.5203513802)",D1,Rural town and fringe,6179.0,8.4
+E02001408,1869,St. Helens 003,St. Helens,North West,7,"(354798.34105246613, 398631.0603655343)",A1,Urban major conurbation,5753.0,6.2
+E02001409,1870,St. Helens 004,St. Helens,North West,7,"(351615.26031574974, 397795.9921171768)",A1,Urban major conurbation,9815.0,17.7
+E02001410,1871,St. Helens 005,St. Helens,North West,7,"(357482.86958297057, 397418.37190812477)",A1,Urban major conurbation,5837.0,8.5
+E02001411,1872,St. Helens 006,St. Helens,North West,7,"(355192.82306257525, 396485.213282267)",A1,Urban major conurbation,5871.0,24.7
+E02001412,1873,St. Helens 007,St. Helens,North West,7,"(348694.32371988567, 397281.1922855048)",A1,Urban major conurbation,8823.0,12.6
+E02001413,1874,St. Helens 008,St. Helens,North West,7,"(353317.5852264846, 396544.60556022736)",A1,Urban major conurbation,9682.0,54.1
+E02001414,1875,St. Helens 009,St. Helens,North West,7,"(347649.16801341873, 395904.6593866559)",A1,Urban major conurbation,5355.0,9.9
+E02001415,1876,St. Helens 010,St. Helens,North West,7,"(357234.80193136894, 395987.5040963145)",A1,Urban major conurbation,6592.0,29.3
+E02001416,1877,St. Helens 011,St. Helens,North West,7,"(353833.9000831117, 395591.3888414002)",A1,Urban major conurbation,5926.0,30.0
+E02001417,1878,St. Helens 012,St. Helens,North West,7,"(350676.08544785803, 395357.90119840624)",A1,Urban major conurbation,7187.0,42.4
+E02001418,1879,St. Helens 013,St. Helens,North West,7,"(357081.055839352, 395133.8596471376)",A1,Urban major conurbation,5235.0,23.8
+E02001419,1880,St. Helens 014,St. Helens,North West,7,"(352387.9002367402, 394997.1932586779)",A1,Urban major conurbation,6818.0,20.4
+E02001420,1881,St. Helens 015,St. Helens,North West,7,"(359468.3897325421, 395059.4920678481)",A1,Urban major conurbation,10206.0,13.9
+E02001421,1882,St. Helens 016,St. Helens,North West,7,"(349662.3595125854, 394816.5597991161)",A1,Urban major conurbation,10509.0,41.8
+E02001422,1883,St. Helens 017,St. Helens,North West,7,"(354122.74853662786, 394511.6905247)",A1,Urban major conurbation,6362.0,26.1
+E02001423,1884,St. Helens 018,St. Helens,North West,7,"(348310.7692123917, 393851.43077890185)",A1,Urban major conurbation,6324.0,14.4
+E02001424,1885,St. Helens 019,St. Helens,North West,7,"(350758.2573736242, 393205.39521159226)",A1,Urban major conurbation,13529.0,17.3
+E02001425,1886,St. Helens 020,St. Helens,North West,7,"(352842.32111461123, 392607.1525521603)",A1,Urban major conurbation,10460.0,34.8
+E02001426,1887,St. Helens 021,St. Helens,North West,7,"(349232.0193096457, 391591.42782701086)",A1,Urban major conurbation,5400.0,38.6
+E02001427,1888,St. Helens 022,St. Helens,North West,7,"(353626.92091361305, 390777.2560349878)",A1,Urban major conurbation,10213.0,5.5
+E02001428,1889,St. Helens 023,St. Helens,North West,7,"(349420.4434861957, 390418.53527166875)",A1,Urban major conurbation,5453.0,10.4
+E02001429,1890,Sefton 001,Sefton,North West,7,"(336361.5981961148, 421526.30249328254)",C1,Urban city and town,6751.0,12.3
+E02001430,1891,Sefton 002,Sefton,North West,7,"(336760.3278640844, 418759.55794419855)",C1,Urban city and town,7142.0,21.9
+E02001431,1892,Sefton 003,Sefton,North West,7,"(335325.0108445555, 418545.553513502)",C1,Urban city and town,7288.0,34.8
+E02001432,1893,Sefton 004,Sefton,North West,7,"(332672.32418450504, 420153.9209999487)",C1,Urban city and town,8398.0,13.5
+E02001433,1894,Sefton 005,Sefton,North West,7,"(336305.6825451328, 417349.523329644)",C1,Urban city and town,7642.0,44.4
+E02001434,1895,Sefton 006,Sefton,North West,7,"(335598.9326852136, 416678.6680736439)",C1,Urban city and town,7210.0,35.8
+E02001435,1896,Sefton 007,Sefton,North West,7,"(333798.95061869867, 416289.01074123284)",C1,Urban city and town,8058.0,55.3
+E02001436,1897,Sefton 008,Sefton,North West,7,"(334824.5234853439, 415521.05097019207)",C1,Urban city and town,8704.0,25.6
+E02001437,1898,Sefton 009,Sefton,North West,7,"(331103.4966018154, 415682.2392434848)",C1,Urban city and town,9586.0,11.2
+E02001438,1899,Sefton 010,Sefton,North West,7,"(332947.8055078617, 414099.2582694832)",C1,Urban city and town,7500.0,43.4
+E02001439,1900,Sefton 011,Sefton,North West,7,"(331858.45954160567, 412448.3797068298)",C1,Urban city and town,6291.0,28.3
+E02001440,1901,Sefton 012,Sefton,North West,7,"(329725.5562408032, 411794.05874849006)",C1,Urban city and town,5811.0,9.7
+E02001441,1902,Sefton 013,Sefton,North West,7,"(329183.7183629317, 409025.6083403054)",C1,Urban city and town,6564.0,4.9
+E02001442,1903,Sefton 014,Sefton,North West,7,"(330057.41328308405, 407701.1355639391)",C1,Urban city and town,5887.0,25.4
+E02001443,1904,Sefton 015,Sefton,North West,7,"(327208.5536813387, 405719.30189633474)",C1,Urban city and town,5664.0,11.5
+E02001444,1905,Sefton 016,Sefton,North West,7,"(330963.1621096864, 404462.0318682812)",C1,Urban city and town,5730.0,4.3
+E02001445,1906,Sefton 017,Sefton,North West,7,"(336797.4788309486, 404399.8386659282)",A1,Urban major conurbation,7021.0,10.3
+E02001446,1907,Sefton 018,Sefton,North West,7,"(338466.3501778514, 403098.8706309072)",A1,Urban major conurbation,6837.0,28.1
+E02001447,1908,Sefton 019,Sefton,North West,7,"(338630.4667828163, 401710.39969180943)",A1,Urban major conurbation,5964.0,17.1
+E02001448,1909,Sefton 020,Sefton,North West,7,"(336869.56969664025, 401787.3466615745)",A1,Urban major conurbation,6930.0,29.0
+E02001449,1910,Sefton 021,Sefton,North West,7,"(332353.1223622169, 401951.81941443344)",A1,Urban major conurbation,9241.0,5.5
+E02001450,1911,Sefton 022,Sefton,North West,7,"(330034.66288619285, 400486.32495282695)",A1,Urban major conurbation,8187.0,19.0
+E02001451,1912,Sefton 023,Sefton,North West,7,"(335279.373442103, 399901.53517499374)",A1,Urban major conurbation,6205.0,49.5
+E02001452,1913,Sefton 024,Sefton,North West,7,"(333853.78902850085, 399515.1830409812)",A1,Urban major conurbation,6623.0,40.0
+E02001453,1914,Sefton 025,Sefton,North West,7,"(332629.40815079695, 399518.3241550375)",A1,Urban major conurbation,8676.0,56.0
+E02001454,1915,Sefton 026,Sefton,North West,7,"(339325.47736912407, 400519.4741553253)",A1,Urban major conurbation,7371.0,7.3
+E02001455,1916,Sefton 027,Sefton,North West,7,"(336931.4085963918, 398761.3130175526)",A1,Urban major conurbation,7197.0,22.2
+E02001456,1917,Sefton 028,Sefton,North West,7,"(331105.3979935131, 398446.4129880738)",A1,Urban major conurbation,7521.0,46.4
+E02001457,1918,Sefton 029,Sefton,North West,7,"(335589.19819120393, 398773.1777951097)",A1,Urban major conurbation,6771.0,26.9
+E02001458,1919,Sefton 030,Sefton,North West,7,"(332023.02583160717, 398534.8541872868)",A1,Urban major conurbation,7668.0,71.2
+E02001459,1920,Sefton 031,Sefton,North West,7,"(334015.73076287337, 398307.49824317766)",A1,Urban major conurbation,7267.0,49.8
+E02001460,1921,Sefton 032,Sefton,North West,7,"(332464.3803032502, 397575.54891608417)",A1,Urban major conurbation,7528.0,24.4
+E02001461,1922,Sefton 033,Sefton,North West,7,"(334734.6827601254, 397574.3538414191)",A1,Urban major conurbation,6326.0,40.4
+E02001462,1923,Sefton 034,Sefton,North West,7,"(332836.9485981219, 396594.47209492046)",A1,Urban major conurbation,7529.0,34.2
+E02001463,1924,Sefton 035,Sefton,North West,7,"(335268.2980120008, 396845.4695712595)",A1,Urban major conurbation,6850.0,44.4
+E02001464,1925,Sefton 036,Sefton,North West,7,"(334046.6507297561, 396236.00140058383)",A1,Urban major conurbation,6867.0,71.9
+E02001465,1926,Sefton 037,Sefton,North West,7,"(333148.9875691287, 395055.3674699024)",A1,Urban major conurbation,6395.0,18.1
+E02001466,1927,Sefton 038,Sefton,North West,7,"(335016.27853227424, 395250.67923442763)",A1,Urban major conurbation,8590.0,60.9
+E02001467,1928,Wirral 001,Wirral,North West,7,"(330958.27494640177, 394128.9081474958)",A1,Urban major conurbation,7547.0,55.2
+E02001468,1929,Wirral 002,Wirral,North West,7,"(331567.38137963956, 393035.7561389649)",A1,Urban major conurbation,7841.0,77.6
+E02001469,1930,Wirral 003,Wirral,North West,7,"(328972.4431748271, 393603.3097884269)",A1,Urban major conurbation,7829.0,34.3
+E02001470,1931,Wirral 004,Wirral,North West,7,"(330040.03212720767, 392486.14151604904)",A1,Urban major conurbation,8593.0,58.6
+E02001471,1932,Wirral 005,Wirral,North West,7,"(331773.03026749246, 392074.62276865775)",A1,Urban major conurbation,7525.0,79.9
+E02001472,1933,Wirral 006,Wirral,North West,7,"(327055.907853711, 392692.28174648713)",A1,Urban major conurbation,7064.0,16.7
+E02001473,1934,Wirral 007,Wirral,North West,7,"(330468.70589401067, 391564.1987169428)",A1,Urban major conurbation,7660.0,63.6
+E02001474,1935,Wirral 008,Wirral,North West,7,"(332410.29431341926, 390894.4954137422)",A1,Urban major conurbation,7100.0,59.2
+E02001475,1936,Wirral 009,Wirral,North West,7,"(327166.8833884915, 390470.4808473425)",A1,Urban major conurbation,6168.0,23.6
+E02001476,1937,Wirral 010,Wirral,North West,7,"(330873.4690718176, 390365.79537605343)",A1,Urban major conurbation,7626.0,29.1
+E02001477,1938,Wirral 011,Wirral,North West,7,"(328885.0782486938, 390388.2770572812)",A1,Urban major conurbation,7510.0,21.0
+E02001478,1939,Wirral 012,Wirral,North West,7,"(325967.49125628016, 390023.7501858299)",A1,Urban major conurbation,7909.0,41.4
+E02001479,1940,Wirral 013,Wirral,North West,7,"(322818.1075194735, 391297.2103068584)",A1,Urban major conurbation,6173.0,8.6
+E02001480,1941,Wirral 014,Wirral,North West,7,"(319204.3113064311, 390985.46329237777)",A1,Urban major conurbation,7738.0,23.4
+E02001481,1942,Wirral 015,Wirral,North West,7,"(329364.5606612688, 389093.0086734156)",A1,Urban major conurbation,8109.0,29.5
+E02001482,1943,Wirral 016,Wirral,North West,7,"(332167.92845698714, 389201.8346765732)",A1,Urban major conurbation,7723.0,27.0
+E02001483,1944,Wirral 017,Wirral,North West,7,"(325637.8346496501, 388818.69980350375)",A1,Urban major conurbation,7396.0,39.1
+E02001484,1945,Wirral 018,Wirral,North West,7,"(326993.7878920441, 388335.1362764034)",A1,Urban major conurbation,7663.0,28.6
+E02001485,1946,Wirral 019,Wirral,North West,7,"(328123.4238549392, 388192.0158815093)",A1,Urban major conurbation,6382.0,39.3
+E02001486,1947,Wirral 020,Wirral,North West,7,"(330282.59736459196, 388171.30471390614)",A1,Urban major conurbation,8248.0,31.6
+E02001487,1948,Wirral 021,Wirral,North West,7,"(332446.9517552373, 387969.2773417515)",A1,Urban major conurbation,9284.0,50.8
+E02001488,1949,Wirral 022,Wirral,North West,7,"(331113.5402964754, 387320.5760585763)",A1,Urban major conurbation,8480.0,69.1
+E02001489,1950,Wirral 023,Wirral,North West,7,"(325081.2208133353, 386947.84065699315)",A1,Urban major conurbation,8293.0,15.6
+E02001490,1951,Wirral 024,Wirral,North West,7,"(329290.3654767221, 386773.0923777343)",A1,Urban major conurbation,8743.0,35.1
+E02001491,1952,Wirral 025,Wirral,North West,7,"(327933.8779780481, 386828.9605757854)",A1,Urban major conurbation,6833.0,34.0
+E02001492,1953,Wirral 026,Wirral,North West,7,"(320277.56031086, 386825.63816748455)",A1,Urban major conurbation,7846.0,18.2
+E02001493,1954,Wirral 027,Wirral,North West,7,"(333520.1943375424, 386870.2463105828)",A1,Urban major conurbation,7970.0,43.5
+E02001494,1955,Wirral 028,Wirral,North West,7,"(322000.81753622566, 384850.86925794155)",A1,Urban major conurbation,7113.0,11.2
+E02001495,1956,Wirral 029,Wirral,North West,7,"(332108.1823149997, 386238.4861190366)",A1,Urban major conurbation,7789.0,51.3
+E02001496,1957,Wirral 030,Wirral,North West,7,"(330383.0769961572, 386082.54033290275)",A1,Urban major conurbation,6026.0,30.4
+E02001497,1958,Wirral 031,Wirral,North West,7,"(333463.7670542595, 385290.4132114058)",A1,Urban major conurbation,7971.0,47.5
+E02001498,1959,Wirral 032,Wirral,North West,7,"(331951.1809768207, 385355.58184915106)",A1,Urban major conurbation,7568.0,40.4
+E02001499,1960,Wirral 033,Wirral,North West,7,"(323912.76134953863, 383554.6282481065)",A1,Urban major conurbation,6691.0,8.1
+E02001500,1961,Wirral 034,Wirral,North West,7,"(327826.55782038305, 384717.3949482245)",A1,Urban major conurbation,7485.0,8.9
+E02001501,1962,Wirral 035,Wirral,North West,7,"(331029.69215300557, 384092.73435135774)",A1,Urban major conurbation,7971.0,10.7
+E02001502,1963,Wirral 036,Wirral,North West,7,"(335364.4218512339, 384132.5818518684)",A1,Urban major conurbation,8342.0,15.8
+E02001503,1964,Wirral 037,Wirral,North West,7,"(326374.7573992756, 382680.45669917663)",A1,Urban major conurbation,7518.0,24.7
+E02001504,1965,Wirral 038,Wirral,North West,7,"(331494.5540753425, 381144.44925497693)",A1,Urban major conurbation,7329.0,3.3
+E02001505,1966,Wirral 039,Wirral,North West,7,"(335060.80439646856, 382085.56015076634)",A1,Urban major conurbation,6428.0,23.2
+E02001506,1967,Wirral 040,Wirral,North West,7,"(325358.92074238166, 380436.37287864106)",A1,Urban major conurbation,8980.0,8.9
+E02001507,1968,Wirral 041,Wirral,North West,7,"(334656.8599476105, 380339.5124114549)",A1,Urban major conurbation,7296.0,33.0
+E02001508,1969,Wirral 042,Wirral,North West,7,"(337407.17203433, 381179.26352794)",A1,Urban major conurbation,8023.0,13.5
 E02001509,1970,Barnsley 001,Barnsley,Yorkshire and The Humber,6,"(435551.0598840097, 411254.6288559614)",B1,Urban minor conurbation,6279.0,14.1
 E02001510,1971,Barnsley 002,Barnsley,Yorkshire and The Humber,6,"(436948.169377655, 410724.0208306731)",B1,Urban minor conurbation,5878.0,12.4
 E02001511,1972,Barnsley 003,Barnsley,Yorkshire and The Humber,6,"(438975.7309115184, 410491.5355597706)",B1,Urban minor conurbation,6191.0,9.8
@@ -2003,69 +2003,69 @@ E02001609,2070,Rotherham 032,Rotherham,Yorkshire and The Humber,6,"(453287.23225
 E02001610,2071,Rotherham 033,Rotherham,Yorkshire and The Humber,6,"(450100.6972440342, 381818.86752950784)",D1,Rural town and fringe,8242.0,2.6
 E02001611,2072,Sheffield 001,Sheffield,Yorkshire and The Humber,6,"(426690.2279187181, 398553.8544662178)",C1,Urban city and town,7597.0,13.3
 E02001612,2073,Sheffield 002,Sheffield,Yorkshire and The Humber,6,"(427533.3906903772, 397086.3794950473)",C1,Urban city and town,5858.0,4.4
-E02001613,2074,Sheffield 003,Sheffield,Yorkshire and The Humber,6,"(433741.12160669547, 397194.9632510789)",B1,Urban minor conurbation,10444.0,24.4
-E02001614,2075,Sheffield 004,Sheffield,Yorkshire and The Humber,6,"(435504.0310691421, 396572.4976498054)",B1,Urban minor conurbation,11226.0,21.1
-E02001615,2076,Sheffield 005,Sheffield,Yorkshire and The Humber,6,"(434312.8090501292, 394597.1594197941)",B1,Urban minor conurbation,7519.0,6.8
-E02001616,2077,Sheffield 006,Sheffield,Yorkshire and The Humber,6,"(435697.9463692209, 393366.6247819753)",B1,Urban minor conurbation,7091.0,43.1
-E02001617,2078,Sheffield 007,Sheffield,Yorkshire and The Humber,6,"(437254.99380534573, 393207.6780130149)",B1,Urban minor conurbation,5615.0,34.4
+E02001613,2074,Sheffield 003,Sheffield,Yorkshire and The Humber,4,"(433741.12160669547, 397194.9632510789)",B1,Urban minor conurbation,10444.0,24.4
+E02001614,2075,Sheffield 004,Sheffield,Yorkshire and The Humber,4,"(435504.0310691421, 396572.4976498054)",B1,Urban minor conurbation,11226.0,21.1
+E02001615,2076,Sheffield 005,Sheffield,Yorkshire and The Humber,4,"(434312.8090501292, 394597.1594197941)",B1,Urban minor conurbation,7519.0,6.8
+E02001616,2077,Sheffield 006,Sheffield,Yorkshire and The Humber,4,"(435697.9463692209, 393366.6247819753)",B1,Urban minor conurbation,7091.0,43.1
+E02001617,2078,Sheffield 007,Sheffield,Yorkshire and The Humber,4,"(437254.99380534573, 393207.6780130149)",B1,Urban minor conurbation,5615.0,34.4
 E02001618,2079,Sheffield 008,Sheffield,Yorkshire and The Humber,6,"(423062.952416965, 394013.74914189236)",D1,Rural town and fringe,9675.0,0.8
-E02001619,2080,Sheffield 009,Sheffield,Yorkshire and The Humber,6,"(434228.1436106141, 392743.11221329204)",B1,Urban minor conurbation,9422.0,40.6
-E02001620,2081,Sheffield 010,Sheffield,Yorkshire and The Humber,6,"(436951.80446039356, 392326.07215441595)",B1,Urban minor conurbation,6568.0,46.7
-E02001621,2082,Sheffield 011,Sheffield,Yorkshire and The Humber,6,"(435652.03249970486, 392032.8666221836)",B1,Urban minor conurbation,5471.0,36.8
-E02001622,2083,Sheffield 012,Sheffield,Yorkshire and The Humber,6,"(433925.9236738228, 391383.11956806754)",B1,Urban minor conurbation,8884.0,42.0
-E02001623,2084,Sheffield 013,Sheffield,Yorkshire and The Humber,6,"(436882.1894593925, 391243.83374347445)",B1,Urban minor conurbation,8276.0,53.9
-E02001624,2085,Sheffield 014,Sheffield,Yorkshire and The Humber,6,"(438320.9310195728, 391530.6798334922)",B1,Urban minor conurbation,9679.0,27.0
-E02001625,2086,Sheffield 015,Sheffield,Yorkshire and The Humber,6,"(435242.0985858729, 391235.6397006929)",B1,Urban minor conurbation,7830.0,52.1
-E02001626,2087,Sheffield 016,Sheffield,Yorkshire and The Humber,6,"(432437.38125586795, 390610.64030082506)",B1,Urban minor conurbation,5910.0,65.0
-E02001627,2088,Sheffield 017,Sheffield,Yorkshire and The Humber,6,"(433217.90826803, 390861.9095690277)",B1,Urban minor conurbation,6070.0,18.7
-E02001628,2089,Sheffield 018,Sheffield,Yorkshire and The Humber,6,"(439904.94743685017, 390206.1436372035)",B1,Urban minor conurbation,6329.0,8.8
-E02001629,2090,Sheffield 019,Sheffield,Yorkshire and The Humber,6,"(435151.2069907128, 389965.5081123804)",B1,Urban minor conurbation,6489.0,37.7
-E02001630,2091,Sheffield 020,Sheffield,Yorkshire and The Humber,6,"(436354.47301917267, 389972.564086528)",B1,Urban minor conurbation,8681.0,43.9
-E02001631,2092,Sheffield 021,Sheffield,Yorkshire and The Humber,6,"(432216.50025853486, 389785.5265221329)",B1,Urban minor conurbation,7778.0,57.1
-E02001632,2093,Sheffield 022,Sheffield,Yorkshire and The Humber,6,"(436758.7216935341, 389102.03008736303)",B1,Urban minor conurbation,12300.0,22.2
-E02001633,2094,Sheffield 023,Sheffield,Yorkshire and The Humber,6,"(428283.78091568995, 389025.2955915212)",B1,Urban minor conurbation,7425.0,4.1
-E02001634,2095,Sheffield 024,Sheffield,Yorkshire and The Humber,6,"(433024.13822083443, 388761.36021055694)",B1,Urban minor conurbation,9214.0,64.7
-E02001635,2096,Sheffield 025,Sheffield,Yorkshire and The Humber,6,"(430310.90044483676, 387904.13071165245)",B1,Urban minor conurbation,6032.0,17.7
-E02001636,2097,Sheffield 026,Sheffield,Yorkshire and The Humber,6,"(434101.7735006211, 388617.5985778537)",B1,Urban minor conurbation,9597.0,54.5
-E02001637,2098,Sheffield 027,Sheffield,Yorkshire and The Humber,6,"(439279.4112590011, 388258.7172550321)",B1,Urban minor conurbation,6925.0,16.2
-E02001638,2099,Sheffield 028,Sheffield,Yorkshire and The Humber,6,"(433197.7548192802, 387841.3606415058)",B1,Urban minor conurbation,6362.0,138.1
-E02001639,2100,Sheffield 029,Sheffield,Yorkshire and The Humber,6,"(432505.82808422623, 387461.55215962016)",B1,Urban minor conurbation,6157.0,75.6
-E02001640,2101,Sheffield 030,Sheffield,Yorkshire and The Humber,6,"(433526.0601262516, 387351.5302776785)",B1,Urban minor conurbation,8302.0,58.3
-E02001642,2102,Sheffield 032,Sheffield,Yorkshire and The Humber,6,"(440338.95631007315, 387010.9053221584)",B1,Urban minor conurbation,9663.0,28.1
-E02001643,2103,Sheffield 033,Sheffield,Yorkshire and The Humber,6,"(431031.53126637626, 387132.8122022997)",B1,Urban minor conurbation,6292.0,18.9
-E02001646,2104,Sheffield 036,Sheffield,Yorkshire and The Humber,6,"(433574.71065534547, 386374.31212224474)",B1,Urban minor conurbation,8525.0,64.8
-E02001647,2105,Sheffield 037,Sheffield,Yorkshire and The Humber,6,"(440508.62435623806, 386220.99351805344)",B1,Urban minor conurbation,6111.0,29.4
-E02001648,2106,Sheffield 038,Sheffield,Yorkshire and The Humber,6,"(431763.9634002155, 386042.3039995897)",B1,Urban minor conurbation,8833.0,41.7
-E02001649,2107,Sheffield 039,Sheffield,Yorkshire and The Humber,6,"(438403.2940576811, 386282.1631305814)",B1,Urban minor conurbation,9428.0,30.1
-E02001650,2108,Sheffield 040,Sheffield,Yorkshire and The Humber,6,"(434544.8999164164, 385954.080540679)",B1,Urban minor conurbation,9106.0,108.4
-E02001651,2109,Sheffield 041,Sheffield,Yorkshire and The Humber,6,"(427042.4613043303, 384225.8628562758)",B1,Urban minor conurbation,8153.0,2.6
-E02001652,2110,Sheffield 042,Sheffield,Yorkshire and The Humber,6,"(435251.1407856094, 385912.70549393975)",B1,Urban minor conurbation,12330.0,80.0
-E02001653,2111,Sheffield 043,Sheffield,Yorkshire and The Humber,6,"(436570.4544636559, 385613.55888512416)",B1,Urban minor conurbation,7149.0,35.3
-E02001654,2112,Sheffield 044,Sheffield,Yorkshire and The Humber,6,"(442808.20413132897, 385016.7250576113)",B1,Urban minor conurbation,6404.0,25.3
-E02001655,2113,Sheffield 045,Sheffield,Yorkshire and The Humber,6,"(439873.2979291867, 385148.6124786111)",B1,Urban minor conurbation,7655.0,38.3
-E02001656,2114,Sheffield 046,Sheffield,Yorkshire and The Humber,6,"(433278.6993211894, 384884.41113332775)",B1,Urban minor conurbation,7799.0,55.5
-E02001657,2115,Sheffield 047,Sheffield,Yorkshire and The Humber,6,"(432454.6889759134, 384986.619979866)",B1,Urban minor conurbation,8985.0,51.1
-E02001658,2116,Sheffield 048,Sheffield,Yorkshire and The Humber,6,"(437371.3419404278, 384869.6625551449)",B1,Urban minor conurbation,5380.0,52.9
-E02001659,2117,Sheffield 049,Sheffield,Yorkshire and The Humber,6,"(441471.7414091151, 384793.88057333627)",B1,Urban minor conurbation,6124.0,26.5
-E02001660,2118,Sheffield 050,Sheffield,Yorkshire and The Humber,6,"(434077.51871233963, 384849.45133050036)",B1,Urban minor conurbation,9831.0,67.5
-E02001661,2119,Sheffield 051,Sheffield,Yorkshire and The Humber,6,"(436234.57414595946, 384638.52278419514)",B1,Urban minor conurbation,7849.0,50.7
-E02001662,2120,Sheffield 052,Sheffield,Yorkshire and The Humber,6,"(438808.2787866167, 384517.6244744699)",B1,Urban minor conurbation,7644.0,47.2
-E02001663,2121,Sheffield 053,Sheffield,Yorkshire and The Humber,6,"(435060.11185436853, 384278.53652673715)",B1,Urban minor conurbation,7694.0,55.1
-E02001664,2122,Sheffield 054,Sheffield,Yorkshire and The Humber,6,"(437952.9987476015, 383997.37100062094)",B1,Urban minor conurbation,6158.0,49.3
-E02001665,2123,Sheffield 055,Sheffield,Yorkshire and The Humber,6,"(431688.64951002045, 383750.8984965568)",B1,Urban minor conurbation,9476.0,14.5
-E02001666,2124,Sheffield 056,Sheffield,Yorkshire and The Humber,6,"(443339.10661109706, 383762.4224070257)",B1,Urban minor conurbation,6195.0,28.8
-E02001669,2125,Sheffield 059,Sheffield,Yorkshire and The Humber,6,"(434454.1083368004, 383159.62745201454)",B1,Urban minor conurbation,7707.0,55.0
-E02001670,2126,Sheffield 060,Sheffield,Yorkshire and The Humber,6,"(437226.3765200185, 383156.83824956685)",B1,Urban minor conurbation,5952.0,41.9
-E02001671,2127,Sheffield 061,Sheffield,Yorkshire and The Humber,6,"(441969.89009330724, 382966.72601701075)",B1,Urban minor conurbation,5965.0,30.2
-E02001672,2128,Sheffield 062,Sheffield,Yorkshire and The Humber,6,"(438539.47596667946, 382855.03123604564)",B1,Urban minor conurbation,6167.0,34.7
-E02001673,2129,Sheffield 063,Sheffield,Yorkshire and The Humber,6,"(444492.1105547862, 382533.94973130117)",B1,Urban minor conurbation,5597.0,24.4
-E02001674,2130,Sheffield 064,Sheffield,Yorkshire and The Humber,6,"(435812.3596397336, 382612.60818823247)",B1,Urban minor conurbation,8704.0,17.9
-E02001675,2131,Sheffield 065,Sheffield,Yorkshire and The Humber,6,"(443541.36747641634, 381936.3305132013)",B1,Urban minor conurbation,9049.0,31.6
-E02001676,2132,Sheffield 066,Sheffield,Yorkshire and The Humber,6,"(433511.8520350467, 381837.88504420215)",B1,Urban minor conurbation,6030.0,18.2
-E02001678,2133,Sheffield 068,Sheffield,Yorkshire and The Humber,6,"(430257.7823887587, 381337.92626382294)",B1,Urban minor conurbation,10018.0,7.0
-E02001679,2134,Sheffield 069,Sheffield,Yorkshire and The Humber,6,"(434372.0519204838, 381010.8634507704)",B1,Urban minor conurbation,6273.0,50.3
-E02001680,2135,Sheffield 070,Sheffield,Yorkshire and The Humber,6,"(435508.0213180946, 380749.97336416034)",B1,Urban minor conurbation,6127.0,45.6
-E02001681,2136,Sheffield 071,Sheffield,Yorkshire and The Humber,6,"(432369.8875447876, 380329.26714111236)",B1,Urban minor conurbation,7459.0,26.9
+E02001619,2080,Sheffield 009,Sheffield,Yorkshire and The Humber,4,"(434228.1436106141, 392743.11221329204)",B1,Urban minor conurbation,9422.0,40.6
+E02001620,2081,Sheffield 010,Sheffield,Yorkshire and The Humber,4,"(436951.80446039356, 392326.07215441595)",B1,Urban minor conurbation,6568.0,46.7
+E02001621,2082,Sheffield 011,Sheffield,Yorkshire and The Humber,4,"(435652.03249970486, 392032.8666221836)",B1,Urban minor conurbation,5471.0,36.8
+E02001622,2083,Sheffield 012,Sheffield,Yorkshire and The Humber,4,"(433925.9236738228, 391383.11956806754)",B1,Urban minor conurbation,8884.0,42.0
+E02001623,2084,Sheffield 013,Sheffield,Yorkshire and The Humber,4,"(436882.1894593925, 391243.83374347445)",B1,Urban minor conurbation,8276.0,53.9
+E02001624,2085,Sheffield 014,Sheffield,Yorkshire and The Humber,4,"(438320.9310195728, 391530.6798334922)",B1,Urban minor conurbation,9679.0,27.0
+E02001625,2086,Sheffield 015,Sheffield,Yorkshire and The Humber,4,"(435242.0985858729, 391235.6397006929)",B1,Urban minor conurbation,7830.0,52.1
+E02001626,2087,Sheffield 016,Sheffield,Yorkshire and The Humber,4,"(432437.38125586795, 390610.64030082506)",B1,Urban minor conurbation,5910.0,65.0
+E02001627,2088,Sheffield 017,Sheffield,Yorkshire and The Humber,4,"(433217.90826803, 390861.9095690277)",B1,Urban minor conurbation,6070.0,18.7
+E02001628,2089,Sheffield 018,Sheffield,Yorkshire and The Humber,4,"(439904.94743685017, 390206.1436372035)",B1,Urban minor conurbation,6329.0,8.8
+E02001629,2090,Sheffield 019,Sheffield,Yorkshire and The Humber,4,"(435151.2069907128, 389965.5081123804)",B1,Urban minor conurbation,6489.0,37.7
+E02001630,2091,Sheffield 020,Sheffield,Yorkshire and The Humber,4,"(436354.47301917267, 389972.564086528)",B1,Urban minor conurbation,8681.0,43.9
+E02001631,2092,Sheffield 021,Sheffield,Yorkshire and The Humber,4,"(432216.50025853486, 389785.5265221329)",B1,Urban minor conurbation,7778.0,57.1
+E02001632,2093,Sheffield 022,Sheffield,Yorkshire and The Humber,4,"(436758.7216935341, 389102.03008736303)",B1,Urban minor conurbation,12300.0,22.2
+E02001633,2094,Sheffield 023,Sheffield,Yorkshire and The Humber,4,"(428283.78091568995, 389025.2955915212)",B1,Urban minor conurbation,7425.0,4.1
+E02001634,2095,Sheffield 024,Sheffield,Yorkshire and The Humber,4,"(433024.13822083443, 388761.36021055694)",B1,Urban minor conurbation,9214.0,64.7
+E02001635,2096,Sheffield 025,Sheffield,Yorkshire and The Humber,4,"(430310.90044483676, 387904.13071165245)",B1,Urban minor conurbation,6032.0,17.7
+E02001636,2097,Sheffield 026,Sheffield,Yorkshire and The Humber,4,"(434101.7735006211, 388617.5985778537)",B1,Urban minor conurbation,9597.0,54.5
+E02001637,2098,Sheffield 027,Sheffield,Yorkshire and The Humber,4,"(439279.4112590011, 388258.7172550321)",B1,Urban minor conurbation,6925.0,16.2
+E02001638,2099,Sheffield 028,Sheffield,Yorkshire and The Humber,4,"(433197.7548192802, 387841.3606415058)",B1,Urban minor conurbation,6362.0,138.1
+E02001639,2100,Sheffield 029,Sheffield,Yorkshire and The Humber,4,"(432505.82808422623, 387461.55215962016)",B1,Urban minor conurbation,6157.0,75.6
+E02001640,2101,Sheffield 030,Sheffield,Yorkshire and The Humber,4,"(433526.0601262516, 387351.5302776785)",B1,Urban minor conurbation,8302.0,58.3
+E02001642,2102,Sheffield 032,Sheffield,Yorkshire and The Humber,4,"(440338.95631007315, 387010.9053221584)",B1,Urban minor conurbation,9663.0,28.1
+E02001643,2103,Sheffield 033,Sheffield,Yorkshire and The Humber,4,"(431031.53126637626, 387132.8122022997)",B1,Urban minor conurbation,6292.0,18.9
+E02001646,2104,Sheffield 036,Sheffield,Yorkshire and The Humber,4,"(433574.71065534547, 386374.31212224474)",B1,Urban minor conurbation,8525.0,64.8
+E02001647,2105,Sheffield 037,Sheffield,Yorkshire and The Humber,4,"(440508.62435623806, 386220.99351805344)",B1,Urban minor conurbation,6111.0,29.4
+E02001648,2106,Sheffield 038,Sheffield,Yorkshire and The Humber,4,"(431763.9634002155, 386042.3039995897)",B1,Urban minor conurbation,8833.0,41.7
+E02001649,2107,Sheffield 039,Sheffield,Yorkshire and The Humber,4,"(438403.2940576811, 386282.1631305814)",B1,Urban minor conurbation,9428.0,30.1
+E02001650,2108,Sheffield 040,Sheffield,Yorkshire and The Humber,4,"(434544.8999164164, 385954.080540679)",B1,Urban minor conurbation,9106.0,108.4
+E02001651,2109,Sheffield 041,Sheffield,Yorkshire and The Humber,4,"(427042.4613043303, 384225.8628562758)",B1,Urban minor conurbation,8153.0,2.6
+E02001652,2110,Sheffield 042,Sheffield,Yorkshire and The Humber,4,"(435251.1407856094, 385912.70549393975)",B1,Urban minor conurbation,12330.0,80.0
+E02001653,2111,Sheffield 043,Sheffield,Yorkshire and The Humber,4,"(436570.4544636559, 385613.55888512416)",B1,Urban minor conurbation,7149.0,35.3
+E02001654,2112,Sheffield 044,Sheffield,Yorkshire and The Humber,4,"(442808.20413132897, 385016.7250576113)",B1,Urban minor conurbation,6404.0,25.3
+E02001655,2113,Sheffield 045,Sheffield,Yorkshire and The Humber,4,"(439873.2979291867, 385148.6124786111)",B1,Urban minor conurbation,7655.0,38.3
+E02001656,2114,Sheffield 046,Sheffield,Yorkshire and The Humber,4,"(433278.6993211894, 384884.41113332775)",B1,Urban minor conurbation,7799.0,55.5
+E02001657,2115,Sheffield 047,Sheffield,Yorkshire and The Humber,4,"(432454.6889759134, 384986.619979866)",B1,Urban minor conurbation,8985.0,51.1
+E02001658,2116,Sheffield 048,Sheffield,Yorkshire and The Humber,4,"(437371.3419404278, 384869.6625551449)",B1,Urban minor conurbation,5380.0,52.9
+E02001659,2117,Sheffield 049,Sheffield,Yorkshire and The Humber,4,"(441471.7414091151, 384793.88057333627)",B1,Urban minor conurbation,6124.0,26.5
+E02001660,2118,Sheffield 050,Sheffield,Yorkshire and The Humber,4,"(434077.51871233963, 384849.45133050036)",B1,Urban minor conurbation,9831.0,67.5
+E02001661,2119,Sheffield 051,Sheffield,Yorkshire and The Humber,4,"(436234.57414595946, 384638.52278419514)",B1,Urban minor conurbation,7849.0,50.7
+E02001662,2120,Sheffield 052,Sheffield,Yorkshire and The Humber,4,"(438808.2787866167, 384517.6244744699)",B1,Urban minor conurbation,7644.0,47.2
+E02001663,2121,Sheffield 053,Sheffield,Yorkshire and The Humber,4,"(435060.11185436853, 384278.53652673715)",B1,Urban minor conurbation,7694.0,55.1
+E02001664,2122,Sheffield 054,Sheffield,Yorkshire and The Humber,4,"(437952.9987476015, 383997.37100062094)",B1,Urban minor conurbation,6158.0,49.3
+E02001665,2123,Sheffield 055,Sheffield,Yorkshire and The Humber,4,"(431688.64951002045, 383750.8984965568)",B1,Urban minor conurbation,9476.0,14.5
+E02001666,2124,Sheffield 056,Sheffield,Yorkshire and The Humber,4,"(443339.10661109706, 383762.4224070257)",B1,Urban minor conurbation,6195.0,28.8
+E02001669,2125,Sheffield 059,Sheffield,Yorkshire and The Humber,4,"(434454.1083368004, 383159.62745201454)",B1,Urban minor conurbation,7707.0,55.0
+E02001670,2126,Sheffield 060,Sheffield,Yorkshire and The Humber,4,"(437226.3765200185, 383156.83824956685)",B1,Urban minor conurbation,5952.0,41.9
+E02001671,2127,Sheffield 061,Sheffield,Yorkshire and The Humber,4,"(441969.89009330724, 382966.72601701075)",B1,Urban minor conurbation,5965.0,30.2
+E02001672,2128,Sheffield 062,Sheffield,Yorkshire and The Humber,4,"(438539.47596667946, 382855.03123604564)",B1,Urban minor conurbation,6167.0,34.7
+E02001673,2129,Sheffield 063,Sheffield,Yorkshire and The Humber,4,"(444492.1105547862, 382533.94973130117)",B1,Urban minor conurbation,5597.0,24.4
+E02001674,2130,Sheffield 064,Sheffield,Yorkshire and The Humber,4,"(435812.3596397336, 382612.60818823247)",B1,Urban minor conurbation,8704.0,17.9
+E02001675,2131,Sheffield 065,Sheffield,Yorkshire and The Humber,4,"(443541.36747641634, 381936.3305132013)",B1,Urban minor conurbation,9049.0,31.6
+E02001676,2132,Sheffield 066,Sheffield,Yorkshire and The Humber,4,"(433511.8520350467, 381837.88504420215)",B1,Urban minor conurbation,6030.0,18.2
+E02001678,2133,Sheffield 068,Sheffield,Yorkshire and The Humber,4,"(430257.7823887587, 381337.92626382294)",B1,Urban minor conurbation,10018.0,7.0
+E02001679,2134,Sheffield 069,Sheffield,Yorkshire and The Humber,4,"(434372.0519204838, 381010.8634507704)",B1,Urban minor conurbation,6273.0,50.3
+E02001680,2135,Sheffield 070,Sheffield,Yorkshire and The Humber,4,"(435508.0213180946, 380749.97336416034)",B1,Urban minor conurbation,6127.0,45.6
+E02001681,2136,Sheffield 071,Sheffield,Yorkshire and The Humber,4,"(432369.8875447876, 380329.26714111236)",B1,Urban minor conurbation,7459.0,26.9
 E02001682,2137,Gateshead 001,Gateshead,North East,6,"(416008.7019317589, 563587.5552383711)",A1,Urban major conurbation,7853.0,9.8
 E02001683,2138,Gateshead 002,Gateshead,North East,6,"(413191.4335597662, 563023.9825756353)",A1,Urban major conurbation,9134.0,7.0
 E02001684,2139,Gateshead 003,Gateshead,North East,6,"(428662.7375376567, 562623.8225202815)",A1,Urban major conurbation,6867.0,18.5
@@ -2119,95 +2119,95 @@ E02001734,2186,Newcastle upon Tyne 027,Newcastle upon Tyne,North East,4,"(421344
 E02001735,2187,Newcastle upon Tyne 028,Newcastle upon Tyne,North East,4,"(428640.9557546313, 564331.6345329985)",A1,Urban major conurbation,6614.0,61.5
 E02001736,2188,Newcastle upon Tyne 029,Newcastle upon Tyne,North East,4,"(422976.99707299116, 563657.5416388845)",A1,Urban major conurbation,12990.0,48.0
 E02001737,2189,Newcastle upon Tyne 030,Newcastle upon Tyne,North East,4,"(429066.05401110207, 563657.735816788)",A1,Urban major conurbation,6054.0,33.0
-E02001738,2190,North Tyneside 001,North Tyneside,North East,0,"(433836.13791969174, 574050.5845677351)",A1,Urban major conurbation,5625.0,9.3
-E02001739,2191,North Tyneside 002,North Tyneside,North East,0,"(427323.24207380443, 572998.3774479766)",A1,Urban major conurbation,7508.0,15.4
-E02001740,2192,North Tyneside 003,North Tyneside,North East,0,"(434845.9226839287, 572932.4263020362)",A1,Urban major conurbation,5789.0,48.9
-E02001741,2193,North Tyneside 004,North Tyneside,North East,0,"(424697.2600195323, 573114.5967779774)",D1,Rural town and fringe,6967.0,9.6
-E02001742,2194,North Tyneside 005,North Tyneside,North East,0,"(433823.90538890904, 572131.1558452268)",A1,Urban major conurbation,6037.0,52.5
-E02001743,2195,North Tyneside 006,North Tyneside,North East,0,"(435709.7239521187, 571909.1793676752)",A1,Urban major conurbation,7569.0,58.4
-E02001744,2196,North Tyneside 007,North Tyneside,North East,0,"(430631.66209279624, 572498.5940573502)",A1,Urban major conurbation,6531.0,8.6
-E02001745,2197,North Tyneside 008,North Tyneside,North East,0,"(427100.4010862554, 571757.775468472)",A1,Urban major conurbation,6357.0,26.8
-E02001746,2198,North Tyneside 009,North Tyneside,North East,0,"(433581.16042385204, 571139.4429466309)",A1,Urban major conurbation,8334.0,23.3
-E02001747,2199,North Tyneside 010,North Tyneside,North East,0,"(435779.72013305797, 571004.4995543843)",A1,Urban major conurbation,6180.0,49.6
-E02001748,2200,North Tyneside 011,North Tyneside,North East,0,"(431181.1550974558, 570788.42889342)",A1,Urban major conurbation,7532.0,28.2
-E02001749,2201,North Tyneside 012,North Tyneside,North East,0,"(428542.94967514, 570855.4161141139)",A1,Urban major conurbation,6161.0,24.8
-E02001750,2202,North Tyneside 013,North Tyneside,North East,0,"(434711.460325745, 570387.0278006975)",A1,Urban major conurbation,6636.0,33.7
-E02001751,2203,North Tyneside 014,North Tyneside,North East,0,"(427254.3514620088, 570447.920754857)",A1,Urban major conurbation,6039.0,38.1
-E02001752,2204,North Tyneside 015,North Tyneside,North East,0,"(432586.04594815854, 569478.8493643736)",A1,Urban major conurbation,6281.0,19.9
-E02001753,2205,North Tyneside 016,North Tyneside,North East,0,"(436659.6879992597, 569460.7721966002)",A1,Urban major conurbation,6304.0,33.7
-E02001754,2206,North Tyneside 017,North Tyneside,North East,0,"(435639.27804908255, 569565.4232166111)",A1,Urban major conurbation,6025.0,37.8
-E02001755,2207,North Tyneside 018,North Tyneside,North East,0,"(429183.26226644387, 569540.996549021)",A1,Urban major conurbation,7985.0,14.3
-E02001756,2208,North Tyneside 019,North Tyneside,North East,0,"(426620.39494907355, 569280.6509210605)",A1,Urban major conurbation,9258.0,29.7
-E02001757,2209,North Tyneside 020,North Tyneside,North East,0,"(434209.18516842334, 569081.7490755128)",A1,Urban major conurbation,5918.0,38.0
-E02001758,2210,North Tyneside 021,North Tyneside,North East,0,"(431131.5420663906, 568823.7684528016)",A1,Urban major conurbation,5599.0,34.1
-E02001759,2211,North Tyneside 022,North Tyneside,North East,0,"(435324.68583933776, 568520.3936478636)",A1,Urban major conurbation,6294.0,66.1
-E02001760,2212,North Tyneside 023,North Tyneside,North East,0,"(433523.2759519836, 568144.2206583759)",A1,Urban major conurbation,7775.0,33.3
-E02001761,2213,North Tyneside 024,North Tyneside,North East,0,"(430359.8228957761, 568086.5411592303)",A1,Urban major conurbation,5397.0,47.6
-E02001762,2214,North Tyneside 025,North Tyneside,North East,0,"(429034.1061386813, 568210.0192288973)",A1,Urban major conurbation,5588.0,23.6
-E02001763,2215,North Tyneside 026,North Tyneside,North East,0,"(432128.43666750967, 567700.4708967347)",A1,Urban major conurbation,6307.0,52.1
-E02001764,2216,North Tyneside 027,North Tyneside,North East,0,"(434388.1255347501, 566931.6566400775)",A1,Urban major conurbation,7559.0,19.9
-E02001765,2217,North Tyneside 028,North Tyneside,North East,0,"(431968.46549830894, 566705.7590190632)",A1,Urban major conurbation,7281.0,29.0
-E02001766,2218,North Tyneside 029,North Tyneside,North East,0,"(430528.01458314894, 566975.0823928447)",A1,Urban major conurbation,6927.0,32.5
-E02001767,2219,North Tyneside 030,North Tyneside,North East,0,"(429382.9724121838, 566604.5525742254)",A1,Urban major conurbation,7038.0,32.1
-E02001768,2220,South Tyneside 001,South Tyneside,North East,0,"(437057.82608903165, 567451.8726798159)",A1,Urban major conurbation,8446.0,42.7
-E02001769,2221,South Tyneside 002,South Tyneside,North East,0,"(436056.5790417006, 566502.4647388036)",A1,Urban major conurbation,7396.0,36.4
-E02001770,2222,South Tyneside 003,South Tyneside,North East,0,"(437184.3520272771, 566013.70810924)",A1,Urban major conurbation,6552.0,78.3
-E02001771,2223,South Tyneside 004,South Tyneside,North East,0,"(438627.1693432605, 565969.3394526023)",A1,Urban major conurbation,6405.0,28.2
-E02001772,2224,South Tyneside 005,South Tyneside,North East,0,"(436806.08728664904, 565014.9756449797)",A1,Urban major conurbation,5412.0,44.2
-E02001773,2225,South Tyneside 006,South Tyneside,North East,0,"(437711.31935304956, 565075.5344368066)",A1,Urban major conurbation,5457.0,43.2
-E02001774,2226,South Tyneside 007,South Tyneside,North East,0,"(433414.9847720604, 565305.2370883533)",A1,Urban major conurbation,5495.0,16.8
-E02001775,2227,South Tyneside 008,South Tyneside,North East,0,"(438598.48853319004, 564849.2187996801)",A1,Urban major conurbation,5637.0,65.0
-E02001776,2228,South Tyneside 009,South Tyneside,North East,0,"(431692.7781453464, 564952.812990812)",A1,Urban major conurbation,8387.0,42.9
-E02001777,2229,South Tyneside 010,South Tyneside,North East,0,"(430477.76830013987, 564505.7017499976)",A1,Urban major conurbation,6330.0,31.0
-E02001778,2230,South Tyneside 011,South Tyneside,North East,0,"(436235.4410461331, 564353.2443368352)",A1,Urban major conurbation,6152.0,58.1
-E02001779,2231,South Tyneside 012,South Tyneside,North East,0,"(435003.32262324414, 564702.7937083769)",A1,Urban major conurbation,5449.0,20.3
-E02001780,2232,South Tyneside 013,South Tyneside,North East,0,"(438165.1537107771, 563902.48999893)",A1,Urban major conurbation,5194.0,43.3
-E02001781,2233,South Tyneside 014,South Tyneside,North East,0,"(434374.1513168926, 563476.8296456519)",A1,Urban major conurbation,5419.0,46.9
-E02001782,2234,South Tyneside 015,South Tyneside,North East,0,"(431521.89420319936, 563337.6293036056)",A1,Urban major conurbation,8656.0,26.6
-E02001783,2235,South Tyneside 016,South Tyneside,North East,0,"(435599.15427750954, 563203.2399126858)",A1,Urban major conurbation,6679.0,45.1
-E02001784,2236,South Tyneside 017,South Tyneside,North East,0,"(433171.5692728942, 563516.3477062738)",A1,Urban major conurbation,6837.0,29.4
-E02001785,2237,South Tyneside 018,South Tyneside,North East,0,"(440334.93014567345, 562905.071342611)",C1,Urban city and town,7902.0,12.0
-E02001786,2238,South Tyneside 019,South Tyneside,North East,0,"(436836.6606765347, 563352.7339962316)",A1,Urban major conurbation,7015.0,35.8
-E02001787,2239,South Tyneside 020,South Tyneside,North East,0,"(432571.47763292614, 561113.793032165)",A1,Urban major conurbation,5623.0,7.0
-E02001788,2240,South Tyneside 021,South Tyneside,North East,0,"(434638.49360192305, 562083.6802558678)",A1,Urban major conurbation,5899.0,28.4
-E02001789,2241,South Tyneside 022,South Tyneside,North East,0,"(438186.451793514, 562446.7512779977)",A1,Urban major conurbation,5829.0,9.2
-E02001790,2242,South Tyneside 023,South Tyneside,North East,0,"(436301.46116425993, 560885.5384773379)",A1,Urban major conurbation,5956.0,7.0
-E02001791,2243,Sunderland 001,Sunderland,North East,0,"(439123.2451475608, 559998.0755909353)",A1,Urban major conurbation,5788.0,30.2
-E02001792,2244,Sunderland 002,Sunderland,North East,0,"(440399.3504379033, 559980.0117440064)",A1,Urban major conurbation,7133.0,43.5
-E02001793,2245,Sunderland 003,Sunderland,North East,0,"(435560.39231220505, 559495.9899245197)",A1,Urban major conurbation,8383.0,43.8
-E02001794,2246,Sunderland 004,Sunderland,North East,0,"(437629.13741368183, 559397.566309859)",A1,Urban major conurbation,8674.0,33.6
-E02001795,2247,Sunderland 005,Sunderland,North East,0,"(438442.71146356873, 558482.2000485605)",A1,Urban major conurbation,7585.0,31.3
-E02001796,2248,Sunderland 006,Sunderland,North East,0,"(440140.53371286136, 558293.2638243876)",A1,Urban major conurbation,9277.0,51.4
-E02001797,2249,Sunderland 007,Sunderland,North East,0,"(431847.826603083, 558586.5329750573)",A1,Urban major conurbation,5851.0,4.6
-E02001798,2250,Sunderland 008,Sunderland,North East,0,"(435541.67579316493, 558169.810483334)",A1,Urban major conurbation,8260.0,27.6
-E02001799,2251,Sunderland 009,Sunderland,North East,0,"(430865.3309170827, 557644.4646348639)",A1,Urban major conurbation,10004.0,38.9
-E02001800,2252,Sunderland 010,Sunderland,North East,0,"(429161.1714816754, 557313.271565472)",A1,Urban major conurbation,7275.0,21.5
-E02001801,2253,Sunderland 011,Sunderland,North East,0,"(438133.5266233008, 556954.2147351342)",A1,Urban major conurbation,6623.0,75.8
-E02001802,2254,Sunderland 012,Sunderland,North East,0,"(436906.67368444736, 557157.8786191342)",A1,Urban major conurbation,6302.0,37.3
-E02001803,2255,Sunderland 013,Sunderland,North East,0,"(439097.64702742704, 557155.8086428816)",A1,Urban major conurbation,8644.0,34.2
-E02001804,2256,Sunderland 014,Sunderland,North East,0,"(435892.62622641434, 556735.2987167331)",A1,Urban major conurbation,6457.0,28.6
-E02001805,2257,Sunderland 015,Sunderland,North East,0,"(437334.86028097576, 556195.1153464818)",A1,Urban major conurbation,5858.0,46.1
-E02001806,2258,Sunderland 016,Sunderland,North East,0,"(440626.50944120175, 556660.9935917129)",A1,Urban major conurbation,8565.0,28.8
-E02001807,2259,Sunderland 017,Sunderland,North East,0,"(432458.97377054737, 556053.7353020747)",A1,Urban major conurbation,7297.0,13.9
-E02001808,2260,Sunderland 018,Sunderland,North East,0,"(438168.83973454684, 555978.3120553535)",A1,Urban major conurbation,6058.0,66.6
-E02001809,2261,Sunderland 019,Sunderland,North East,0,"(430545.34397978155, 555943.4134639285)",A1,Urban major conurbation,6559.0,29.9
-E02001810,2262,Sunderland 020,Sunderland,North East,0,"(429133.61084901926, 555537.6425838029)",A1,Urban major conurbation,8582.0,37.6
-E02001811,2263,Sunderland 021,Sunderland,North East,0,"(435658.52323609084, 555242.295817316)",A1,Urban major conurbation,9184.0,39.2
-E02001812,2264,Sunderland 022,Sunderland,North East,0,"(439124.48716662603, 555273.1334896495)",A1,Urban major conurbation,10468.0,38.6
-E02001813,2265,Sunderland 023,Sunderland,North East,0,"(436929.86559865536, 554680.6904931979)",A1,Urban major conurbation,10093.0,45.1
-E02001814,2266,Sunderland 024,Sunderland,North East,0,"(440605.4991344324, 554583.4653058148)",A1,Urban major conurbation,6407.0,28.4
-E02001815,2267,Sunderland 025,Sunderland,North East,0,"(430279.96705611027, 554113.1108273796)",A1,Urban major conurbation,10328.0,20.8
-E02001816,2268,Sunderland 026,Sunderland,North East,0,"(437568.19635423145, 553857.6920668975)",A1,Urban major conurbation,6913.0,27.3
-E02001817,2269,Sunderland 027,Sunderland,North East,0,"(438429.6061258174, 553152.3280009754)",A1,Urban major conurbation,6290.0,41.8
-E02001818,2270,Sunderland 028,Sunderland,North East,0,"(440748.12163557485, 552773.732203302)",A1,Urban major conurbation,8435.0,19.8
-E02001819,2271,Sunderland 029,Sunderland,North East,0,"(436350.61612830695, 552922.7938790554)",A1,Urban major conurbation,6941.0,18.6
-E02001820,2272,Sunderland 030,Sunderland,North East,0,"(432430.1159870381, 552233.8598354833)",A1,Urban major conurbation,8528.0,22.1
-E02001821,2273,Sunderland 031,Sunderland,North East,0,"(438735.6606108501, 551775.5090753065)",A1,Urban major conurbation,5948.0,7.6
-E02001822,2274,Sunderland 032,Sunderland,North East,0,"(434327.8532073368, 552907.2491799005)",A1,Urban major conurbation,7597.0,4.5
-E02001823,2275,Sunderland 033,Sunderland,North East,0,"(432702.212967322, 550156.8178134658)",A1,Urban major conurbation,7129.0,26.3
-E02001824,2276,Sunderland 034,Sunderland,North East,0,"(434404.8724556894, 549462.3775235474)",A1,Urban major conurbation,8406.0,26.4
-E02001825,2277,Sunderland 035,Sunderland,North East,0,"(435153.01743478054, 548607.3490305758)",A1,Urban major conurbation,7065.0,6.7
-E02001826,2278,Sunderland 036,Sunderland,North East,0,"(435258.2697408029, 546440.9386769083)",A1,Urban major conurbation,6599.0,6.5
+E02001738,2190,North Tyneside 001,North Tyneside,North East,6,"(433836.13791969174, 574050.5845677351)",A1,Urban major conurbation,5625.0,9.3
+E02001739,2191,North Tyneside 002,North Tyneside,North East,6,"(427323.24207380443, 572998.3774479766)",A1,Urban major conurbation,7508.0,15.4
+E02001740,2192,North Tyneside 003,North Tyneside,North East,6,"(434845.9226839287, 572932.4263020362)",A1,Urban major conurbation,5789.0,48.9
+E02001741,2193,North Tyneside 004,North Tyneside,North East,6,"(424697.2600195323, 573114.5967779774)",D1,Rural town and fringe,6967.0,9.6
+E02001742,2194,North Tyneside 005,North Tyneside,North East,6,"(433823.90538890904, 572131.1558452268)",A1,Urban major conurbation,6037.0,52.5
+E02001743,2195,North Tyneside 006,North Tyneside,North East,6,"(435709.7239521187, 571909.1793676752)",A1,Urban major conurbation,7569.0,58.4
+E02001744,2196,North Tyneside 007,North Tyneside,North East,6,"(430631.66209279624, 572498.5940573502)",A1,Urban major conurbation,6531.0,8.6
+E02001745,2197,North Tyneside 008,North Tyneside,North East,6,"(427100.4010862554, 571757.775468472)",A1,Urban major conurbation,6357.0,26.8
+E02001746,2198,North Tyneside 009,North Tyneside,North East,6,"(433581.16042385204, 571139.4429466309)",A1,Urban major conurbation,8334.0,23.3
+E02001747,2199,North Tyneside 010,North Tyneside,North East,6,"(435779.72013305797, 571004.4995543843)",A1,Urban major conurbation,6180.0,49.6
+E02001748,2200,North Tyneside 011,North Tyneside,North East,6,"(431181.1550974558, 570788.42889342)",A1,Urban major conurbation,7532.0,28.2
+E02001749,2201,North Tyneside 012,North Tyneside,North East,6,"(428542.94967514, 570855.4161141139)",A1,Urban major conurbation,6161.0,24.8
+E02001750,2202,North Tyneside 013,North Tyneside,North East,6,"(434711.460325745, 570387.0278006975)",A1,Urban major conurbation,6636.0,33.7
+E02001751,2203,North Tyneside 014,North Tyneside,North East,6,"(427254.3514620088, 570447.920754857)",A1,Urban major conurbation,6039.0,38.1
+E02001752,2204,North Tyneside 015,North Tyneside,North East,6,"(432586.04594815854, 569478.8493643736)",A1,Urban major conurbation,6281.0,19.9
+E02001753,2205,North Tyneside 016,North Tyneside,North East,6,"(436659.6879992597, 569460.7721966002)",A1,Urban major conurbation,6304.0,33.7
+E02001754,2206,North Tyneside 017,North Tyneside,North East,6,"(435639.27804908255, 569565.4232166111)",A1,Urban major conurbation,6025.0,37.8
+E02001755,2207,North Tyneside 018,North Tyneside,North East,6,"(429183.26226644387, 569540.996549021)",A1,Urban major conurbation,7985.0,14.3
+E02001756,2208,North Tyneside 019,North Tyneside,North East,6,"(426620.39494907355, 569280.6509210605)",A1,Urban major conurbation,9258.0,29.7
+E02001757,2209,North Tyneside 020,North Tyneside,North East,6,"(434209.18516842334, 569081.7490755128)",A1,Urban major conurbation,5918.0,38.0
+E02001758,2210,North Tyneside 021,North Tyneside,North East,6,"(431131.5420663906, 568823.7684528016)",A1,Urban major conurbation,5599.0,34.1
+E02001759,2211,North Tyneside 022,North Tyneside,North East,6,"(435324.68583933776, 568520.3936478636)",A1,Urban major conurbation,6294.0,66.1
+E02001760,2212,North Tyneside 023,North Tyneside,North East,6,"(433523.2759519836, 568144.2206583759)",A1,Urban major conurbation,7775.0,33.3
+E02001761,2213,North Tyneside 024,North Tyneside,North East,6,"(430359.8228957761, 568086.5411592303)",A1,Urban major conurbation,5397.0,47.6
+E02001762,2214,North Tyneside 025,North Tyneside,North East,6,"(429034.1061386813, 568210.0192288973)",A1,Urban major conurbation,5588.0,23.6
+E02001763,2215,North Tyneside 026,North Tyneside,North East,6,"(432128.43666750967, 567700.4708967347)",A1,Urban major conurbation,6307.0,52.1
+E02001764,2216,North Tyneside 027,North Tyneside,North East,6,"(434388.1255347501, 566931.6566400775)",A1,Urban major conurbation,7559.0,19.9
+E02001765,2217,North Tyneside 028,North Tyneside,North East,6,"(431968.46549830894, 566705.7590190632)",A1,Urban major conurbation,7281.0,29.0
+E02001766,2218,North Tyneside 029,North Tyneside,North East,6,"(430528.01458314894, 566975.0823928447)",A1,Urban major conurbation,6927.0,32.5
+E02001767,2219,North Tyneside 030,North Tyneside,North East,6,"(429382.9724121838, 566604.5525742254)",A1,Urban major conurbation,7038.0,32.1
+E02001768,2220,South Tyneside 001,South Tyneside,North East,6,"(437057.82608903165, 567451.8726798159)",A1,Urban major conurbation,8446.0,42.7
+E02001769,2221,South Tyneside 002,South Tyneside,North East,6,"(436056.5790417006, 566502.4647388036)",A1,Urban major conurbation,7396.0,36.4
+E02001770,2222,South Tyneside 003,South Tyneside,North East,6,"(437184.3520272771, 566013.70810924)",A1,Urban major conurbation,6552.0,78.3
+E02001771,2223,South Tyneside 004,South Tyneside,North East,6,"(438627.1693432605, 565969.3394526023)",A1,Urban major conurbation,6405.0,28.2
+E02001772,2224,South Tyneside 005,South Tyneside,North East,6,"(436806.08728664904, 565014.9756449797)",A1,Urban major conurbation,5412.0,44.2
+E02001773,2225,South Tyneside 006,South Tyneside,North East,6,"(437711.31935304956, 565075.5344368066)",A1,Urban major conurbation,5457.0,43.2
+E02001774,2226,South Tyneside 007,South Tyneside,North East,6,"(433414.9847720604, 565305.2370883533)",A1,Urban major conurbation,5495.0,16.8
+E02001775,2227,South Tyneside 008,South Tyneside,North East,6,"(438598.48853319004, 564849.2187996801)",A1,Urban major conurbation,5637.0,65.0
+E02001776,2228,South Tyneside 009,South Tyneside,North East,6,"(431692.7781453464, 564952.812990812)",A1,Urban major conurbation,8387.0,42.9
+E02001777,2229,South Tyneside 010,South Tyneside,North East,6,"(430477.76830013987, 564505.7017499976)",A1,Urban major conurbation,6330.0,31.0
+E02001778,2230,South Tyneside 011,South Tyneside,North East,6,"(436235.4410461331, 564353.2443368352)",A1,Urban major conurbation,6152.0,58.1
+E02001779,2231,South Tyneside 012,South Tyneside,North East,6,"(435003.32262324414, 564702.7937083769)",A1,Urban major conurbation,5449.0,20.3
+E02001780,2232,South Tyneside 013,South Tyneside,North East,6,"(438165.1537107771, 563902.48999893)",A1,Urban major conurbation,5194.0,43.3
+E02001781,2233,South Tyneside 014,South Tyneside,North East,6,"(434374.1513168926, 563476.8296456519)",A1,Urban major conurbation,5419.0,46.9
+E02001782,2234,South Tyneside 015,South Tyneside,North East,6,"(431521.89420319936, 563337.6293036056)",A1,Urban major conurbation,8656.0,26.6
+E02001783,2235,South Tyneside 016,South Tyneside,North East,6,"(435599.15427750954, 563203.2399126858)",A1,Urban major conurbation,6679.0,45.1
+E02001784,2236,South Tyneside 017,South Tyneside,North East,6,"(433171.5692728942, 563516.3477062738)",A1,Urban major conurbation,6837.0,29.4
+E02001785,2237,South Tyneside 018,South Tyneside,North East,6,"(440334.93014567345, 562905.071342611)",C1,Urban city and town,7902.0,12.0
+E02001786,2238,South Tyneside 019,South Tyneside,North East,6,"(436836.6606765347, 563352.7339962316)",A1,Urban major conurbation,7015.0,35.8
+E02001787,2239,South Tyneside 020,South Tyneside,North East,6,"(432571.47763292614, 561113.793032165)",A1,Urban major conurbation,5623.0,7.0
+E02001788,2240,South Tyneside 021,South Tyneside,North East,6,"(434638.49360192305, 562083.6802558678)",A1,Urban major conurbation,5899.0,28.4
+E02001789,2241,South Tyneside 022,South Tyneside,North East,6,"(438186.451793514, 562446.7512779977)",A1,Urban major conurbation,5829.0,9.2
+E02001790,2242,South Tyneside 023,South Tyneside,North East,6,"(436301.46116425993, 560885.5384773379)",A1,Urban major conurbation,5956.0,7.0
+E02001791,2243,Sunderland 001,Sunderland,North East,6,"(439123.2451475608, 559998.0755909353)",A1,Urban major conurbation,5788.0,30.2
+E02001792,2244,Sunderland 002,Sunderland,North East,6,"(440399.3504379033, 559980.0117440064)",A1,Urban major conurbation,7133.0,43.5
+E02001793,2245,Sunderland 003,Sunderland,North East,6,"(435560.39231220505, 559495.9899245197)",A1,Urban major conurbation,8383.0,43.8
+E02001794,2246,Sunderland 004,Sunderland,North East,6,"(437629.13741368183, 559397.566309859)",A1,Urban major conurbation,8674.0,33.6
+E02001795,2247,Sunderland 005,Sunderland,North East,6,"(438442.71146356873, 558482.2000485605)",A1,Urban major conurbation,7585.0,31.3
+E02001796,2248,Sunderland 006,Sunderland,North East,6,"(440140.53371286136, 558293.2638243876)",A1,Urban major conurbation,9277.0,51.4
+E02001797,2249,Sunderland 007,Sunderland,North East,6,"(431847.826603083, 558586.5329750573)",A1,Urban major conurbation,5851.0,4.6
+E02001798,2250,Sunderland 008,Sunderland,North East,6,"(435541.67579316493, 558169.810483334)",A1,Urban major conurbation,8260.0,27.6
+E02001799,2251,Sunderland 009,Sunderland,North East,6,"(430865.3309170827, 557644.4646348639)",A1,Urban major conurbation,10004.0,38.9
+E02001800,2252,Sunderland 010,Sunderland,North East,6,"(429161.1714816754, 557313.271565472)",A1,Urban major conurbation,7275.0,21.5
+E02001801,2253,Sunderland 011,Sunderland,North East,6,"(438133.5266233008, 556954.2147351342)",A1,Urban major conurbation,6623.0,75.8
+E02001802,2254,Sunderland 012,Sunderland,North East,6,"(436906.67368444736, 557157.8786191342)",A1,Urban major conurbation,6302.0,37.3
+E02001803,2255,Sunderland 013,Sunderland,North East,6,"(439097.64702742704, 557155.8086428816)",A1,Urban major conurbation,8644.0,34.2
+E02001804,2256,Sunderland 014,Sunderland,North East,6,"(435892.62622641434, 556735.2987167331)",A1,Urban major conurbation,6457.0,28.6
+E02001805,2257,Sunderland 015,Sunderland,North East,6,"(437334.86028097576, 556195.1153464818)",A1,Urban major conurbation,5858.0,46.1
+E02001806,2258,Sunderland 016,Sunderland,North East,6,"(440626.50944120175, 556660.9935917129)",A1,Urban major conurbation,8565.0,28.8
+E02001807,2259,Sunderland 017,Sunderland,North East,6,"(432458.97377054737, 556053.7353020747)",A1,Urban major conurbation,7297.0,13.9
+E02001808,2260,Sunderland 018,Sunderland,North East,6,"(438168.83973454684, 555978.3120553535)",A1,Urban major conurbation,6058.0,66.6
+E02001809,2261,Sunderland 019,Sunderland,North East,6,"(430545.34397978155, 555943.4134639285)",A1,Urban major conurbation,6559.0,29.9
+E02001810,2262,Sunderland 020,Sunderland,North East,6,"(429133.61084901926, 555537.6425838029)",A1,Urban major conurbation,8582.0,37.6
+E02001811,2263,Sunderland 021,Sunderland,North East,6,"(435658.52323609084, 555242.295817316)",A1,Urban major conurbation,9184.0,39.2
+E02001812,2264,Sunderland 022,Sunderland,North East,6,"(439124.48716662603, 555273.1334896495)",A1,Urban major conurbation,10468.0,38.6
+E02001813,2265,Sunderland 023,Sunderland,North East,6,"(436929.86559865536, 554680.6904931979)",A1,Urban major conurbation,10093.0,45.1
+E02001814,2266,Sunderland 024,Sunderland,North East,6,"(440605.4991344324, 554583.4653058148)",A1,Urban major conurbation,6407.0,28.4
+E02001815,2267,Sunderland 025,Sunderland,North East,6,"(430279.96705611027, 554113.1108273796)",A1,Urban major conurbation,10328.0,20.8
+E02001816,2268,Sunderland 026,Sunderland,North East,6,"(437568.19635423145, 553857.6920668975)",A1,Urban major conurbation,6913.0,27.3
+E02001817,2269,Sunderland 027,Sunderland,North East,6,"(438429.6061258174, 553152.3280009754)",A1,Urban major conurbation,6290.0,41.8
+E02001818,2270,Sunderland 028,Sunderland,North East,6,"(440748.12163557485, 552773.732203302)",A1,Urban major conurbation,8435.0,19.8
+E02001819,2271,Sunderland 029,Sunderland,North East,6,"(436350.61612830695, 552922.7938790554)",A1,Urban major conurbation,6941.0,18.6
+E02001820,2272,Sunderland 030,Sunderland,North East,6,"(432430.1159870381, 552233.8598354833)",A1,Urban major conurbation,8528.0,22.1
+E02001821,2273,Sunderland 031,Sunderland,North East,6,"(438735.6606108501, 551775.5090753065)",A1,Urban major conurbation,5948.0,7.6
+E02001822,2274,Sunderland 032,Sunderland,North East,6,"(434327.8532073368, 552907.2491799005)",A1,Urban major conurbation,7597.0,4.5
+E02001823,2275,Sunderland 033,Sunderland,North East,6,"(432702.212967322, 550156.8178134658)",A1,Urban major conurbation,7129.0,26.3
+E02001824,2276,Sunderland 034,Sunderland,North East,6,"(434404.8724556894, 549462.3775235474)",A1,Urban major conurbation,8406.0,26.4
+E02001825,2277,Sunderland 035,Sunderland,North East,6,"(435153.01743478054, 548607.3490305758)",A1,Urban major conurbation,7065.0,6.7
+E02001826,2278,Sunderland 036,Sunderland,North East,6,"(435258.2697408029, 546440.9386769083)",A1,Urban major conurbation,6599.0,6.5
 E02001827,2279,Birmingham 001,Birmingham,West Midlands,5,"(410749.957386058, 300203.3897852478)",A1,Urban major conurbation,6045.0,26.1
 E02001828,2280,Birmingham 002,Birmingham,West Midlands,5,"(411490.6344693866, 299435.6444454698)",A1,Urban major conurbation,6920.0,21.5
 E02001829,2281,Birmingham 003,Birmingham,West Midlands,5,"(413021.5756273771, 299130.4209471112)",A1,Urban major conurbation,8735.0,16.1
@@ -2331,127 +2331,127 @@ E02001954,2398,Birmingham 128,Birmingham,West Midlands,5,"(404562.1888214302, 27
 E02001955,2399,Birmingham 129,Birmingham,West Midlands,5,"(400560.9772203824, 277200.94422674767)",A1,Urban major conurbation,6381.0,22.4
 E02001956,2400,Birmingham 130,Birmingham,West Midlands,5,"(399581.2676278032, 277420.946212703)",A1,Urban major conurbation,6406.0,39.5
 E02001957,2401,Birmingham 131,Birmingham,West Midlands,5,"(402261.00027363474, 277164.05827103695)",A1,Urban major conurbation,7912.0,58.9
-E02001958,2402,Coventry 001,Coventry,West Midlands,0,"(435307.04775317694, 283866.5415047295)",C1,Urban city and town,7452.0,27.7
-E02001959,2403,Coventry 002,Coventry,West Midlands,0,"(431809.8766540071, 283768.8310749852)",C1,Urban city and town,6201.0,14.5
-E02001961,2404,Coventry 004,Coventry,West Midlands,0,"(435748.4751108494, 282530.07811033184)",C1,Urban city and town,7498.0,49.7
-E02001962,2405,Coventry 005,Coventry,West Midlands,0,"(434800.9625872664, 282505.1718628581)",C1,Urban city and town,6034.0,42.1
-E02001963,2406,Coventry 006,Coventry,West Midlands,0,"(432071.8774358399, 282413.8788642108)",C1,Urban city and town,5926.0,46.4
-E02001964,2407,Coventry 007,Coventry,West Midlands,0,"(436899.2372985254, 282665.5430193498)",C1,Urban city and town,8092.0,24.4
-E02001965,2408,Coventry 008,Coventry,West Midlands,0,"(437982.96929664817, 281934.8091739608)",C1,Urban city and town,8019.0,35.6
-E02001966,2409,Coventry 009,Coventry,West Midlands,0,"(434077.4191403582, 281572.810313084)",C1,Urban city and town,6922.0,59.0
-E02001967,2410,Coventry 010,Coventry,West Midlands,0,"(429015.6650379155, 282265.9835662887)",C1,Urban city and town,6281.0,3.8
-E02001968,2411,Coventry 011,Coventry,West Midlands,0,"(433265.57904706127, 281750.1808798414)",C1,Urban city and town,7147.0,44.9
-E02001969,2412,Coventry 012,Coventry,West Midlands,0,"(432527.4810747069, 281028.6976874927)",C1,Urban city and town,6377.0,68.9
-E02001970,2413,Coventry 013,Coventry,West Midlands,0,"(436623.8833286306, 281033.5199685584)",C1,Urban city and town,5482.0,31.2
-E02001971,2414,Coventry 014,Coventry,West Midlands,0,"(431862.4271059454, 280945.7399418263)",C1,Urban city and town,5834.0,52.1
-E02001972,2415,Coventry 015,Coventry,West Midlands,0,"(434308.28239385935, 280670.5835969423)",C1,Urban city and town,10054.0,53.1
-E02001973,2416,Coventry 016,Coventry,West Midlands,0,"(435348.8471709728, 280635.29343554174)",C1,Urban city and town,8132.0,63.4
-E02001974,2417,Coventry 017,Coventry,West Midlands,0,"(431470.7199932766, 280139.77034344495)",C1,Urban city and town,9472.0,46.3
-E02001975,2418,Coventry 018,Coventry,West Midlands,0,"(436781.9780800445, 279973.5545469852)",C1,Urban city and town,7860.0,66.2
-E02001976,2419,Coventry 019,Coventry,West Midlands,0,"(438090.2135474935, 280125.89673701755)",C1,Urban city and town,7132.0,21.1
-E02001977,2420,Coventry 020,Coventry,West Midlands,0,"(432955.4712426177, 279967.64016560896)",C1,Urban city and town,9014.0,61.3
-E02001978,2421,Coventry 021,Coventry,West Midlands,0,"(435862.8086871429, 279823.808278468)",C1,Urban city and town,6503.0,65.1
-E02001979,2422,Coventry 022,Coventry,West Midlands,0,"(430111.79717841226, 279961.6268292056)",C1,Urban city and town,5726.0,41.0
-E02001980,2423,Coventry 023,Coventry,West Midlands,0,"(429189.4974279303, 279814.32789638685)",C1,Urban city and town,5996.0,43.7
-E02001981,2424,Coventry 024,Coventry,West Midlands,0,"(434321.68659779715, 279623.7250852221)",C1,Urban city and town,11753.0,95.0
-E02001982,2425,Coventry 025,Coventry,West Midlands,0,"(427596.48956186976, 279361.26299085683)",C1,Urban city and town,7062.0,34.3
-E02001983,2426,Coventry 026,Coventry,West Midlands,0,"(430787.07422068255, 278808.6306368964)",C1,Urban city and town,7546.0,36.5
-E02001984,2427,Coventry 027,Coventry,West Midlands,0,"(435932.3417217582, 278757.2198716919)",C1,Urban city and town,8967.0,56.2
-E02001985,2428,Coventry 028,Coventry,West Midlands,0,"(434576.6159013315, 278665.51657460944)",C1,Urban city and town,8453.0,69.9
-E02001986,2429,Coventry 029,Coventry,West Midlands,0,"(428472.8061647717, 278731.5182468077)",C1,Urban city and town,7597.0,38.1
-E02001987,2430,Coventry 030,Coventry,West Midlands,0,"(431858.499956516, 278634.348157343)",C1,Urban city and town,5785.0,69.3
-E02001988,2431,Coventry 031,Coventry,West Midlands,0,"(433320.96214041195, 278562.55221872363)",C1,Urban city and town,8786.0,40.2
-E02001989,2432,Coventry 032,Coventry,West Midlands,0,"(429655.9845094202, 278329.3788359392)",C1,Urban city and town,5653.0,43.4
-E02001990,2433,Coventry 033,Coventry,West Midlands,0,"(437814.5165420476, 278310.6575861494)",C1,Urban city and town,9256.0,40.7
-E02001991,2434,Coventry 034,Coventry,West Midlands,0,"(431835.57066113024, 277505.5370936708)",C1,Urban city and town,8515.0,25.5
-E02001992,2435,Coventry 035,Coventry,West Midlands,0,"(437015.53061073733, 277531.31229558075)",C1,Urban city and town,9573.0,33.5
-E02001993,2436,Coventry 036,Coventry,West Midlands,0,"(428556.0035557608, 277275.62003566057)",C1,Urban city and town,7240.0,17.8
-E02001994,2437,Coventry 037,Coventry,West Midlands,0,"(433745.2030955045, 277357.3110463572)",C1,Urban city and town,8159.0,59.2
-E02001995,2438,Coventry 038,Coventry,West Midlands,0,"(435250.6180335321, 276728.8018186452)",C1,Urban city and town,6515.0,14.3
-E02001996,2439,Coventry 039,Coventry,West Midlands,0,"(436627.3278892029, 276510.9148968379)",C1,Urban city and town,6819.0,44.4
-E02001997,2440,Coventry 040,Coventry,West Midlands,0,"(433505.2496847187, 276047.9199021526)",C1,Urban city and town,8526.0,39.3
-E02001998,2441,Coventry 041,Coventry,West Midlands,0,"(432446.59829568974, 276114.39784013154)",C1,Urban city and town,5973.0,45.6
-E02001999,2442,Coventry 042,Coventry,West Midlands,0,"(430721.2728447465, 275931.96889378736)",C1,Urban city and town,9398.0,20.1
-E02002000,2443,Dudley 001,Dudley,West Midlands,0,"(394593.0968718561, 293973.4371102474)",A1,Urban major conurbation,7782.0,33.3
-E02002001,2444,Dudley 002,Dudley,West Midlands,0,"(392080.79742217745, 294147.09139459697)",A1,Urban major conurbation,5951.0,29.8
-E02002002,2445,Dudley 003,Dudley,West Midlands,0,"(391311.3348191359, 293664.0780977865)",A1,Urban major conurbation,7084.0,29.5
-E02002003,2446,Dudley 004,Dudley,West Midlands,0,"(393682.1671167503, 293304.28630310274)",A1,Urban major conurbation,9101.0,41.9
-E02002004,2447,Dudley 005,Dudley,West Midlands,0,"(392691.04846823093, 292646.07361859834)",A1,Urban major conurbation,7518.0,44.6
-E02002005,2448,Dudley 006,Dudley,West Midlands,0,"(394374.02728995803, 291442.69005220704)",A1,Urban major conurbation,8090.0,26.4
-E02002006,2449,Dudley 007,Dudley,West Midlands,0,"(391919.12113971356, 291721.1974071833)",A1,Urban major conurbation,6400.0,46.7
-E02002007,2450,Dudley 008,Dudley,West Midlands,0,"(390824.6621712606, 291456.8858583351)",A1,Urban major conurbation,8731.0,30.7
-E02002008,2451,Dudley 009,Dudley,West Midlands,0,"(392459.25678446516, 290849.8338210145)",A1,Urban major conurbation,8329.0,38.3
-E02002009,2452,Dudley 010,Dudley,West Midlands,0,"(395440.90875847015, 290104.83026842953)",A1,Urban major conurbation,6710.0,54.8
-E02002010,2453,Dudley 011,Dudley,West Midlands,0,"(393545.4908409036, 289969.1744941265)",A1,Urban major conurbation,7186.0,34.4
-E02002011,2454,Dudley 012,Dudley,West Midlands,0,"(389290.7490728912, 289865.78860613715)",A1,Urban major conurbation,5864.0,18.2
-E02002012,2455,Dudley 013,Dudley,West Midlands,0,"(392190.6649632661, 289518.95472305897)",A1,Urban major conurbation,7790.0,31.9
-E02002013,2456,Dudley 014,Dudley,West Midlands,0,"(387999.07107518206, 289412.1587155083)",A1,Urban major conurbation,6697.0,35.1
-E02002014,2457,Dudley 015,Dudley,West Midlands,0,"(394808.7085619037, 289343.96534817957)",A1,Urban major conurbation,6929.0,33.4
-E02002015,2458,Dudley 016,Dudley,West Midlands,0,"(390233.2987737551, 289218.985635738)",A1,Urban major conurbation,6024.0,26.7
-E02002016,2459,Dudley 017,Dudley,West Midlands,0,"(391687.7854099437, 288437.7826761844)",A1,Urban major conurbation,7826.0,30.9
-E02002017,2460,Dudley 018,Dudley,West Midlands,0,"(394549.5701049432, 288240.55104272265)",A1,Urban major conurbation,8279.0,34.0
-E02002018,2461,Dudley 019,Dudley,West Midlands,0,"(388809.0380875277, 288061.3447561809)",A1,Urban major conurbation,9036.0,41.6
-E02002019,2462,Dudley 020,Dudley,West Midlands,0,"(393829.2893265326, 287456.0603845372)",A1,Urban major conurbation,7857.0,30.2
-E02002020,2463,Dudley 021,Dudley,West Midlands,0,"(389459.98138512956, 287287.4398055977)",A1,Urban major conurbation,9451.0,38.4
-E02002021,2464,Dudley 022,Dudley,West Midlands,0,"(391993.9868663327, 287202.1872242576)",A1,Urban major conurbation,7315.0,25.1
-E02002022,2465,Dudley 023,Dudley,West Midlands,0,"(390371.67312752304, 286459.4148231797)",A1,Urban major conurbation,8324.0,40.6
-E02002023,2466,Dudley 024,Dudley,West Midlands,0,"(388838.13106371346, 286334.7424557235)",A1,Urban major conurbation,5339.0,58.5
-E02002024,2467,Dudley 025,Dudley,West Midlands,0,"(393229.571092473, 286069.2525406198)",A1,Urban major conurbation,8536.0,38.8
-E02002025,2468,Dudley 026,Dudley,West Midlands,0,"(397803.69431408955, 285669.8086107841)",A1,Urban major conurbation,7961.0,36.0
-E02002026,2469,Dudley 027,Dudley,West Midlands,0,"(391852.31892187486, 285670.50125410565)",A1,Urban major conurbation,7087.0,45.2
-E02002027,2470,Dudley 028,Dudley,West Midlands,0,"(390923.5438452201, 285517.5112419462)",A1,Urban major conurbation,5659.0,47.3
-E02002028,2471,Dudley 029,Dudley,West Midlands,0,"(388851.8059361445, 285190.28335629846)",A1,Urban major conurbation,5846.0,46.7
-E02002029,2472,Dudley 030,Dudley,West Midlands,0,"(398471.63410652545, 285077.5030500605)",A1,Urban major conurbation,5876.0,30.9
-E02002030,2473,Dudley 031,Dudley,West Midlands,0,"(390428.6199609446, 284864.5698803984)",A1,Urban major conurbation,6274.0,36.5
-E02002031,2474,Dudley 032,Dudley,West Midlands,0,"(393231.63233774976, 284765.88831280265)",A1,Urban major conurbation,6005.0,33.3
-E02002032,2475,Dudley 033,Dudley,West Midlands,0,"(394226.19680628227, 284325.62893556664)",A1,Urban major conurbation,9940.0,38.2
-E02002033,2476,Dudley 034,Dudley,West Midlands,0,"(396293.3537587587, 284350.083429967)",A1,Urban major conurbation,7455.0,25.8
-E02002034,2477,Dudley 035,Dudley,West Midlands,0,"(389865.4279872459, 284219.5963681139)",A1,Urban major conurbation,8113.0,45.3
-E02002035,2478,Dudley 036,Dudley,West Midlands,0,"(398211.96352172544, 282977.75211579795)",A1,Urban major conurbation,6145.0,12.0
-E02002036,2479,Dudley 037,Dudley,West Midlands,0,"(392481.1376277104, 283752.62010266836)",A1,Urban major conurbation,6575.0,28.7
-E02002037,2480,Dudley 038,Dudley,West Midlands,0,"(388787.7846658175, 283682.6325612391)",A1,Urban major conurbation,5874.0,38.6
-E02002038,2481,Dudley 039,Dudley,West Midlands,0,"(396438.26505668584, 283250.8637203191)",A1,Urban major conurbation,9410.0,46.5
-E02002039,2482,Dudley 040,Dudley,West Midlands,0,"(391010.4771187141, 283170.7607170763)",A1,Urban major conurbation,6327.0,37.8
-E02002040,2483,Dudley 041,Dudley,West Midlands,0,"(389630.63903035386, 282314.3482299735)",A1,Urban major conurbation,5967.0,14.3
-E02002041,2484,Dudley 042,Dudley,West Midlands,0,"(391480.8955599009, 282298.2367054261)",A1,Urban major conurbation,6202.0,21.7
-E02002042,2485,Dudley 043,Dudley,West Midlands,0,"(394933.747387171, 282561.71259550564)",A1,Urban major conurbation,8060.0,21.1
-E02002043,2486,Sandwell 001,Sandwell,West Midlands,0,"(399106.48638666025, 295997.3831741554)",A1,Urban major conurbation,8480.0,40.9
-E02002044,2487,Sandwell 002,Sandwell,West Midlands,0,"(402513.26881897874, 295377.77448876546)",A1,Urban major conurbation,7498.0,43.6
-E02002045,2488,Sandwell 003,Sandwell,West Midlands,0,"(400337.8595023129, 295431.71301064536)",A1,Urban major conurbation,7754.0,37.3
-E02002046,2489,Sandwell 004,Sandwell,West Midlands,0,"(400698.73835114914, 294897.67448573327)",A1,Urban major conurbation,5626.0,55.7
-E02002047,2490,Sandwell 005,Sandwell,West Midlands,0,"(398191.5547103749, 294799.97714749497)",A1,Urban major conurbation,6465.0,25.5
-E02002048,2491,Sandwell 006,Sandwell,West Midlands,0,"(404188.43967701605, 294853.15167353104)",A1,Urban major conurbation,6420.0,22.5
-E02002049,2492,Sandwell 007,Sandwell,West Midlands,0,"(396204.7818329789, 294329.1576958659)",A1,Urban major conurbation,5932.0,38.0
-E02002051,2493,Sandwell 009,Sandwell,West Midlands,0,"(396978.07700267475, 293514.550772385)",A1,Urban major conurbation,5517.0,51.6
-E02002052,2494,Sandwell 010,Sandwell,West Midlands,0,"(400391.48139536387, 293545.62055499107)",A1,Urban major conurbation,10650.0,42.9
-E02002053,2495,Sandwell 011,Sandwell,West Midlands,0,"(404447.04656671354, 293558.59146034473)",A1,Urban major conurbation,5975.0,57.8
-E02002054,2496,Sandwell 012,Sandwell,West Midlands,0,"(403464.28922240384, 293258.46630830213)",A1,Urban major conurbation,5583.0,32.3
-E02002055,2497,Sandwell 013,Sandwell,West Midlands,0,"(398806.44186286366, 293550.7458690628)",A1,Urban major conurbation,9053.0,25.5
-E02002056,2498,Sandwell 014,Sandwell,West Midlands,0,"(395832.8221831586, 293268.7090402299)",A1,Urban major conurbation,8624.0,42.0
-E02002057,2499,Sandwell 015,Sandwell,West Midlands,0,"(395759.39843934285, 292063.90790689574)",A1,Urban major conurbation,8996.0,44.0
-E02002058,2500,Sandwell 016,Sandwell,West Midlands,0,"(397218.64367179706, 291916.1028798636)",A1,Urban major conurbation,11677.0,33.9
-E02002059,2501,Sandwell 017,Sandwell,West Midlands,0,"(401163.0807347284, 291997.47450924444)",A1,Urban major conurbation,10533.0,26.2
-E02002060,2502,Sandwell 018,Sandwell,West Midlands,0,"(398775.2805221149, 291635.1456415747)",A1,Urban major conurbation,6273.0,24.2
-E02002061,2503,Sandwell 019,Sandwell,West Midlands,0,"(399859.92113105336, 290813.330895931)",A1,Urban major conurbation,5802.0,31.5
-E02002062,2504,Sandwell 020,Sandwell,West Midlands,0,"(401499.68364440213, 290755.61523725407)",A1,Urban major conurbation,7166.0,22.4
-E02002063,2505,Sandwell 021,Sandwell,West Midlands,0,"(397771.0072426676, 290152.67290264106)",A1,Urban major conurbation,9172.0,24.8
-E02002064,2506,Sandwell 022,Sandwell,West Midlands,0,"(397097.5791830581, 289482.9659787444)",A1,Urban major conurbation,11970.0,51.1
-E02002065,2507,Sandwell 023,Sandwell,West Midlands,0,"(401545.6142088512, 289350.70072703244)",A1,Urban major conurbation,12146.0,34.7
-E02002066,2508,Sandwell 024,Sandwell,West Midlands,0,"(399696.90809838776, 288981.4614692863)",A1,Urban major conurbation,7211.0,25.6
-E02002067,2509,Sandwell 025,Sandwell,West Midlands,0,"(396081.2791953196, 288416.9644546007)",A1,Urban major conurbation,5508.0,22.7
-E02002068,2510,Sandwell 026,Sandwell,West Midlands,0,"(403085.03516289743, 288323.2382666441)",A1,Urban major conurbation,11983.0,41.3
-E02002069,2511,Sandwell 027,Sandwell,West Midlands,0,"(398111.7290541443, 287992.095422932)",A1,Urban major conurbation,6567.0,43.7
-E02002070,2512,Sandwell 028,Sandwell,West Midlands,0,"(401969.4846856192, 287926.56521193194)",A1,Urban major conurbation,9140.0,86.7
-E02002071,2513,Sandwell 029,Sandwell,West Midlands,0,"(396965.6949961807, 287784.758487459)",A1,Urban major conurbation,6507.0,36.3
-E02002072,2514,Sandwell 030,Sandwell,West Midlands,0,"(399249.3116430785, 287548.2359884397)",A1,Urban major conurbation,8346.0,42.3
-E02002073,2515,Sandwell 031,Sandwell,West Midlands,0,"(401207.8170343664, 287556.2111503534)",A1,Urban major conurbation,7550.0,48.9
-E02002074,2516,Sandwell 032,Sandwell,West Midlands,0,"(400235.8883297575, 287099.9472304879)",A1,Urban major conurbation,8026.0,58.8
-E02002075,2517,Sandwell 033,Sandwell,West Midlands,0,"(397313.566243006, 286705.4682989925)",A1,Urban major conurbation,8539.0,45.4
-E02002076,2518,Sandwell 034,Sandwell,West Midlands,0,"(401658.4288872638, 286329.2555601125)",A1,Urban major conurbation,10306.0,54.9
-E02002077,2519,Sandwell 035,Sandwell,West Midlands,0,"(395837.35205499124, 286244.6026935142)",A1,Urban major conurbation,10182.0,41.2
-E02002078,2520,Sandwell 036,Sandwell,West Midlands,0,"(400637.89068638516, 285883.5588900897)",A1,Urban major conurbation,6205.0,53.2
-E02002079,2521,Sandwell 037,Sandwell,West Midlands,0,"(399494.74788490875, 285873.924797974)",A1,Urban major conurbation,7985.0,41.6
-E02002080,2522,Sandwell 038,Sandwell,West Midlands,0,"(394959.8676064182, 285567.94321297377)",A1,Urban major conurbation,6664.0,27.5
+E02001958,2402,Coventry 001,Coventry,West Midlands,7,"(435307.04775317694, 283866.5415047295)",C1,Urban city and town,7452.0,27.7
+E02001959,2403,Coventry 002,Coventry,West Midlands,7,"(431809.8766540071, 283768.8310749852)",C1,Urban city and town,6201.0,14.5
+E02001961,2404,Coventry 004,Coventry,West Midlands,7,"(435748.4751108494, 282530.07811033184)",C1,Urban city and town,7498.0,49.7
+E02001962,2405,Coventry 005,Coventry,West Midlands,7,"(434800.9625872664, 282505.1718628581)",C1,Urban city and town,6034.0,42.1
+E02001963,2406,Coventry 006,Coventry,West Midlands,7,"(432071.8774358399, 282413.8788642108)",C1,Urban city and town,5926.0,46.4
+E02001964,2407,Coventry 007,Coventry,West Midlands,7,"(436899.2372985254, 282665.5430193498)",C1,Urban city and town,8092.0,24.4
+E02001965,2408,Coventry 008,Coventry,West Midlands,7,"(437982.96929664817, 281934.8091739608)",C1,Urban city and town,8019.0,35.6
+E02001966,2409,Coventry 009,Coventry,West Midlands,7,"(434077.4191403582, 281572.810313084)",C1,Urban city and town,6922.0,59.0
+E02001967,2410,Coventry 010,Coventry,West Midlands,7,"(429015.6650379155, 282265.9835662887)",C1,Urban city and town,6281.0,3.8
+E02001968,2411,Coventry 011,Coventry,West Midlands,7,"(433265.57904706127, 281750.1808798414)",C1,Urban city and town,7147.0,44.9
+E02001969,2412,Coventry 012,Coventry,West Midlands,7,"(432527.4810747069, 281028.6976874927)",C1,Urban city and town,6377.0,68.9
+E02001970,2413,Coventry 013,Coventry,West Midlands,7,"(436623.8833286306, 281033.5199685584)",C1,Urban city and town,5482.0,31.2
+E02001971,2414,Coventry 014,Coventry,West Midlands,7,"(431862.4271059454, 280945.7399418263)",C1,Urban city and town,5834.0,52.1
+E02001972,2415,Coventry 015,Coventry,West Midlands,7,"(434308.28239385935, 280670.5835969423)",C1,Urban city and town,10054.0,53.1
+E02001973,2416,Coventry 016,Coventry,West Midlands,7,"(435348.8471709728, 280635.29343554174)",C1,Urban city and town,8132.0,63.4
+E02001974,2417,Coventry 017,Coventry,West Midlands,7,"(431470.7199932766, 280139.77034344495)",C1,Urban city and town,9472.0,46.3
+E02001975,2418,Coventry 018,Coventry,West Midlands,7,"(436781.9780800445, 279973.5545469852)",C1,Urban city and town,7860.0,66.2
+E02001976,2419,Coventry 019,Coventry,West Midlands,7,"(438090.2135474935, 280125.89673701755)",C1,Urban city and town,7132.0,21.1
+E02001977,2420,Coventry 020,Coventry,West Midlands,7,"(432955.4712426177, 279967.64016560896)",C1,Urban city and town,9014.0,61.3
+E02001978,2421,Coventry 021,Coventry,West Midlands,7,"(435862.8086871429, 279823.808278468)",C1,Urban city and town,6503.0,65.1
+E02001979,2422,Coventry 022,Coventry,West Midlands,7,"(430111.79717841226, 279961.6268292056)",C1,Urban city and town,5726.0,41.0
+E02001980,2423,Coventry 023,Coventry,West Midlands,7,"(429189.4974279303, 279814.32789638685)",C1,Urban city and town,5996.0,43.7
+E02001981,2424,Coventry 024,Coventry,West Midlands,7,"(434321.68659779715, 279623.7250852221)",C1,Urban city and town,11753.0,95.0
+E02001982,2425,Coventry 025,Coventry,West Midlands,7,"(427596.48956186976, 279361.26299085683)",C1,Urban city and town,7062.0,34.3
+E02001983,2426,Coventry 026,Coventry,West Midlands,7,"(430787.07422068255, 278808.6306368964)",C1,Urban city and town,7546.0,36.5
+E02001984,2427,Coventry 027,Coventry,West Midlands,7,"(435932.3417217582, 278757.2198716919)",C1,Urban city and town,8967.0,56.2
+E02001985,2428,Coventry 028,Coventry,West Midlands,7,"(434576.6159013315, 278665.51657460944)",C1,Urban city and town,8453.0,69.9
+E02001986,2429,Coventry 029,Coventry,West Midlands,7,"(428472.8061647717, 278731.5182468077)",C1,Urban city and town,7597.0,38.1
+E02001987,2430,Coventry 030,Coventry,West Midlands,7,"(431858.499956516, 278634.348157343)",C1,Urban city and town,5785.0,69.3
+E02001988,2431,Coventry 031,Coventry,West Midlands,7,"(433320.96214041195, 278562.55221872363)",C1,Urban city and town,8786.0,40.2
+E02001989,2432,Coventry 032,Coventry,West Midlands,7,"(429655.9845094202, 278329.3788359392)",C1,Urban city and town,5653.0,43.4
+E02001990,2433,Coventry 033,Coventry,West Midlands,7,"(437814.5165420476, 278310.6575861494)",C1,Urban city and town,9256.0,40.7
+E02001991,2434,Coventry 034,Coventry,West Midlands,7,"(431835.57066113024, 277505.5370936708)",C1,Urban city and town,8515.0,25.5
+E02001992,2435,Coventry 035,Coventry,West Midlands,7,"(437015.53061073733, 277531.31229558075)",C1,Urban city and town,9573.0,33.5
+E02001993,2436,Coventry 036,Coventry,West Midlands,7,"(428556.0035557608, 277275.62003566057)",C1,Urban city and town,7240.0,17.8
+E02001994,2437,Coventry 037,Coventry,West Midlands,7,"(433745.2030955045, 277357.3110463572)",C1,Urban city and town,8159.0,59.2
+E02001995,2438,Coventry 038,Coventry,West Midlands,7,"(435250.6180335321, 276728.8018186452)",C1,Urban city and town,6515.0,14.3
+E02001996,2439,Coventry 039,Coventry,West Midlands,7,"(436627.3278892029, 276510.9148968379)",C1,Urban city and town,6819.0,44.4
+E02001997,2440,Coventry 040,Coventry,West Midlands,7,"(433505.2496847187, 276047.9199021526)",C1,Urban city and town,8526.0,39.3
+E02001998,2441,Coventry 041,Coventry,West Midlands,7,"(432446.59829568974, 276114.39784013154)",C1,Urban city and town,5973.0,45.6
+E02001999,2442,Coventry 042,Coventry,West Midlands,7,"(430721.2728447465, 275931.96889378736)",C1,Urban city and town,9398.0,20.1
+E02002000,2443,Dudley 001,Dudley,West Midlands,7,"(394593.0968718561, 293973.4371102474)",A1,Urban major conurbation,7782.0,33.3
+E02002001,2444,Dudley 002,Dudley,West Midlands,7,"(392080.79742217745, 294147.09139459697)",A1,Urban major conurbation,5951.0,29.8
+E02002002,2445,Dudley 003,Dudley,West Midlands,7,"(391311.3348191359, 293664.0780977865)",A1,Urban major conurbation,7084.0,29.5
+E02002003,2446,Dudley 004,Dudley,West Midlands,7,"(393682.1671167503, 293304.28630310274)",A1,Urban major conurbation,9101.0,41.9
+E02002004,2447,Dudley 005,Dudley,West Midlands,7,"(392691.04846823093, 292646.07361859834)",A1,Urban major conurbation,7518.0,44.6
+E02002005,2448,Dudley 006,Dudley,West Midlands,7,"(394374.02728995803, 291442.69005220704)",A1,Urban major conurbation,8090.0,26.4
+E02002006,2449,Dudley 007,Dudley,West Midlands,7,"(391919.12113971356, 291721.1974071833)",A1,Urban major conurbation,6400.0,46.7
+E02002007,2450,Dudley 008,Dudley,West Midlands,7,"(390824.6621712606, 291456.8858583351)",A1,Urban major conurbation,8731.0,30.7
+E02002008,2451,Dudley 009,Dudley,West Midlands,7,"(392459.25678446516, 290849.8338210145)",A1,Urban major conurbation,8329.0,38.3
+E02002009,2452,Dudley 010,Dudley,West Midlands,7,"(395440.90875847015, 290104.83026842953)",A1,Urban major conurbation,6710.0,54.8
+E02002010,2453,Dudley 011,Dudley,West Midlands,7,"(393545.4908409036, 289969.1744941265)",A1,Urban major conurbation,7186.0,34.4
+E02002011,2454,Dudley 012,Dudley,West Midlands,7,"(389290.7490728912, 289865.78860613715)",A1,Urban major conurbation,5864.0,18.2
+E02002012,2455,Dudley 013,Dudley,West Midlands,7,"(392190.6649632661, 289518.95472305897)",A1,Urban major conurbation,7790.0,31.9
+E02002013,2456,Dudley 014,Dudley,West Midlands,7,"(387999.07107518206, 289412.1587155083)",A1,Urban major conurbation,6697.0,35.1
+E02002014,2457,Dudley 015,Dudley,West Midlands,7,"(394808.7085619037, 289343.96534817957)",A1,Urban major conurbation,6929.0,33.4
+E02002015,2458,Dudley 016,Dudley,West Midlands,7,"(390233.2987737551, 289218.985635738)",A1,Urban major conurbation,6024.0,26.7
+E02002016,2459,Dudley 017,Dudley,West Midlands,7,"(391687.7854099437, 288437.7826761844)",A1,Urban major conurbation,7826.0,30.9
+E02002017,2460,Dudley 018,Dudley,West Midlands,7,"(394549.5701049432, 288240.55104272265)",A1,Urban major conurbation,8279.0,34.0
+E02002018,2461,Dudley 019,Dudley,West Midlands,7,"(388809.0380875277, 288061.3447561809)",A1,Urban major conurbation,9036.0,41.6
+E02002019,2462,Dudley 020,Dudley,West Midlands,7,"(393829.2893265326, 287456.0603845372)",A1,Urban major conurbation,7857.0,30.2
+E02002020,2463,Dudley 021,Dudley,West Midlands,7,"(389459.98138512956, 287287.4398055977)",A1,Urban major conurbation,9451.0,38.4
+E02002021,2464,Dudley 022,Dudley,West Midlands,7,"(391993.9868663327, 287202.1872242576)",A1,Urban major conurbation,7315.0,25.1
+E02002022,2465,Dudley 023,Dudley,West Midlands,7,"(390371.67312752304, 286459.4148231797)",A1,Urban major conurbation,8324.0,40.6
+E02002023,2466,Dudley 024,Dudley,West Midlands,7,"(388838.13106371346, 286334.7424557235)",A1,Urban major conurbation,5339.0,58.5
+E02002024,2467,Dudley 025,Dudley,West Midlands,7,"(393229.571092473, 286069.2525406198)",A1,Urban major conurbation,8536.0,38.8
+E02002025,2468,Dudley 026,Dudley,West Midlands,7,"(397803.69431408955, 285669.8086107841)",A1,Urban major conurbation,7961.0,36.0
+E02002026,2469,Dudley 027,Dudley,West Midlands,7,"(391852.31892187486, 285670.50125410565)",A1,Urban major conurbation,7087.0,45.2
+E02002027,2470,Dudley 028,Dudley,West Midlands,7,"(390923.5438452201, 285517.5112419462)",A1,Urban major conurbation,5659.0,47.3
+E02002028,2471,Dudley 029,Dudley,West Midlands,7,"(388851.8059361445, 285190.28335629846)",A1,Urban major conurbation,5846.0,46.7
+E02002029,2472,Dudley 030,Dudley,West Midlands,7,"(398471.63410652545, 285077.5030500605)",A1,Urban major conurbation,5876.0,30.9
+E02002030,2473,Dudley 031,Dudley,West Midlands,7,"(390428.6199609446, 284864.5698803984)",A1,Urban major conurbation,6274.0,36.5
+E02002031,2474,Dudley 032,Dudley,West Midlands,7,"(393231.63233774976, 284765.88831280265)",A1,Urban major conurbation,6005.0,33.3
+E02002032,2475,Dudley 033,Dudley,West Midlands,7,"(394226.19680628227, 284325.62893556664)",A1,Urban major conurbation,9940.0,38.2
+E02002033,2476,Dudley 034,Dudley,West Midlands,7,"(396293.3537587587, 284350.083429967)",A1,Urban major conurbation,7455.0,25.8
+E02002034,2477,Dudley 035,Dudley,West Midlands,7,"(389865.4279872459, 284219.5963681139)",A1,Urban major conurbation,8113.0,45.3
+E02002035,2478,Dudley 036,Dudley,West Midlands,7,"(398211.96352172544, 282977.75211579795)",A1,Urban major conurbation,6145.0,12.0
+E02002036,2479,Dudley 037,Dudley,West Midlands,7,"(392481.1376277104, 283752.62010266836)",A1,Urban major conurbation,6575.0,28.7
+E02002037,2480,Dudley 038,Dudley,West Midlands,7,"(388787.7846658175, 283682.6325612391)",A1,Urban major conurbation,5874.0,38.6
+E02002038,2481,Dudley 039,Dudley,West Midlands,7,"(396438.26505668584, 283250.8637203191)",A1,Urban major conurbation,9410.0,46.5
+E02002039,2482,Dudley 040,Dudley,West Midlands,7,"(391010.4771187141, 283170.7607170763)",A1,Urban major conurbation,6327.0,37.8
+E02002040,2483,Dudley 041,Dudley,West Midlands,7,"(389630.63903035386, 282314.3482299735)",A1,Urban major conurbation,5967.0,14.3
+E02002041,2484,Dudley 042,Dudley,West Midlands,7,"(391480.8955599009, 282298.2367054261)",A1,Urban major conurbation,6202.0,21.7
+E02002042,2485,Dudley 043,Dudley,West Midlands,7,"(394933.747387171, 282561.71259550564)",A1,Urban major conurbation,8060.0,21.1
+E02002043,2486,Sandwell 001,Sandwell,West Midlands,7,"(399106.48638666025, 295997.3831741554)",A1,Urban major conurbation,8480.0,40.9
+E02002044,2487,Sandwell 002,Sandwell,West Midlands,7,"(402513.26881897874, 295377.77448876546)",A1,Urban major conurbation,7498.0,43.6
+E02002045,2488,Sandwell 003,Sandwell,West Midlands,7,"(400337.8595023129, 295431.71301064536)",A1,Urban major conurbation,7754.0,37.3
+E02002046,2489,Sandwell 004,Sandwell,West Midlands,7,"(400698.73835114914, 294897.67448573327)",A1,Urban major conurbation,5626.0,55.7
+E02002047,2490,Sandwell 005,Sandwell,West Midlands,7,"(398191.5547103749, 294799.97714749497)",A1,Urban major conurbation,6465.0,25.5
+E02002048,2491,Sandwell 006,Sandwell,West Midlands,7,"(404188.43967701605, 294853.15167353104)",A1,Urban major conurbation,6420.0,22.5
+E02002049,2492,Sandwell 007,Sandwell,West Midlands,7,"(396204.7818329789, 294329.1576958659)",A1,Urban major conurbation,5932.0,38.0
+E02002051,2493,Sandwell 009,Sandwell,West Midlands,7,"(396978.07700267475, 293514.550772385)",A1,Urban major conurbation,5517.0,51.6
+E02002052,2494,Sandwell 010,Sandwell,West Midlands,7,"(400391.48139536387, 293545.62055499107)",A1,Urban major conurbation,10650.0,42.9
+E02002053,2495,Sandwell 011,Sandwell,West Midlands,7,"(404447.04656671354, 293558.59146034473)",A1,Urban major conurbation,5975.0,57.8
+E02002054,2496,Sandwell 012,Sandwell,West Midlands,7,"(403464.28922240384, 293258.46630830213)",A1,Urban major conurbation,5583.0,32.3
+E02002055,2497,Sandwell 013,Sandwell,West Midlands,7,"(398806.44186286366, 293550.7458690628)",A1,Urban major conurbation,9053.0,25.5
+E02002056,2498,Sandwell 014,Sandwell,West Midlands,7,"(395832.8221831586, 293268.7090402299)",A1,Urban major conurbation,8624.0,42.0
+E02002057,2499,Sandwell 015,Sandwell,West Midlands,7,"(395759.39843934285, 292063.90790689574)",A1,Urban major conurbation,8996.0,44.0
+E02002058,2500,Sandwell 016,Sandwell,West Midlands,7,"(397218.64367179706, 291916.1028798636)",A1,Urban major conurbation,11677.0,33.9
+E02002059,2501,Sandwell 017,Sandwell,West Midlands,7,"(401163.0807347284, 291997.47450924444)",A1,Urban major conurbation,10533.0,26.2
+E02002060,2502,Sandwell 018,Sandwell,West Midlands,7,"(398775.2805221149, 291635.1456415747)",A1,Urban major conurbation,6273.0,24.2
+E02002061,2503,Sandwell 019,Sandwell,West Midlands,7,"(399859.92113105336, 290813.330895931)",A1,Urban major conurbation,5802.0,31.5
+E02002062,2504,Sandwell 020,Sandwell,West Midlands,7,"(401499.68364440213, 290755.61523725407)",A1,Urban major conurbation,7166.0,22.4
+E02002063,2505,Sandwell 021,Sandwell,West Midlands,7,"(397771.0072426676, 290152.67290264106)",A1,Urban major conurbation,9172.0,24.8
+E02002064,2506,Sandwell 022,Sandwell,West Midlands,7,"(397097.5791830581, 289482.9659787444)",A1,Urban major conurbation,11970.0,51.1
+E02002065,2507,Sandwell 023,Sandwell,West Midlands,7,"(401545.6142088512, 289350.70072703244)",A1,Urban major conurbation,12146.0,34.7
+E02002066,2508,Sandwell 024,Sandwell,West Midlands,7,"(399696.90809838776, 288981.4614692863)",A1,Urban major conurbation,7211.0,25.6
+E02002067,2509,Sandwell 025,Sandwell,West Midlands,7,"(396081.2791953196, 288416.9644546007)",A1,Urban major conurbation,5508.0,22.7
+E02002068,2510,Sandwell 026,Sandwell,West Midlands,7,"(403085.03516289743, 288323.2382666441)",A1,Urban major conurbation,11983.0,41.3
+E02002069,2511,Sandwell 027,Sandwell,West Midlands,7,"(398111.7290541443, 287992.095422932)",A1,Urban major conurbation,6567.0,43.7
+E02002070,2512,Sandwell 028,Sandwell,West Midlands,7,"(401969.4846856192, 287926.56521193194)",A1,Urban major conurbation,9140.0,86.7
+E02002071,2513,Sandwell 029,Sandwell,West Midlands,7,"(396965.6949961807, 287784.758487459)",A1,Urban major conurbation,6507.0,36.3
+E02002072,2514,Sandwell 030,Sandwell,West Midlands,7,"(399249.3116430785, 287548.2359884397)",A1,Urban major conurbation,8346.0,42.3
+E02002073,2515,Sandwell 031,Sandwell,West Midlands,7,"(401207.8170343664, 287556.2111503534)",A1,Urban major conurbation,7550.0,48.9
+E02002074,2516,Sandwell 032,Sandwell,West Midlands,7,"(400235.8883297575, 287099.9472304879)",A1,Urban major conurbation,8026.0,58.8
+E02002075,2517,Sandwell 033,Sandwell,West Midlands,7,"(397313.566243006, 286705.4682989925)",A1,Urban major conurbation,8539.0,45.4
+E02002076,2518,Sandwell 034,Sandwell,West Midlands,7,"(401658.4288872638, 286329.2555601125)",A1,Urban major conurbation,10306.0,54.9
+E02002077,2519,Sandwell 035,Sandwell,West Midlands,7,"(395837.35205499124, 286244.6026935142)",A1,Urban major conurbation,10182.0,41.2
+E02002078,2520,Sandwell 036,Sandwell,West Midlands,7,"(400637.89068638516, 285883.5588900897)",A1,Urban major conurbation,6205.0,53.2
+E02002079,2521,Sandwell 037,Sandwell,West Midlands,7,"(399494.74788490875, 285873.924797974)",A1,Urban major conurbation,7985.0,41.6
+E02002080,2522,Sandwell 038,Sandwell,West Midlands,7,"(394959.8676064182, 285567.94321297377)",A1,Urban major conurbation,6664.0,27.5
 E02002081,2523,Solihull 001,Solihull,West Midlands,7,"(415034.8336147195, 289968.63045565685)",A1,Urban major conurbation,5379.0,28.8
 E02002082,2524,Solihull 002,Solihull,West Midlands,7,"(416899.59710332577, 289985.69610829925)",A1,Urban major conurbation,5909.0,84.1
 E02002083,2525,Solihull 003,Solihull,West Midlands,7,"(416125.84026153886, 289785.9589177371)",A1,Urban major conurbation,5838.0,43.4
@@ -2603,42 +2603,42 @@ E02002231,2670,Bradford 049,Bradford,Yorkshire and The Humber,6,"(412962.9220273
 E02002232,2671,Bradford 050,Bradford,Yorkshire and The Humber,6,"(414172.81544046925, 431280.834646522)",A1,Urban major conurbation,6458.0,61.0
 E02002233,2672,Bradford 051,Bradford,Yorkshire and The Humber,6,"(415305.70986070106, 431319.0216618367)",A1,Urban major conurbation,9238.0,107.0
 E02002234,2673,Bradford 052,Bradford,Yorkshire and The Humber,6,"(419278.1330668269, 431095.39487161423)",A1,Urban major conurbation,7933.0,48.5
-E02002258,2697,Calderdale 015,Calderdale,Yorkshire and The Humber,0,"(415661.1551895583, 424021.3182727482)",A1,Urban major conurbation,8816.0,7.5
-E02002259,2698,Calderdale 016,Calderdale,Yorkshire and The Humber,0,"(408121.4280680061, 423863.1255076784)",A1,Urban major conurbation,6577.0,32.5
-E02002260,2699,Calderdale 017,Calderdale,Yorkshire and The Humber,0,"(406220.8054970859, 423918.4956509438)",A1,Urban major conurbation,9114.0,36.5
-E02002261,2700,Calderdale 018,Calderdale,Yorkshire and The Humber,0,"(410821.23614858044, 423960.3096575775)",A1,Urban major conurbation,8108.0,11.0
-E02002262,2701,Calderdale 019,Calderdale,Yorkshire and The Humber,0,"(413369.68477155926, 423370.7406997501)",A1,Urban major conurbation,7914.0,15.0
-E02002263,2702,Calderdale 020,Calderdale,Yorkshire and The Humber,0,"(403286.26036566, 423157.34993120475)",A1,Urban major conurbation,6697.0,5.7
-E02002264,2703,Calderdale 021,Calderdale,Yorkshire and The Humber,0,"(408998.8480518462, 423117.9989833801)",A1,Urban major conurbation,6995.0,29.6
-E02002265,2704,Calderdale 022,Calderdale,Yorkshire and The Humber,0,"(394299.60832448397, 421858.12537658395)",C1,Urban city and town,5432.0,2.4
-E02002266,2705,Calderdale 023,Calderdale,Yorkshire and The Humber,0,"(414812.19446999894, 421736.7813597558)",A1,Urban major conurbation,5820.0,25.0
-E02002267,2706,Calderdale 024,Calderdale,Yorkshire and The Humber,0,"(412847.07334034215, 421261.83843920066)",A1,Urban major conurbation,8150.0,15.5
-E02002268,2707,Calderdale 025,Calderdale,Yorkshire and The Humber,0,"(410599.295551149, 420886.64507935074)",A1,Urban major conurbation,9888.0,14.1
-E02002269,2708,Calderdale 026,Calderdale,Yorkshire and The Humber,0,"(407930.0969052082, 419895.98436000844)",A1,Urban major conurbation,9569.0,6.6
-E02002270,2709,Calderdale 027,Calderdale,Yorkshire and The Humber,0,"(402063.5574196365, 418344.9917802884)",E1,Rural village and dispersed,8358.0,1.4
-E02002297,2736,Kirklees 027,Kirklees,Yorkshire and The Humber,0,"(413108.71583427186, 419207.88676400046)",A1,Urban major conurbation,6899.0,14.9
-E02002298,2737,Kirklees 028,Kirklees,Yorkshire and The Humber,0,"(423917.334185159, 418179.4454189297)",A1,Urban major conurbation,6748.0,7.0
-E02002299,2738,Kirklees 029,Kirklees,Yorkshire and The Humber,0,"(415273.2355939759, 418028.86408219184)",A1,Urban major conurbation,6550.0,16.2
-E02002300,2739,Kirklees 030,Kirklees,Yorkshire and The Humber,0,"(410893.647054692, 418618.93278513494)",A1,Urban major conurbation,6683.0,25.7
-E02002301,2740,Kirklees 031,Kirklees,Yorkshire and The Humber,0,"(414033.1746985531, 418149.9013717225)",A1,Urban major conurbation,7655.0,66.6
-E02002302,2741,Kirklees 032,Kirklees,Yorkshire and The Humber,0,"(418582.53812616225, 418088.90410107654)",A1,Urban major conurbation,6386.0,7.4
-E02002303,2742,Kirklees 033,Kirklees,Yorkshire and The Humber,0,"(412160.042620104, 417645.6416751725)",A1,Urban major conurbation,6469.0,42.1
-E02002304,2743,Kirklees 034,Kirklees,Yorkshire and The Humber,0,"(413461.6849903815, 417316.73682629236)",A1,Urban major conurbation,6542.0,40.4
-E02002305,2744,Kirklees 035,Kirklees,Yorkshire and The Humber,0,"(416104.38216801884, 417434.6112182761)",A1,Urban major conurbation,6071.0,33.6
-E02002306,2745,Kirklees 036,Kirklees,Yorkshire and The Humber,0,"(408797.53306228545, 416718.16743547685)",A1,Urban major conurbation,6363.0,8.7
-E02002307,2746,Kirklees 037,Kirklees,Yorkshire and The Humber,0,"(417065.71626022155, 417523.7079645236)",A1,Urban major conurbation,6004.0,24.7
-E02002308,2747,Kirklees 038,Kirklees,Yorkshire and The Humber,0,"(410953.76976473146, 416975.8003937216)",A1,Urban major conurbation,6459.0,28.1
-E02002309,2748,Kirklees 039,Kirklees,Yorkshire and The Humber,0,"(413100.7121467197, 416463.8858469333)",A1,Urban major conurbation,6767.0,35.8
-E02002310,2749,Kirklees 040,Kirklees,Yorkshire and The Humber,0,"(416792.4534457653, 416145.2652141062)",A1,Urban major conurbation,6083.0,50.4
-E02002311,2750,Kirklees 041,Kirklees,Yorkshire and The Humber,0,"(410043.50896268745, 415631.3795210222)",A1,Urban major conurbation,6427.0,30.6
-E02002312,2751,Kirklees 042,Kirklees,Yorkshire and The Humber,0,"(415152.2755364656, 415610.319666436)",A1,Urban major conurbation,8137.0,28.3
-E02002313,2752,Kirklees 043,Kirklees,Yorkshire and The Humber,0,"(413358.2940399831, 415490.108079519)",A1,Urban major conurbation,7663.0,74.6
-E02002314,2753,Kirklees 044,Kirklees,Yorkshire and The Humber,0,"(416620.1831943578, 414852.9035278376)",A1,Urban major conurbation,6009.0,14.6
-E02002315,2754,Kirklees 045,Kirklees,Yorkshire and The Humber,0,"(410983.711475753, 415343.5165323337)",A1,Urban major conurbation,6775.0,28.2
-E02002316,2755,Kirklees 046,Kirklees,Yorkshire and The Humber,0,"(422266.7230097256, 415816.26341945125)",C1,Urban city and town,6435.0,4.3
-E02002317,2756,Kirklees 047,Kirklees,Yorkshire and The Humber,0,"(412376.2437170552, 414954.18866918766)",A1,Urban major conurbation,7042.0,33.7
-E02002318,2757,Kirklees 048,Kirklees,Yorkshire and The Humber,0,"(414337.6746221507, 414212.5449147502)",A1,Urban major conurbation,6404.0,19.9
-E02002319,2758,Kirklees 049,Kirklees,Yorkshire and The Humber,0,"(408612.8466579702, 413554.92853219726)",A1,Urban major conurbation,6549.0,11.2
+E02002258,2697,Calderdale 015,Calderdale,Yorkshire and The Humber,6,"(415661.1551895583, 424021.3182727482)",A1,Urban major conurbation,8816.0,7.5
+E02002259,2698,Calderdale 016,Calderdale,Yorkshire and The Humber,6,"(408121.4280680061, 423863.1255076784)",A1,Urban major conurbation,6577.0,32.5
+E02002260,2699,Calderdale 017,Calderdale,Yorkshire and The Humber,6,"(406220.8054970859, 423918.4956509438)",A1,Urban major conurbation,9114.0,36.5
+E02002261,2700,Calderdale 018,Calderdale,Yorkshire and The Humber,6,"(410821.23614858044, 423960.3096575775)",A1,Urban major conurbation,8108.0,11.0
+E02002262,2701,Calderdale 019,Calderdale,Yorkshire and The Humber,6,"(413369.68477155926, 423370.7406997501)",A1,Urban major conurbation,7914.0,15.0
+E02002263,2702,Calderdale 020,Calderdale,Yorkshire and The Humber,6,"(403286.26036566, 423157.34993120475)",A1,Urban major conurbation,6697.0,5.7
+E02002264,2703,Calderdale 021,Calderdale,Yorkshire and The Humber,6,"(408998.8480518462, 423117.9989833801)",A1,Urban major conurbation,6995.0,29.6
+E02002265,2704,Calderdale 022,Calderdale,Yorkshire and The Humber,6,"(394299.60832448397, 421858.12537658395)",C1,Urban city and town,5432.0,2.4
+E02002266,2705,Calderdale 023,Calderdale,Yorkshire and The Humber,6,"(414812.19446999894, 421736.7813597558)",A1,Urban major conurbation,5820.0,25.0
+E02002267,2706,Calderdale 024,Calderdale,Yorkshire and The Humber,6,"(412847.07334034215, 421261.83843920066)",A1,Urban major conurbation,8150.0,15.5
+E02002268,2707,Calderdale 025,Calderdale,Yorkshire and The Humber,6,"(410599.295551149, 420886.64507935074)",A1,Urban major conurbation,9888.0,14.1
+E02002269,2708,Calderdale 026,Calderdale,Yorkshire and The Humber,6,"(407930.0969052082, 419895.98436000844)",A1,Urban major conurbation,9569.0,6.6
+E02002270,2709,Calderdale 027,Calderdale,Yorkshire and The Humber,6,"(402063.5574196365, 418344.9917802884)",E1,Rural village and dispersed,8358.0,1.4
+E02002297,2736,Kirklees 027,Kirklees,Yorkshire and The Humber,6,"(413108.71583427186, 419207.88676400046)",A1,Urban major conurbation,6899.0,14.9
+E02002298,2737,Kirklees 028,Kirklees,Yorkshire and The Humber,6,"(423917.334185159, 418179.4454189297)",A1,Urban major conurbation,6748.0,7.0
+E02002299,2738,Kirklees 029,Kirklees,Yorkshire and The Humber,6,"(415273.2355939759, 418028.86408219184)",A1,Urban major conurbation,6550.0,16.2
+E02002300,2739,Kirklees 030,Kirklees,Yorkshire and The Humber,6,"(410893.647054692, 418618.93278513494)",A1,Urban major conurbation,6683.0,25.7
+E02002301,2740,Kirklees 031,Kirklees,Yorkshire and The Humber,6,"(414033.1746985531, 418149.9013717225)",A1,Urban major conurbation,7655.0,66.6
+E02002302,2741,Kirklees 032,Kirklees,Yorkshire and The Humber,6,"(418582.53812616225, 418088.90410107654)",A1,Urban major conurbation,6386.0,7.4
+E02002303,2742,Kirklees 033,Kirklees,Yorkshire and The Humber,6,"(412160.042620104, 417645.6416751725)",A1,Urban major conurbation,6469.0,42.1
+E02002304,2743,Kirklees 034,Kirklees,Yorkshire and The Humber,6,"(413461.6849903815, 417316.73682629236)",A1,Urban major conurbation,6542.0,40.4
+E02002305,2744,Kirklees 035,Kirklees,Yorkshire and The Humber,6,"(416104.38216801884, 417434.6112182761)",A1,Urban major conurbation,6071.0,33.6
+E02002306,2745,Kirklees 036,Kirklees,Yorkshire and The Humber,6,"(408797.53306228545, 416718.16743547685)",A1,Urban major conurbation,6363.0,8.7
+E02002307,2746,Kirklees 037,Kirklees,Yorkshire and The Humber,6,"(417065.71626022155, 417523.7079645236)",A1,Urban major conurbation,6004.0,24.7
+E02002308,2747,Kirklees 038,Kirklees,Yorkshire and The Humber,6,"(410953.76976473146, 416975.8003937216)",A1,Urban major conurbation,6459.0,28.1
+E02002309,2748,Kirklees 039,Kirklees,Yorkshire and The Humber,6,"(413100.7121467197, 416463.8858469333)",A1,Urban major conurbation,6767.0,35.8
+E02002310,2749,Kirklees 040,Kirklees,Yorkshire and The Humber,6,"(416792.4534457653, 416145.2652141062)",A1,Urban major conurbation,6083.0,50.4
+E02002311,2750,Kirklees 041,Kirklees,Yorkshire and The Humber,6,"(410043.50896268745, 415631.3795210222)",A1,Urban major conurbation,6427.0,30.6
+E02002312,2751,Kirklees 042,Kirklees,Yorkshire and The Humber,6,"(415152.2755364656, 415610.319666436)",A1,Urban major conurbation,8137.0,28.3
+E02002313,2752,Kirklees 043,Kirklees,Yorkshire and The Humber,6,"(413358.2940399831, 415490.108079519)",A1,Urban major conurbation,7663.0,74.6
+E02002314,2753,Kirklees 044,Kirklees,Yorkshire and The Humber,6,"(416620.1831943578, 414852.9035278376)",A1,Urban major conurbation,6009.0,14.6
+E02002315,2754,Kirklees 045,Kirklees,Yorkshire and The Humber,6,"(410983.711475753, 415343.5165323337)",A1,Urban major conurbation,6775.0,28.2
+E02002316,2755,Kirklees 046,Kirklees,Yorkshire and The Humber,6,"(422266.7230097256, 415816.26341945125)",C1,Urban city and town,6435.0,4.3
+E02002317,2756,Kirklees 047,Kirklees,Yorkshire and The Humber,6,"(412376.2437170552, 414954.18866918766)",A1,Urban major conurbation,7042.0,33.7
+E02002318,2757,Kirklees 048,Kirklees,Yorkshire and The Humber,6,"(414337.6746221507, 414212.5449147502)",A1,Urban major conurbation,6404.0,19.9
+E02002319,2758,Kirklees 049,Kirklees,Yorkshire and The Humber,6,"(408612.8466579702, 413554.92853219726)",A1,Urban major conurbation,6549.0,11.2
 E02002345,2784,Leeds 016,Leeds,Yorkshire and The Humber,4,"(427098.73007384746, 440209.0788684475)",A1,Urban major conurbation,5503.0,10.4
 E02002346,2785,Leeds 017,Leeds,Yorkshire and The Humber,4,"(425175.78359599103, 439429.6319487876)",A1,Urban major conurbation,5982.0,40.6
 E02002347,2786,Leeds 018,Leeds,Yorkshire and The Humber,4,"(429603.86718816456, 439328.22106753505)",A1,Urban major conurbation,5998.0,32.0
@@ -6716,14 +6716,14 @@ E02006799,7156,Barking and Dagenham 023,Barking and Dagenham,London,3,"(547545.9
 E02006800,7157,Redbridge 034,Redbridge,London,3,"(546405.416059471, 186861.83157371677)",A1,Urban major conurbation,13069.0,79.4
 E02006801,7158,Lambeth 036,Lambeth,London,2,"(530945.2206854225, 179799.63347461057)",A1,Urban major conurbation,8081.0,70.8
 E02006802,7159,Southwark 034,Southwark,London,2,"(531661.5281778176, 179382.50875865144)",A1,Urban major conurbation,7689.0,111.5
-E02006803,7160,Sheffield 072,Sheffield,Yorkshire and The Humber,6,"(442083.24696889566, 381204.1765436147)",B1,Urban minor conurbation,8798.0,15.1
+E02006803,7160,Sheffield 072,Sheffield,Yorkshire and The Humber,4,"(442083.24696889566, 381204.1765436147)",B1,Urban minor conurbation,8798.0,15.1
 E02006804,7161,North East Derbyshire 014,North East Derbyshire,East Midlands,0,"(443715.7198961406, 378360.11947926396)",B1,Urban minor conurbation,8153.0,7.8
-E02006805,7162,Coventry 043,Coventry,West Midlands,0,"(433539.58382979064, 283084.90026378655)",C1,Urban city and town,8230.0,62.8
+E02006805,7162,Coventry 043,Coventry,West Midlands,7,"(433539.58382979064, 283084.90026378655)",C1,Urban city and town,8230.0,62.8
 E02006806,7163,Nuneaton and Bedworth 018,Nuneaton and Bedworth,West Midlands,0,"(433530.68770630314, 284964.5093242272)",C1,Urban city and town,8006.0,14.3
 E02006807,7164,Birmingham 132,Birmingham,West Midlands,5,"(410695.65954264614, 279999.8356795543)",A1,Urban major conurbation,7903.0,54.7
 E02006808,7165,Solihull 030,Solihull,West Midlands,7,"(411378.2593256717, 279162.11915285257)",A1,Urban major conurbation,6100.0,43.5
 E02006809,7166,Birmingham 133,Birmingham,West Midlands,5,"(404218.8922245465, 291916.1096824203)",A1,Urban major conurbation,10032.0,27.0
-E02006810,7167,Sandwell 039,Sandwell,West Midlands,0,"(402127.4322272927, 293734.4718481035)",A1,Urban major conurbation,10032.0,25.0
+E02006810,7167,Sandwell 039,Sandwell,West Midlands,7,"(402127.4322272927, 293734.4718481035)",A1,Urban major conurbation,10032.0,25.0
 E02006834,7191,Nottingham 038,Nottingham,East Midlands,0,"(456618.2234625797, 345692.0563256824)",B1,Urban minor conurbation,7711.0,57.8
 E02006835,7192,Gedling 016,Gedling,East Midlands,0,"(456672.54068338854, 347968.73215383006)",B1,Urban minor conurbation,5883.0,5.3
 E02006836,7193,Sutton 025,Sutton,London,3,"(524692.6389370699, 161934.26185136405)",A1,Urban major conurbation,8270.0,24.8
@@ -6733,8 +6733,8 @@ E02006839,7196,Waverley 018,Waverley,South East,0,"(486043.95554821735, 140641.7
 E02006840,7197,Torbay 019,Torbay,South West,0,"(289146.5757104544, 63972.897055809015)",C1,Urban city and town,10636.0,14.5
 E02006841,7198,Gateshead 027,Gateshead,North East,6,"(425993.5399636078, 563132.1309443256)",A1,Urban major conurbation,7487.0,27.0
 E02006842,7199,Gateshead 028,Gateshead,North East,6,"(425904.5192394626, 561955.0891120238)",A1,Urban major conurbation,5328.0,78.8
-E02006843,7200,Sheffield 073,Sheffield,Yorkshire and The Humber,6,"(435148.7762851204, 387728.514745744)",B1,Urban minor conurbation,9256.0,80.7
-E02006844,7201,Sheffield 074,Sheffield,Yorkshire and The Humber,6,"(434731.8416142159, 386957.61742147664)",B1,Urban minor conurbation,8734.0,103.8
+E02006843,7200,Sheffield 073,Sheffield,Yorkshire and The Humber,4,"(435148.7762851204, 387728.514745744)",B1,Urban minor conurbation,9256.0,80.7
+E02006844,7201,Sheffield 074,Sheffield,Yorkshire and The Humber,4,"(434731.8416142159, 386957.61742147664)",B1,Urban minor conurbation,8734.0,103.8
 E02006845,7202,North Somerset 026,North Somerset,South West,0,"(339092.1472554271, 161437.92429365055)",C1,Urban city and town,7970.0,6.1
 E02006846,7203,North Somerset 027,North Somerset,South West,0,"(334585.0405371693, 160582.16720537035)",C1,Urban city and town,7104.0,17.8
 E02006847,7204,Swindon 026,Swindon,South West,0,"(412010.3024513427, 188571.05135743396)",C1,Urban city and town,9257.0,35.0
@@ -6781,8 +6781,8 @@ E02006864,7221,Boston 008,Boston,East Midlands,0,"(535244.8064007079, 342687.254
 E02006865,7222,Boston 009,Boston,East Midlands,0,"(531086.9447016856, 343023.0766748857)",C1,Urban city and town,7331.0,7.5
 E02006866,7223,North Kesteven 013,North Kesteven,East Midlands,0,"(494373.78480244963, 365585.51138631324)",C1,Urban city and town,6473.0,17.4
 E02006867,7224,North Kesteven 014,North Kesteven,East Midlands,0,"(493622.68737020245, 367153.367438297)",C1,Urban city and town,7411.0,13.3
-E02006868,7225,Sheffield 075,Sheffield,Yorkshire and The Humber,6,"(436747.4643061503, 387024.9646493106)",B1,Urban minor conurbation,12161.0,37.1
-E02006869,7226,Sheffield 076,Sheffield,Yorkshire and The Humber,6,"(440382.33140292385, 383522.8411590253)",B1,Urban minor conurbation,11191.0,30.8
+E02006868,7225,Sheffield 075,Sheffield,Yorkshire and The Humber,4,"(436747.4643061503, 387024.9646493106)",B1,Urban minor conurbation,12161.0,37.1
+E02006869,7226,Sheffield 076,Sheffield,Yorkshire and The Humber,4,"(440382.33140292385, 383522.8411590253)",B1,Urban minor conurbation,11191.0,30.8
 E02006870,7227,Ryedale 008,Ryedale,Yorkshire and The Humber,0,"(479447.38709304435, 472242.9129179468)",C1,Urban city and town,12275.0,4.4
 E02006871,7228,Lancaster 020,Lancaster,North West,0,"(345877.03223164886, 463289.6896821394)",C1,Urban city and town,11927.0,32.6
 E02006872,7229,High Peak 013,High Peak,East Midlands,0,"(413115.06842599047, 385693.34504017007)",E1,Rural village and dispersed,12511.0,0.5

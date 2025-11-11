@@ -18,7 +18,7 @@ ZONE_INFO_COLUMNS = ['ID', 'Name', 'Local Authority', 'Region', 'Type', 'Centre'
 REGIONS = ['EAST', 'EM', 'GB', 'LON', 'NE', 'NW', 'SCOTLAND', 'SE', 'SW', 'WALES', 'WM', 'YH']
 
 # TODO: Add Scotland (Glasgow, Edinburgh...)
-ZONE_TYPE_TO_CITY_OR_CONURBATION = {
+ZONE_TYPE_TO_LOCAL_AUTHS = {
   4: [
     'Sheffield',
     'Leeds',
@@ -30,16 +30,44 @@ ZONE_TYPE_TO_CITY_OR_CONURBATION = {
     'Birmingham'
   ],
   6: [
-    'Sheffield',
-    'West Yorkshire',
-    'Tyneside',
+    'Barnsley',
     'Doncaster',
-    'Barnsley/Dearne Valley'
+    'Leeds',
+    'Bradford',
+    'Rotherham',
+    'Sheffield',
+    'Gateshead',
+    'Newcastle upon Tyne',
+    'Wakefield',
+    'Kirklees',
+    'Calderdale',
+    'Sunderland',
+    'South Tyneside',
+    'North Tyneside'
   ],
   7: [
     'Liverpool',
-    'Greater Manchester',
-    'West Midlands'
+    'Bolton',
+    'Bury',
+    'Manchester',
+    'Oldham',
+    'Rochdale',
+    'Salford',
+    'Stockport',
+    'Birmingham',
+    'Solihull',
+    'Walsall',
+    'Wolverhampton',
+    'Wigan',
+    'Tameside',
+    'Trafford',
+    'Knowsley',
+    'St. Helens',
+    'Sefton',
+    'Wirral',
+    'Coventry',
+    'Dudley',
+    'Sandwell'
   ]
 }
 
@@ -299,13 +327,15 @@ def get_zone_info_with_types(region):
 
   # 4-7: Parse area census for unique local authorites for each city or conurbation
   area_census = pd.read_csv("zone_data/zone_types/built_up_area_census_2011_parsed.csv")
-  ne_central_conurbation = ZONE_TYPE_TO_CITY_OR_CONURBATION[4]
-  w_central_conurbation = ZONE_TYPE_TO_CITY_OR_CONURBATION[5]
-  ne_conurbation_surrounds = area_census[area_census['Conurbation'].isin(ZONE_TYPE_TO_CITY_OR_CONURBATION[6])]['Local Authority'].unique()
-  ne_conurbation_surrounds = list(filter(lambda local_auth: local_auth in ne_conurbation_surrounds, local_auths))
+  ne_central_conurbation = ZONE_TYPE_TO_LOCAL_AUTHS[4]
+  w_central_conurbation = ZONE_TYPE_TO_LOCAL_AUTHS[5]
+  # ne_conurbation_surrounds = area_census[area_census['Conurbation'].isin(ZONE_TYPE_TO_CITY_OR_CONURBATION[6])]['Local Authority'].unique()
+  # ne_conurbation_surrounds = list(filter(lambda local_auth: local_auth in ne_conurbation_surrounds, local_auths))
+  ne_conurbation_surrounds = ZONE_TYPE_TO_LOCAL_AUTHS[6]
   print(ne_conurbation_surrounds)
-  w_conurbation_surrounds = area_census[area_census['Conurbation'].isin(ZONE_TYPE_TO_CITY_OR_CONURBATION[7])]['Local Authority'].unique()
-  w_conurbation_surrounds = list(filter(lambda local_auth: local_auth in w_conurbation_surrounds, local_auths))
+  # w_conurbation_surrounds = area_census[area_census['Conurbation'].isin(ZONE_TYPE_TO_LOCAL_AUTHS[7])]['Local Authority'].unique()
+  # w_conurbation_surrounds = list(filter(lambda local_auth: local_auth in w_conurbation_surrounds, local_auths))
+  w_conurbation_surrounds = ZONE_TYPE_TO_LOCAL_AUTHS[7]
   print(w_conurbation_surrounds)
 
   # Set zone types for given local authorities
@@ -314,8 +344,8 @@ def get_zone_info_with_types(region):
   zone_info.loc[zone_info['Local Authority'].isin(outer_london), 'Type'] = 3
   zone_info.loc[zone_info['Local Authority'].isin(ne_conurbation_surrounds), 'Type'] = 6
   zone_info.loc[zone_info['Local Authority'].isin(w_conurbation_surrounds), 'Type'] = 7
-  zone_info.loc[(zone_info['Local Authority'].isin(ne_central_conurbation)) & (zone_info['RUC11CD'] == 'A1'), 'Type'] = 4
-  zone_info.loc[(zone_info['Local Authority'].isin(w_central_conurbation)) & (zone_info['RUC11CD'] == 'A1'), 'Type'] = 5
+  zone_info.loc[(zone_info['Local Authority'].isin(ne_central_conurbation)) & (zone_info['RUC11CD'].isin(['A1', 'B1'])), 'Type'] = 4
+  zone_info.loc[(zone_info['Local Authority'].isin(w_central_conurbation)) & (zone_info['RUC11CD'].isin(['A1', 'B1'])), 'Type'] = 5
 
   # Reset index and save to file
   zone_info = zone_info.set_index('Code')
@@ -353,17 +383,17 @@ def write_types_to_shapefile(region, info):
 def main():
   # pd.set_option('display.max_rows', None)
 
-  # print(parse_csv("trip_end_data/gm_rail_2025"))
+  # print(parse_trip_end_csv("trip_end_data/gb_rail_2025"))
 
-  print(parse_zone_shapefile('YH'))
+  # print(parse_zone_shapefile('WM'))
 
   # print(parse_census_csv("zone_data/zone_types/built_up_area_census_2011"))
 
   # print(get_zone_info_with_RUC('GB'))
   # print(get_zone_info_with_population('GB'))
 
-  # zone_info_with_types = get_zone_info_with_types('GB')
-  # write_types_to_shapefile('GB', zone_info_with_types)
+  zone_info_with_types = get_zone_info_with_types('GB')
+  write_types_to_shapefile('GB', zone_info_with_types)
 
   # print("Calculating distances...")
 
