@@ -17,12 +17,12 @@ ZONE_INFO_COLUMNS = ['ID', 'Name', 'Local Authority', 'Region', 'Type', 'Centre'
 # All region codes for Great Britain
 REGIONS = ['EAST', 'EM', 'GB', 'LON', 'NE', 'NW', 'SCOTLAND', 'SE', 'SW', 'WALES', 'WM', 'YH']
 
-# TODO: Add Scotland (Glasgow, Edinburgh...)
 ZONE_TYPE_TO_LOCAL_AUTHS = {
   4: [
     'Sheffield',
     'Leeds',
-    'Newcastle upon Tyne'
+    'Newcastle upon Tyne',
+    'Glasgow City'
   ],
   5: [
     'Liverpool',
@@ -68,6 +68,76 @@ ZONE_TYPE_TO_LOCAL_AUTHS = {
     'Coventry',
     'Dudley',
     'Sandwell'
+  ],
+  8: [
+    'Leicester',
+    'Nottingham',
+    'Kingston upon Hull, City of',
+    'Middlesbrough',
+    'City of Edinburgh'
+  ],
+  9: [
+    'Blackpool',
+    'Preston',
+    # 'Ellesmere Port', cannot include (within 'Cheshire West and Chester')
+    'Stoke-on-Trent',
+  ],
+  10: [
+    'Plymouth',
+    'Swansea',
+    'Cardiff',
+    'Bristol',
+    'Bournemouth',
+    'Southampton',
+    'Portsmouth',
+    'Brighton and Hove',
+    'Reading',
+    'Southend-on-Sea'
+  ],
+  12: [
+    'Aberdeen City',
+    'Dundee City',
+    'York',
+    'North East Lincolnshire', # Contains Grimsby
+    'Lincoln',
+    'Mansfield',
+    'Chesterfield',
+    'Derby',
+    'Northampton'
+  ],
+  13: [
+    'Telford and Wrekin',
+    'Nuneaton and Bedworth',
+    'Warrington',
+    # 'Wigan', cannot include because more is part of Greater Manchester
+    'Blackburn with Darwen',
+    'Burnley'
+  ],
+  14: [
+    'Norwich',
+    'Peterborough',
+    'Cambridge',
+    'Bedford',
+    'Milton Keynes',
+    'Ipswich',
+    'Colchester',
+    'Basildon',
+    'Oxford',
+    'Swindon',
+    'Slough',
+    'Luton',
+    'Wycombe',
+    'Thanet', # Contains Margate
+    'Medway',
+    'Crawley',
+    'Rushmoor', # Contains Farnborough
+    'Cheltenham',
+    'Gloucester',
+    'Newport',
+    'Torbay', # Contains Torquay
+    'Exeter',
+    'Eastbourne', # Included from map
+    'Hastings' # Included from map
   ]
 }
 
@@ -76,8 +146,11 @@ RUC11CD_TO_RUC11 = {
   'A1': 'Urban major conurbation',
   'B1': 'Urban minor conurbation',
   'C1': 'Urban city and town',
+  'C2': 'Urban city and town in a sparse setting',
   'D1': 'Rural town and fringe',
-  'E1': 'Rural village and dispersed'
+  'D2': 'Rural town and fringe in a sparse setting',
+  'E1': 'Rural village and dispersed',
+  'E2': 'Rural village and dispersed in a sparse setting'
 }
 
 class Coord:
@@ -265,7 +338,7 @@ def get_zone_info(region):
 
 
 # Get zone info with Rural Urban Codes
-# TODO: Add scotland
+# TODO: Add scotland?
 def get_zone_info_with_RUC(region):
   # Read info from existing file, drop existing RUC columns
   zone_info = get_zone_info(region)
@@ -290,7 +363,7 @@ def get_zone_info_with_RUC(region):
 
 
 # Get zone info with population
-# TODO: Add scotland
+# TODO: Add scotland?
 def get_zone_info_with_population(region):
   # Read info from existing file, drop existing population columns
   zone_info = get_zone_info(region)
@@ -318,34 +391,49 @@ def get_zone_info_with_population(region):
 def get_zone_info_with_types(region):
   zone_info = get_zone_info(region)
 
-  local_auths = zone_info['Local Authority'].unique()
-
   # 2-3: Parse london inner/outer boroughs for unique local authorities
   london_zone_types = pd.read_csv("zone_data/zone_types/london_inner_outer.csv")
   inner_london = london_zone_types[london_zone_types['Location'] == 'Inner']['Local Authority'].unique()
   outer_london = london_zone_types[london_zone_types['Location'] == 'Outer']['Local Authority'].unique()
 
-  # 4-7: Parse area census for unique local authorites for each city or conurbation
-  area_census = pd.read_csv("zone_data/zone_types/built_up_area_census_2011_parsed.csv")
+  # 4-7: Use given list of cities (and area census) to get local authorites for each city and its' conurbation
   ne_central_conurbation = ZONE_TYPE_TO_LOCAL_AUTHS[4]
   w_central_conurbation = ZONE_TYPE_TO_LOCAL_AUTHS[5]
-  # ne_conurbation_surrounds = area_census[area_census['Conurbation'].isin(ZONE_TYPE_TO_CITY_OR_CONURBATION[6])]['Local Authority'].unique()
-  # ne_conurbation_surrounds = list(filter(lambda local_auth: local_auth in ne_conurbation_surrounds, local_auths))
   ne_conurbation_surrounds = ZONE_TYPE_TO_LOCAL_AUTHS[6]
-  print(ne_conurbation_surrounds)
-  # w_conurbation_surrounds = area_census[area_census['Conurbation'].isin(ZONE_TYPE_TO_LOCAL_AUTHS[7])]['Local Authority'].unique()
-  # w_conurbation_surrounds = list(filter(lambda local_auth: local_auth in w_conurbation_surrounds, local_auths))
   w_conurbation_surrounds = ZONE_TYPE_TO_LOCAL_AUTHS[7]
-  print(w_conurbation_surrounds)
+
+  # 8-10: Use given list of local authorities, if name does not match use the existing authority that contains it
+  ne_urban_big = ZONE_TYPE_TO_LOCAL_AUTHS[8]
+  w_urban_big = ZONE_TYPE_TO_LOCAL_AUTHS[9]
+  s_urban_big = ZONE_TYPE_TO_LOCAL_AUTHS[10]
+
+  # 12-14: Use given list of local authorities, if name does not match use the existing authority that contains it
+  ne_urban_large = ZONE_TYPE_TO_LOCAL_AUTHS[12]
+  w_urban_large = ZONE_TYPE_TO_LOCAL_AUTHS[13]
+  s_urban_large = ZONE_TYPE_TO_LOCAL_AUTHS[14]
+
+  # 16-17: Use Rural Urban Classifications for remaining zones
+  # TODO: Include Scotland RUC
+  zone_info = zone_info.assign(Type=0)
+  zone_info.loc[zone_info['RUC11CD'].isin(['A1', 'B1', 'C1']), 'Type'] = 16
+  zone_info.loc[zone_info['RUC11CD'].isin(['C2', 'D1', 'D2', 'E1', 'E2']), 'Type'] = 17
 
   # Set zone types for given local authorities
-  zone_info = zone_info.assign(Type=0)
   zone_info.loc[zone_info['Local Authority'].isin(inner_london), 'Type'] = 2
   zone_info.loc[zone_info['Local Authority'].isin(outer_london), 'Type'] = 3
+
   zone_info.loc[zone_info['Local Authority'].isin(ne_conurbation_surrounds), 'Type'] = 6
   zone_info.loc[zone_info['Local Authority'].isin(w_conurbation_surrounds), 'Type'] = 7
-  zone_info.loc[(zone_info['Local Authority'].isin(ne_central_conurbation)) & (zone_info['RUC11CD'].isin(['A1', 'B1'])), 'Type'] = 4
+  zone_info.loc[(zone_info['Local Authority'].isin(ne_central_conurbation)) & (zone_info['RUC11CD'].isin(['A1', 'B1']) | zone_info['Code'].str.contains('S')), 'Type'] = 4
   zone_info.loc[(zone_info['Local Authority'].isin(w_central_conurbation)) & (zone_info['RUC11CD'].isin(['A1', 'B1'])), 'Type'] = 5
+
+  zone_info.loc[(zone_info['Local Authority'].isin(ne_urban_big)) & (zone_info['RUC11CD'].isin(['A1', 'B1', 'C1']) | zone_info['Code'].str.contains('S')), 'Type'] = 8
+  zone_info.loc[(zone_info['Local Authority'].isin(w_urban_big)) & (zone_info['RUC11CD'].isin(['A1', 'B1', 'C1'])), 'Type'] = 9
+  zone_info.loc[(zone_info['Local Authority'].isin(s_urban_big)) & (zone_info['RUC11CD'].isin(['A1', 'B1', 'C1'])), 'Type'] = 10
+
+  zone_info.loc[(zone_info['Local Authority'].isin(ne_urban_large)) & (zone_info['RUC11CD'].isin(['A1', 'B1', 'C1']) | zone_info['Code'].str.contains('S')), 'Type'] = 12
+  zone_info.loc[(zone_info['Local Authority'].isin(w_urban_large)) & (zone_info['RUC11CD'].isin(['A1', 'B1', 'C1'])), 'Type'] = 13
+  zone_info.loc[(zone_info['Local Authority'].isin(s_urban_large)) & (zone_info['RUC11CD'].isin(['A1', 'B1', 'C1'])), 'Type'] = 14
 
   # Reset index and save to file
   zone_info = zone_info.set_index('Code')
@@ -385,7 +473,7 @@ def main():
 
   # print(parse_trip_end_csv("trip_end_data/gb_rail_2025"))
 
-  # print(parse_zone_shapefile('WM'))
+  # print(parse_zone_shapefile('SW'))
 
   # print(parse_census_csv("zone_data/zone_types/built_up_area_census_2011"))
 
