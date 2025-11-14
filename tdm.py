@@ -154,8 +154,7 @@ RUC11CD_TO_RUC11 = {
   'E2': 'Rural village and dispersed in a sparse setting'
 }
 
-# MAX: 15836228505.004906
-# MIN: 559715.7711867333
+# Bounding Box area threshold for urban zone type (16)
 URBAN_AREA_THRESHOLD = 18000000
 
 class Coord:
@@ -259,8 +258,8 @@ def parse_trip_end_csv(csv_file):
 
 def parse_zone_shapefile(region):
   # Read the corresponding zone shapefile for the given region
-  zone_sf = shp.Reader(f"zone_shapefiles/{region}_70_region.shp")
-  centre_sf_filename = f"zone_centre_shapefiles/{region}_centre.shp"
+  zone_sf = shp.Reader(f"shapefiles/zones/{region}_70_region.shp")
+  centre_sf_filename = f"shapefiles/centroids/{region}_centre.shp"
   zone_info_filename = f"zone_data/{region}_info.csv"
 
   print(f"There are {len(zone_sf.shapes())} zones in {region}")
@@ -348,6 +347,31 @@ def get_zone_info(region):
   return pd.read_csv(zone_info_filename)
 
 
+# Get zone info with centroids
+def get_zone_info_with_centroids(region):
+  # Read info from existing file, drop existing RUC columns
+  zone_info = get_zone_info(region)
+  zone_info = zone_info.drop(columns=['x','y'], errors='ignore')
+
+  # Read centroid data from input csv
+  centroid_df = pd.read_csv(f"MSOA_centroids_england_wales.csv")
+
+  # Remove unwanted columns, just keep x and y
+  EXCLUDED_COLUMNS = ["OBJECTID", "MSOA11NM", "GlobalID"]
+  centroid_df = centroid_df.drop(columns=EXCLUDED_COLUMNS)
+  centroid_df = centroid_df.rename(columns={'MSOA11CD':ZONE_AXIS})
+  centroid_df = centroid_df.set_index(ZONE_AXIS)
+
+  # Add centroid to zone info
+  zone_info = pd.merge(zone_info, centroid_df, on=ZONE_AXIS, how='left')
+
+  # Reset index and save to file
+  zone_info = zone_info.set_index(ZONE_AXIS)
+  zone_info.to_csv(f'zone_data/{region}_info.csv')
+
+  return zone_info
+
+
 # Get zone info with Rural Urban Codes
 def get_zone_info_with_RUC(region):
   # Read info from existing file, drop existing RUC columns
@@ -366,7 +390,7 @@ def get_zone_info_with_RUC(region):
   zone_info = pd.merge(zone_info, ruc_df, on=ZONE_AXIS, how='left')
 
   # Reset index and save to file
-  zone_info = zone_info.set_index('Code')
+  zone_info = zone_info.set_index(ZONE_AXIS)
   zone_info.to_csv(f'zone_data/{region}_info.csv')
 
   return zone_info
@@ -391,10 +415,11 @@ def get_zone_info_with_population(region):
   zone_info = pd.merge(zone_info, pop_df, on=ZONE_AXIS, how='left')
 
   # Reset index and save to file
-  zone_info = zone_info.set_index('Code')
+  zone_info = zone_info.set_index(ZONE_AXIS)
   zone_info.to_csv(f'zone_data/{region}_info.csv')
 
   return zone_info
+
 
 # Get zone info with types of each zone 1-17
 def get_zone_info_with_types(region):
@@ -404,7 +429,7 @@ def get_zone_info_with_types(region):
   conurbation_only_RUC = zone_info['RUC11CD'].isin(['A1', 'B1'])
   urban_RUC = zone_info['RUC11CD'].isin(['A1', 'B1', 'C1'])
   urban_area = zone_info['BBox Area'] <= URBAN_AREA_THRESHOLD
-  scottish = zone_info['Code'].str.contains('S')
+  scottish = zone_info[ZONE_AXIS].str.contains('S')
 
   # 2-3: Parse london inner/outer boroughs for unique local authorities
   london_zone_types = pd.read_csv("zone_data/zone_types/london_inner_outer.csv")
@@ -449,7 +474,7 @@ def get_zone_info_with_types(region):
   zone_info.loc[(zone_info['Local Authority'].isin(s_urban_large)) & (urban_RUC), 'Type'] = 14
 
   # Reset index and save to file
-  zone_info = zone_info.set_index('Code')
+  zone_info = zone_info.set_index(ZONE_AXIS)
   zone_info.to_csv(f'zone_data/{region}_info.csv')
 
   return zone_info
@@ -457,8 +482,8 @@ def get_zone_info_with_types(region):
 
 def write_types_to_shapefile(region, info):
   # Read existing shapefile for region
-  zone_sf_r = shp.Reader(f"zone_shapefiles/{region}_70_region.shp")
-  zone_sf_w = shp.Writer(f"zone_shapefiles/{region}_70_region_with_types.shp")
+  zone_sf_r = shp.Reader(f"shapefiles/zones/{region}_70_region.shp")
+  zone_sf_w = shp.Writer(f"shapefiles/zones/{region}_70_region_with_types.shp")
 
   # Set fields to existing
   zone_sf_w.fields = list(zone_sf_r.fields)
@@ -486,13 +511,16 @@ def main():
 
   # print(parse_trip_end_csv("trip_end_data/gb_rail_2025"))
 
+  # 1 - Parse zone shapefile and create zone_info
   # print(parse_zone_shapefile('GB'))
 
+  # 2 - Add census data to zone_info
   # print(get_zone_info_with_RUC('GB'))
   # print(get_zone_info_with_population('GB'))
 
-  zone_info_with_types = get_zone_info_with_types('GB')
-  write_types_to_shapefile('GB', zone_info_with_types)
+  # 3 - Calculate types
+  # zone_info_with_types = get_zone_info_with_types('GB')
+  # write_types_to_shapefile('GB', zone_info_with_types)
 
 
 if __name__ == "__main__":
