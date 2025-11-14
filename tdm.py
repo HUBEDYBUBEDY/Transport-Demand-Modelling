@@ -12,11 +12,12 @@ SHP_FIELD_NAMES = ['Zone_ID', 'Zone_Code', 'Zone_Name', 'Local_Auth', 'Region']
 
 # More readable, relevant form to describe zones
 ZONE_AXIS = 'Code'
-ZONE_INFO_COLUMNS = ['ID', 'Name', 'Local Authority', 'Region', 'Type', 'Centre']
+ZONE_INFO_COLUMNS = ['ID', 'Name', 'Local Authority', 'Region', 'Type', 'Centre', 'BBox Area']
 
 # All region codes for Great Britain
 REGIONS = ['EAST', 'EM', 'GB', 'LON', 'NE', 'NW', 'SCOTLAND', 'SE', 'SW', 'WALES', 'WM', 'YH']
 
+# List of Local Authorities to include in each zone type
 ZONE_TYPE_TO_LOCAL_AUTHS = {
   4: [
     'Sheffield',
@@ -86,7 +87,7 @@ ZONE_TYPE_TO_LOCAL_AUTHS = {
     'Plymouth',
     'Swansea',
     'Cardiff',
-    'Bristol',
+    'Bristol, City of',
     'Bournemouth',
     'Southampton',
     'Portsmouth',
@@ -153,6 +154,10 @@ RUC11CD_TO_RUC11 = {
   'E2': 'Rural village and dispersed in a sparse setting'
 }
 
+# MAX: 15836228505.004906
+# MIN: 559715.7711867333
+URBAN_AREA_THRESHOLD = 18000000
+
 class Coord:
   def __init__(self, lat, long):
     self.lat = lat
@@ -173,6 +178,7 @@ class Zone:
 
     self.shape = shape
     self.centre = self.get_centre()
+    self.area = self.get_area()
 
   def get_centre(self):
     # Calculate area using Shoelace formula
@@ -210,8 +216,13 @@ class Zone:
 
     return Coord(lat, long)
 
+  def get_area(self):
+    bbox = self.shape.bbox
+
+    return abs((bbox[2]-bbox[0]) * (bbox[3]-bbox[1]))
+
   def to_array(self):
-    return [self.id, self.name, self.local_auth, self.region, self.type, self.centre]
+    return [self.id, self.name, self.local_auth, self.region, self.type, self.centre, self.area]
 
   def __repr__(self):
     return f"{self.code}: {self.to_array()}"
@@ -254,7 +265,7 @@ def parse_zone_shapefile(region):
 
   print(f"There are {len(zone_sf.shapes())} zones in {region}")
 
-  print("\nCalculating centres...")
+  print("\nCalculating centres/area...")
   start = time.process_time()
 
   # Prepare a new shapefile to store the zone centres
@@ -338,11 +349,10 @@ def get_zone_info(region):
 
 
 # Get zone info with Rural Urban Codes
-# TODO: Add scotland?
 def get_zone_info_with_RUC(region):
   # Read info from existing file, drop existing RUC columns
   zone_info = get_zone_info(region)
-  zone_info = zone_info.drop(columns=['RUC11CD', 'RUC11'])
+  zone_info = zone_info.drop(columns=['RUC11CD', 'RUC11'], errors='ignore')
 
   # Read 'Rural Urban' data for england and wales zone codes
   ruc_df = pd.read_csv("zone_data/zone_types/MSOA_RUC_england_wales_2011.csv")
@@ -363,11 +373,10 @@ def get_zone_info_with_RUC(region):
 
 
 # Get zone info with population
-# TODO: Add scotland?
 def get_zone_info_with_population(region):
   # Read info from existing file, drop existing population columns
   zone_info = get_zone_info(region)
-  zone_info = zone_info.drop(columns=['Population', 'Population Density (per hectare)'])
+  zone_info = zone_info.drop(columns=['Population', 'Population Density (per hectare)'], errors='ignore')
 
   # Read population data for england and wales
   pop_df = pd.read_csv("zone_data/zone_types/MSOA_population_england_wales_2011.csv")
@@ -391,6 +400,12 @@ def get_zone_info_with_population(region):
 def get_zone_info_with_types(region):
   zone_info = get_zone_info(region)
 
+  # Define conditions from known info to determine zone type
+  conurbation_only_RUC = zone_info['RUC11CD'].isin(['A1', 'B1'])
+  urban_RUC = zone_info['RUC11CD'].isin(['A1', 'B1', 'C1'])
+  urban_area = zone_info['BBox Area'] <= URBAN_AREA_THRESHOLD
+  scottish = zone_info['Code'].str.contains('S')
+
   # 2-3: Parse london inner/outer boroughs for unique local authorities
   london_zone_types = pd.read_csv("zone_data/zone_types/london_inner_outer.csv")
   inner_london = london_zone_types[london_zone_types['Location'] == 'Inner']['Local Authority'].unique()
@@ -412,11 +427,9 @@ def get_zone_info_with_types(region):
   w_urban_large = ZONE_TYPE_TO_LOCAL_AUTHS[13]
   s_urban_large = ZONE_TYPE_TO_LOCAL_AUTHS[14]
 
-  # 16-17: Use Rural Urban Classifications for remaining zones
-  # TODO: Include Scotland RUC
-  zone_info = zone_info.assign(Type=0)
-  zone_info.loc[zone_info['RUC11CD'].isin(['A1', 'B1', 'C1']), 'Type'] = 16
-  zone_info.loc[zone_info['RUC11CD'].isin(['C2', 'D1', 'D2', 'E1', 'E2']), 'Type'] = 17
+  # 16-17: Use Rural Urban Classifications and Bounding Box Area only for remaining zones
+  zone_info = zone_info.assign(Type=17)
+  zone_info.loc[(urban_RUC | scottish) & urban_area, 'Type'] = 16
 
   # Set zone types for given local authorities
   zone_info.loc[zone_info['Local Authority'].isin(inner_london), 'Type'] = 2
@@ -424,16 +437,16 @@ def get_zone_info_with_types(region):
 
   zone_info.loc[zone_info['Local Authority'].isin(ne_conurbation_surrounds), 'Type'] = 6
   zone_info.loc[zone_info['Local Authority'].isin(w_conurbation_surrounds), 'Type'] = 7
-  zone_info.loc[(zone_info['Local Authority'].isin(ne_central_conurbation)) & (zone_info['RUC11CD'].isin(['A1', 'B1']) | zone_info['Code'].str.contains('S')), 'Type'] = 4
-  zone_info.loc[(zone_info['Local Authority'].isin(w_central_conurbation)) & (zone_info['RUC11CD'].isin(['A1', 'B1'])), 'Type'] = 5
+  zone_info.loc[(zone_info['Local Authority'].isin(ne_central_conurbation)) & (conurbation_only_RUC | scottish), 'Type'] = 4
+  zone_info.loc[(zone_info['Local Authority'].isin(w_central_conurbation)) & (conurbation_only_RUC), 'Type'] = 5
 
-  zone_info.loc[(zone_info['Local Authority'].isin(ne_urban_big)) & (zone_info['RUC11CD'].isin(['A1', 'B1', 'C1']) | zone_info['Code'].str.contains('S')), 'Type'] = 8
-  zone_info.loc[(zone_info['Local Authority'].isin(w_urban_big)) & (zone_info['RUC11CD'].isin(['A1', 'B1', 'C1'])), 'Type'] = 9
-  zone_info.loc[(zone_info['Local Authority'].isin(s_urban_big)) & (zone_info['RUC11CD'].isin(['A1', 'B1', 'C1'])), 'Type'] = 10
+  zone_info.loc[(zone_info['Local Authority'].isin(ne_urban_big)) & (urban_RUC | scottish), 'Type'] = 8
+  zone_info.loc[(zone_info['Local Authority'].isin(w_urban_big)) & (urban_RUC), 'Type'] = 9
+  zone_info.loc[(zone_info['Local Authority'].isin(s_urban_big)) & (urban_RUC), 'Type'] = 10
 
-  zone_info.loc[(zone_info['Local Authority'].isin(ne_urban_large)) & (zone_info['RUC11CD'].isin(['A1', 'B1', 'C1']) | zone_info['Code'].str.contains('S')), 'Type'] = 12
-  zone_info.loc[(zone_info['Local Authority'].isin(w_urban_large)) & (zone_info['RUC11CD'].isin(['A1', 'B1', 'C1'])), 'Type'] = 13
-  zone_info.loc[(zone_info['Local Authority'].isin(s_urban_large)) & (zone_info['RUC11CD'].isin(['A1', 'B1', 'C1'])), 'Type'] = 14
+  zone_info.loc[(zone_info['Local Authority'].isin(ne_urban_large)) & (urban_RUC | scottish), 'Type'] = 12
+  zone_info.loc[(zone_info['Local Authority'].isin(w_urban_large)) & (urban_RUC), 'Type'] = 13
+  zone_info.loc[(zone_info['Local Authority'].isin(s_urban_large)) & (urban_RUC), 'Type'] = 14
 
   # Reset index and save to file
   zone_info = zone_info.set_index('Code')
@@ -473,34 +486,13 @@ def main():
 
   # print(parse_trip_end_csv("trip_end_data/gb_rail_2025"))
 
-  # print(parse_zone_shapefile('SW'))
-
-  # print(parse_census_csv("zone_data/zone_types/built_up_area_census_2011"))
+  # print(parse_zone_shapefile('GB'))
 
   # print(get_zone_info_with_RUC('GB'))
   # print(get_zone_info_with_population('GB'))
 
   zone_info_with_types = get_zone_info_with_types('GB')
   write_types_to_shapefile('GB', zone_info_with_types)
-
-  # print("Calculating distances...")
-
-  # bolton001 = zones["E02000984"].centre
-  # bolton002 = zones["E02000985"].centre
-
-  # print(bolton001, bolton002)
-
-  # crs_27700 = CRS.from_epsg(27700)
-
-  # bolton001DF = gpd.GeoDataFrame([[Point(bolton001.lat, bolton001.long)]], geometry='geometry', crs=crs, columns=['geometry'])
-  
-  # # bolton002 = 
-
-  # # Define the projection with bolton001 at centre and all other coordinates at proportionally correct distance
-  # aeqd = CRS(proj='aeqd', ellps='WGS84', datum='WGS84', lat_0=bolton001.lat, lon_0=bolton001.long).srs
-  # bolton001DF = bolton001DF.to_crs(crs=aeqd)
-  # print(bolton001DF)
-  # print(bolton001DF.crs)
 
 
 if __name__ == "__main__":
