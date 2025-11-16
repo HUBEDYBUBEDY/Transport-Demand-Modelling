@@ -1,9 +1,7 @@
 import pandas as pd
 import shapefile as shp
 
-import geopandas as gpd
-from pyproj import CRS
-from shapely.geometry import Point
+from numpy import sqrt
 
 import time
 
@@ -163,11 +161,15 @@ class Coord:
     self.x = x
     self.y = y
 
+  # Calculate Euclidian distance
+  def distance_to(self, coord):
+    return sqrt((self.x - coord.x)**2 + (self.y - coord.y)**2)
+
   def __repr__(self):
     return f"({self.x}, {self.y})"
 
 
-class Zone:
+class Zone_Extended:
   def __init__(self, record, shape):
     self.id = record[0]
     self.code = record[1]
@@ -242,7 +244,7 @@ def parse_zone_shapefile(region):
 
   # Iterate through zone shapefiles, retrieve info and calculate centres
   for i in range(len(zone_sf.shapes())):
-    zone = Zone(zone_sf.record(i), zone_sf.shape(i))
+    zone = Zone_Extended(zone_sf.record(i), zone_sf.shape(i))
     zones.append(zone.to_array())
     zone_codes.append(zone.code)
 
