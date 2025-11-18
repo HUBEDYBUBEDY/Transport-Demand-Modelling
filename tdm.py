@@ -46,8 +46,9 @@ def parse_trip_end_csv(csv_file):
   return te_df
 
 
-# Get hash table matrix of distances (m) between each zone and save to file
 def calculate_distance_matrix(zones, region):
+  """Get hash table matrix of distances (m) between each zone and save to file"""
+
   length = len(zones)
   count = 0
   increment = round(length / 100)
@@ -88,8 +89,9 @@ def calculate_distance_matrix(zones, region):
   return distance_matrix
 
 
-# Read distance matrix from csv and convert to hash table
 def get_distance_matrix(region):
+  """Read distance matrix from csv and convert to hash table"""
+
   print(f"Reading distance matrix csv...")
   start = time.process_time()
 
@@ -109,8 +111,9 @@ def get_distance_matrix(region):
   return distance_matrix
 
 
-# Get hash table matrix of distance bands (1-13) between each zone and save to file
 def calculate_distance_band_matrix(distance_matrix, region):
+  "Get hash table matrix of distance bands (1-13) between each zone and save to file"
+
   print(f"Calculating distance bands...")
   start = time.process_time()
 

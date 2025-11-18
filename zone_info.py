@@ -161,8 +161,9 @@ class Coord:
     self.x = x
     self.y = y
 
-  # Calculate Euclidian distance
   def distance_to(self, coord):
+    """Calculate Euclidian distance"""
+
     return sqrt((self.x - coord.x)**2 + (self.y - coord.y)**2)
 
   def __repr__(self):
@@ -182,8 +183,9 @@ class Zone_Extended:
     self.set_area()
     self.set_centre()
 
-  # Calculate using Shoelace formula
   def set_area(self):
+    """Calculate using Shoelace formula"""
+
     area = 0
     coord_diff = []
 
@@ -199,8 +201,9 @@ class Zone_Extended:
     self.coord_diff = coord_diff
     self.area = abs(area / 2)
 
-  # Calculate using Centroid formula
   def set_centre(self):
+    """Calculate using Centroid formula"""
+
     x = 0
     y = 0
 
@@ -313,15 +316,17 @@ def parse_census_csv(csv_file):
   return census_df
 
 
-# Read in existing info from file
 def get_zone_info(region):
+  """Read in existing info from file"""
+
   zone_info_filename = f"zone_data/{region}_info.csv"
   return pd.read_csv(zone_info_filename)
 
 
 # TODO: Check if this can be used?
-# Get zone info with centroids (Not used)
 def get_zone_info_with_centroids(region):
+  """Get zone info with centroids (Not used)"""
+
   # Read info from existing file, drop existing RUC columns
   zone_info = get_zone_info(region)
   zone_info = zone_info.drop(columns=['x','y'], errors='ignore')
@@ -345,8 +350,9 @@ def get_zone_info_with_centroids(region):
   return zone_info
 
 
-# Get zone info with Rural Urban Codes
 def get_zone_info_with_RUC(region):
+  """Get zone info with Rural Urban Codes"""
+
   # Read info from existing file, drop existing RUC columns
   zone_info = get_zone_info(region)
   zone_info = zone_info.drop(columns=['RUC11CD', 'RUC11'], errors='ignore')
@@ -369,8 +375,9 @@ def get_zone_info_with_RUC(region):
   return zone_info
 
 
-# Get zone info with population
 def get_zone_info_with_population(region):
+  """Get zone info with population"""
+
   # Read info from existing file, drop existing population columns
   zone_info = get_zone_info(region)
   zone_info = zone_info.drop(columns=['Population', 'Population Density (per hectare)'], errors='ignore')
@@ -394,8 +401,9 @@ def get_zone_info_with_population(region):
   return zone_info
 
 
-# Get zone info with types of each zone 1-17
 def get_zone_info_with_types(region):
+  """Get zone info with types of each zone 1-17"""
+
   zone_info = get_zone_info(region)
 
   # Define conditions from known info to determine zone type

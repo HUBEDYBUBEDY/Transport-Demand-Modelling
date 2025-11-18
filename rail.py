@@ -1,30 +1,79 @@
 import pandas as pd
+from tdm import METRES_TO_MILES
 
 
 AVERAGE_RAIL_SPEED_KPH = 100  # From 60-65mph
 
+# NO AVAILABLE DATA, use best estimate based on given table
+AVERAGE_INTERCHANGES = {
+  1: 0,
+  2: 0.2,
+  3: 0.4,
+  4: 0.6,
+  5: 0.8,
+  6: 1,
+  7: 1.33,
+  8: 1.66,
+  9: 2,
+  10: 2.5,
+  11: 3,
+  12: 3.5,
+  13: 4
+}
+
+# Average ticket price per mile in pence
+AVERAGE_COST_PER_MILE = 55
+
 class Rail:
   def __init__(self):
-    self.access_egress = self.read_access_egress()
+    self.access_egress = self.read_dict("model_data/rail/access_egress_times.csv")
+    self.wait_peak = self.read_dict("model_data/rail/wait_times_peak.csv")
+    self.wait_interpeak = self.read_dict("model_data/rail/wait_times_interpeak.csv")
 
-  # Get ridetime in minutes given a distance in metres
+  def read_dict(self, file):
+    """Read table from file and convert to dict"""
+
+    df = pd.read_csv(file, index_col=0)
+    dict = df.to_dict(orient='index')
+
+    return dict
+
   def get_ridetime(distance):
+    """Get ridetime in minutes given a distance in metres"""
+
     return ((distance) / (AVERAGE_RAIL_SPEED_KPH * 1000)) * 60
 
-  # Read access and egress times from file into dict
-  def read_access_egress(self):
-    access_egress_df = pd.read_csv("model_data/rail/access_egress_times.csv", index_col=0)
-    access_egress_dict = access_egress_df.to_dict(orient='index')
-
-    return access_egress_dict
-
-  # Determine access + egress time for Peak/Interpeak using known table
   def get_access_egress(self, origin, destination, peak):
+    """Determine access + egress time for Peak/Interpeak using known table"""
+
     access = self.access_egress[origin][f'Access {peak}']
     egress = self.access_egress[destination][f'Egress {peak}']
 
     return access + egress
 
+  def get_wait(self, origin: int, distance_band: int, peak: str) -> int:
+    """Determine wait time for Peak/Interpeak using known table"""
+
+    if (peak == 'Peak'):
+      return self.wait_peak[origin][str(distance_band)]
+    else:
+      return self.wait_interpeak[origin][str(distance_band)]
+
+  def get_interconnect(distance_band: int) -> int:
+    """Get average interchange time"""
+
+    # Allow for 5 minutes per interchange as in NTM
+    return AVERAGE_INTERCHANGES[distance_band] * 5
+
+  def get_time_components(self, origin: int, destination: int, distance: int, distance_band: int, peak: str) -> int:
+    """Get time components as specified in NTM, using specified weights"""
+
+    return Rail.get_ridetime(distance) + 2*self.get_access_egress(origin, destination, peak) + 2*self.get_wait(origin, distance_band, peak) + Rail.get_interconnect(distance_band)
+
+  def get_money_costs(distance: int) -> int:
+    """Get average ticket price in pence based on distance"""
+
+    return distance * METRES_TO_MILES * AVERAGE_COST_PER_MILE
 
 
 def main():
@@ -33,6 +82,15 @@ def main():
   print(Rail.get_ridetime(100000))
 
   print(RAIL.get_access_egress(2, 3, 'Interpeak'))
+
+  print(RAIL.get_wait(1,13,'Peak'))
+  print(RAIL.get_wait(17,1,'Interpeak'))
+
+  print(Rail.get_interconnect(3))
+
+  print(RAIL.get_time_components(1, 1, 1000, 1, 'Peak'))
+
+  print(Rail.get_money_costs(1609.344))
 
 
 if __name__ == "__main__":
