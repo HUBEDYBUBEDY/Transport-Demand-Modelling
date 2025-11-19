@@ -1,9 +1,8 @@
 import pandas as pd
 import shapefile as shp
-
-from numpy import sqrt
-
 import time
+
+from shared import Coord, Zone, ZoneCentred, ZoneExtended
 
 # Obtained from the .dbf file for NTEM zones
 SHP_FIELD_NAMES = ['Zone_ID', 'Zone_Code', 'Zone_Name', 'Local_Auth', 'Region']
@@ -156,78 +155,6 @@ RUC11CD_TO_RUC11 = {
 URBAN_AREA_THRESHOLD = 18000000
 
 
-class Coord:
-  def __init__(self, x, y):
-    self.x = x
-    self.y = y
-
-  def distance_to(self, coord):
-    """Calculate Euclidian distance"""
-
-    return sqrt((self.x - coord.x)**2 + (self.y - coord.y)**2)
-
-  def __repr__(self):
-    return f"({self.x}, {self.y})"
-
-
-class Zone_Extended:
-  def __init__(self, record, shape):
-    self.id = record[0]
-    self.code = record[1]
-    self.name = record[2]
-    self.local_auth = record[3]
-    self.region = record[4]
-    self.type = 0
-
-    self.shape = shape
-    self.set_area()
-    self.set_centre()
-
-  def set_area(self):
-    """Calculate using Shoelace formula"""
-
-    area = 0
-    coord_diff = []
-
-    for i in range(len(self.shape.points)):
-      if (i == len(self.shape.points)-1):
-        next_i = 0
-      else:
-        next_i = i+1
-
-      coord_diff.append(self.shape.points[i][0] * self.shape.points[next_i][1] - self.shape.points[next_i][0] * self.shape.points[i][1])
-      area += coord_diff[i]
-
-    self.coord_diff = coord_diff
-    self.area = abs(area / 2)
-
-  def set_centre(self):
-    """Calculate using Centroid formula"""
-
-    x = 0
-    y = 0
-
-    for i in range(len(self.shape.points)):
-      if (i == len(self.shape.points)-1):
-        next_i = 0
-      else:
-        next_i = i+1
-
-      x += (self.shape.points[i][0] + self.shape.points[next_i][0]) * self.coord_diff[i]
-      y += (self.shape.points[i][1] + self.shape.points[next_i][1]) * self.coord_diff[i]
-
-    x /= 6 * self.area
-    y /= 6 * self.area
-
-    self.centre = Coord(abs(x), abs(y))
-
-  def to_array(self):
-    return [self.id, self.name, self.local_auth, self.region, self.type, self.area, self.centre.x, self.centre.y]
-
-  def __repr__(self):
-    return f"{self.code}: {self.to_array()}"
-
-
 def parse_zone_shapefile(region):
   # Read the corresponding zone shapefile for the given region
   zone_sf = shp.Reader(f"shapefiles/zones/{region}_70_region.shp")
@@ -247,7 +174,7 @@ def parse_zone_shapefile(region):
 
   # Iterate through zone shapefiles, retrieve info and calculate centres
   for i in range(len(zone_sf.shapes())):
-    zone = Zone_Extended(zone_sf.record(i), zone_sf.shape(i))
+    zone = ZoneExtended(zone_sf.record(i), zone_sf.shape(i))
     zones.append(zone.to_array())
     zone_codes.append(zone.code)
 
@@ -323,8 +250,44 @@ def get_zone_info(region):
   return pd.read_csv(zone_info_filename)
 
 
+def get_zone_list(region):
+  """Get list of zones from info for region"""
+
+  zone_info = get_zone_info(region)
+  zones = []
+
+  for r in zone_info.itertuples(index=False):
+    zones.append(Zone(r.Code, r.Type))
+
+  return zones
+
+
+def get_centred_zone_list(region):
+  """Get list of centred zones from info for region"""
+
+  zone_info = get_zone_info(region)
+  centred_zones = []
+
+  for r in zone_info.itertuples(index=False):
+    centred_zones.append(ZoneCentred(r.Code, r.Type, Coord(r.x, r.y)))
+
+  return centred_zones
+
+
+def get_zone_types(region):
+  """Get dict mapping zone code to its type from info for region"""
+
+  zone_info = get_zone_info(region)
+  zone_types = {}
+
+  for r in zone_info.itertuples(index=False):
+    zone_types[r.Code] = r.Type
+
+  return zone_types
+
+
 # TODO: Check if this can be used?
-def get_zone_info_with_centroids(region):
+def generate_zone_info_with_centroids(region):
   """Get zone info with centroids (Not used)"""
 
   # Read info from existing file, drop existing RUC columns
@@ -350,7 +313,7 @@ def get_zone_info_with_centroids(region):
   return zone_info
 
 
-def get_zone_info_with_RUC(region):
+def generate_zone_info_with_RUC(region):
   """Get zone info with Rural Urban Codes"""
 
   # Read info from existing file, drop existing RUC columns
@@ -375,7 +338,7 @@ def get_zone_info_with_RUC(region):
   return zone_info
 
 
-def get_zone_info_with_population(region):
+def generate_zone_info_with_population(region):
   """Get zone info with population"""
 
   # Read info from existing file, drop existing population columns
@@ -401,7 +364,7 @@ def get_zone_info_with_population(region):
   return zone_info
 
 
-def get_zone_info_with_types(region):
+def generate_zone_info_with_types(region):
   """Get zone info with types of each zone 1-17"""
 
   zone_info = get_zone_info(region)
@@ -488,18 +451,18 @@ def write_types_to_shapefile(region, info):
 
 
 def main():
-  # pd.set_option('display.max_rows', None)
+  region = 'NW'
 
-  # 1 - Parse zone shapefile and create zone_info
-  print(parse_zone_shapefile('GB'))
+  # 1: Parse zone shapefile and create zone_info
+  print(parse_zone_shapefile(region))
 
-  # 2 - Add census data to zone_info
-  print(get_zone_info_with_RUC('GB'))
-  print(get_zone_info_with_population('GB'))
+  # 2: Add census data to zone_info
+  print(generate_zone_info_with_RUC(region))
+  print(generate_zone_info_with_population(region))
 
-  # 3 - Calculate types
-  zone_info_with_types = get_zone_info_with_types('GB')
-  write_types_to_shapefile('GB', zone_info_with_types)
+  # 3: Calculate types
+  zone_info_with_types = generate_zone_info_with_types(region)
+  write_types_to_shapefile(region, zone_info_with_types)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 import pandas as pd
-from tdm import METRES_TO_MILES
+from shared import METRES_TO_MILES, VOT_COMMUTING, VOT_BUSINESS, VOT_OTHER
 
 
 AVERAGE_RAIL_SPEED_KPH = 100  # From 60-65mph
@@ -24,13 +24,22 @@ AVERAGE_INTERCHANGES = {
 # Average ticket price per mile in pence
 AVERAGE_COST_PER_MILE = 55
 
+# Using National Transport Survey trip purposes for surface rail, 2015 (NTS0409)
+AVERAGE_COMMUTING = 9
+AVERAGE_BUSINESS = 2
+AVERAGE_PURPOSE_TOTAL = 20
+AVERAGE_OTHER = AVERAGE_PURPOSE_TOTAL - AVERAGE_COMMUTING - AVERAGE_BUSINESS
+
+# Value of time in pence per minute
+VALUE_OF_TIME = (VOT_COMMUTING * AVERAGE_COMMUTING + VOT_BUSINESS * AVERAGE_BUSINESS + VOT_OTHER * AVERAGE_OTHER) / (AVERAGE_PURPOSE_TOTAL * 60)
+
 class Rail:
   def __init__(self):
     self.access_egress = self.read_dict("model_data/rail/access_egress_times.csv")
     self.wait_peak = self.read_dict("model_data/rail/wait_times_peak.csv")
     self.wait_interpeak = self.read_dict("model_data/rail/wait_times_interpeak.csv")
 
-  def read_dict(self, file):
+  def read_dict(self, file: str) -> dict:
     """Read table from file and convert to dict"""
 
     df = pd.read_csv(file, index_col=0)
@@ -38,12 +47,12 @@ class Rail:
 
     return dict
 
-  def get_ridetime(distance):
+  def get_ridetime(distance: int) -> int:
     """Get ridetime in minutes given a distance in metres"""
 
     return ((distance) / (AVERAGE_RAIL_SPEED_KPH * 1000)) * 60
 
-  def get_access_egress(self, origin, destination, peak):
+  def get_access_egress(self, origin: int, destination: int, peak: str) -> int:
     """Determine access + egress time for Peak/Interpeak using known table"""
 
     access = self.access_egress[origin][f'Access {peak}']
@@ -75,6 +84,11 @@ class Rail:
 
     return distance * METRES_TO_MILES * AVERAGE_COST_PER_MILE
 
+  def get_disutility(self, origin: int, destination: int, distance: int, distance_band: int, peak: str) -> int:
+    """Get rail disutility in generalised minutes"""
+    
+    return self.get_time_components(origin, destination, distance, distance_band, peak) + Rail.get_money_costs(distance)/VALUE_OF_TIME
+
 
 def main():
   RAIL = Rail()
@@ -91,6 +105,10 @@ def main():
   print(RAIL.get_time_components(1, 1, 1000, 1, 'Peak'))
 
   print(Rail.get_money_costs(1609.344))
+
+  print(VALUE_OF_TIME)
+
+  print(RAIL.get_disutility(1, 1, 1000, 1, 'Peak'))
 
 
 if __name__ == "__main__":
