@@ -1,5 +1,4 @@
-import pandas as pd
-from shared import METRES_TO_MILES, VOT_COMMUTING, VOT_BUSINESS, VOT_OTHER, Peak, Type
+from shared import METRES_TO_MILES, VOT_COMMUTING, VOT_BUSINESS, VOT_OTHER, Peak, Type, Purpose, read_dict
 
 
 AVERAGE_RAIL_SPEED_KPH = 100  # From 60-65mph
@@ -33,21 +32,24 @@ AVERAGE_OTHER = AVERAGE_PURPOSE_TOTAL - AVERAGE_COMMUTING - AVERAGE_BUSINESS
 # Value of time in pence per minute
 VALUE_OF_TIME = (VOT_COMMUTING * AVERAGE_COMMUTING + VOT_BUSINESS * AVERAGE_BUSINESS + VOT_OTHER * AVERAGE_OTHER) / (AVERAGE_PURPOSE_TOTAL * 60)
 
+# Proportion of trips by journey purpose for rail, from NTM Analysis
+RAIL_PURPOSE_SPLIT: dict[Purpose, float] = {
+  'HBW':    1.5,
+  'HBEB':   0.2,
+  'HBED':   0.2,
+  'HBPB':   0.4,
+  'HBREC':  0.6,
+  'HBHOL':  0.2,
+  'NHBEB':  0.1,
+  'NHBO':   0.3,
+  'ALL':    3.5,
+}
 
 class Rail:
   def __init__(self):
-    self.access_egress = self.read_dict("model_data/rail/access_egress_times.csv")
-    self.wait_peak = self.read_dict("model_data/rail/wait_times_peak.csv")
-    self.wait_interpeak = self.read_dict("model_data/rail/wait_times_interpeak.csv")
-
-  # TODO: Remove and replace with shared
-  def read_dict(self, file: str) -> dict:
-    """Read table from file and convert to dict"""
-
-    df = pd.read_csv(file, index_col=0)
-    dict = df.to_dict(orient='index')
-
-    return dict
+    self.access_egress = read_dict("model_data/rail/access_egress_times.csv")
+    self.wait_peak = read_dict("model_data/rail/wait_times_peak.csv")
+    self.wait_interpeak = read_dict("model_data/rail/wait_times_interpeak.csv")
 
   def get_ridetime(distance: float) -> float:
     """Get ridetime in minutes given a distance in metres"""
