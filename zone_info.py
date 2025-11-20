@@ -2,7 +2,7 @@ import pandas as pd
 import shapefile as shp
 import time
 
-from shared import Coord, Zone, ZoneCentred, ZoneExtended
+from shared import Region, Code, Type, Coord, Zone, ZoneCentred, ZoneExtended
 
 # Obtained from the .dbf file for NTEM zones
 SHP_FIELD_NAMES = ['Zone_ID', 'Zone_Code', 'Zone_Name', 'Local_Auth', 'Region']
@@ -10,9 +10,6 @@ SHP_FIELD_NAMES = ['Zone_ID', 'Zone_Code', 'Zone_Name', 'Local_Auth', 'Region']
 # More readable, relevant form to describe zones
 ZONE_AXIS = 'Code'
 ZONE_INFO_COLUMNS = ['ID', 'Name', 'Local Authority', 'Region', 'Type', 'Area', 'x', 'y']
-
-# All region codes for Great Britain
-REGIONS = ['EAST', 'EM', 'GB', 'LON', 'NE', 'NW', 'SCOTLAND', 'SE', 'SW', 'WALES', 'WM', 'YH']
 
 # List of Local Authorities to include in each zone type
 ZONE_TYPE_TO_LOCAL_AUTHS = {
@@ -155,7 +152,7 @@ RUC11CD_TO_RUC11 = {
 URBAN_AREA_THRESHOLD = 18000000
 
 
-def parse_zone_shapefile(region):
+def parse_zone_shapefile(region: Region) -> pd.DataFrame:
   # Read the corresponding zone shapefile for the given region
   zone_sf = shp.Reader(f"shapefiles/zones/{region}_70_region.shp")
   centre_sf_filename = f"shapefiles/centroids/{region}_centre.shp"
@@ -204,7 +201,7 @@ def parse_zone_shapefile(region):
 
 
 # (not used)
-def get_local_auth(geography):
+def get_local_auth(geography: str) -> str:
   geography_split = geography.split(" - ")
 
   if ("BUASD" in geography):
@@ -214,7 +211,7 @@ def get_local_auth(geography):
   
 
 # (not used)
-def get_conurbation(geography):
+def get_conurbation(geography: str) -> str:
   geography_split = geography.split(" - ")
 
   if ("BUASD" in geography):
@@ -224,7 +221,7 @@ def get_conurbation(geography):
 
 
 # Not used because it does not match with MSOA regions
-def parse_census_csv(csv_file):
+def parse_census_csv(csv_file: str) -> pd.DataFrame:
   # Read census data from input csv
   census_df = pd.read_csv(f"{csv_file}.csv")
 
@@ -243,14 +240,14 @@ def parse_census_csv(csv_file):
   return census_df
 
 
-def get_zone_info(region):
+def get_zone_info(region: Region) -> pd.DataFrame:
   """Read in existing info from file"""
 
   zone_info_filename = f"zone_data/{region}_info.csv"
   return pd.read_csv(zone_info_filename)
 
 
-def get_zone_list(region):
+def get_zone_list(region: Region) -> list[Zone]:
   """Get list of zones from info for region"""
 
   zone_info = get_zone_info(region)
@@ -262,7 +259,7 @@ def get_zone_list(region):
   return zones
 
 
-def get_centred_zone_list(region):
+def get_centred_zone_list(region: Region) -> list[ZoneCentred]:
   """Get list of centred zones from info for region"""
 
   zone_info = get_zone_info(region)
@@ -274,7 +271,7 @@ def get_centred_zone_list(region):
   return centred_zones
 
 
-def get_zone_types(region):
+def get_zone_types(region: Region) -> dict[Code, Type]:
   """Get dict mapping zone code to its type from info for region"""
 
   zone_info = get_zone_info(region)
@@ -287,7 +284,7 @@ def get_zone_types(region):
 
 
 # TODO: Check if this can be used?
-def generate_zone_info_with_centroids(region):
+def generate_zone_info_with_centroids(region: Region) -> pd.DataFrame:
   """Get zone info with centroids (Not used)"""
 
   # Read info from existing file, drop existing RUC columns
@@ -313,7 +310,7 @@ def generate_zone_info_with_centroids(region):
   return zone_info
 
 
-def generate_zone_info_with_RUC(region):
+def generate_zone_info_with_RUC(region: Region) -> pd.DataFrame:
   """Get zone info with Rural Urban Codes"""
 
   # Read info from existing file, drop existing RUC columns
@@ -338,7 +335,7 @@ def generate_zone_info_with_RUC(region):
   return zone_info
 
 
-def generate_zone_info_with_population(region):
+def generate_zone_info_with_population(region: Region) -> pd.DataFrame:
   """Get zone info with population"""
 
   # Read info from existing file, drop existing population columns
@@ -364,7 +361,7 @@ def generate_zone_info_with_population(region):
   return zone_info
 
 
-def generate_zone_info_with_types(region):
+def generate_zone_info_with_types(region: Region) -> pd.DataFrame:
   """Get zone info with types of each zone 1-17"""
 
   zone_info = get_zone_info(region)
@@ -424,7 +421,7 @@ def generate_zone_info_with_types(region):
   return zone_info
 
 
-def write_types_to_shapefile(region, info):
+def write_types_to_shapefile(region: Region, info: pd.DataFrame) -> None:
   # Read existing shapefile for region
   zone_sf_r = shp.Reader(f"shapefiles/zones/{region}_70_region.shp")
   zone_sf_w = shp.Writer(f"shapefiles/zones/{region}_70_region_with_types.shp")

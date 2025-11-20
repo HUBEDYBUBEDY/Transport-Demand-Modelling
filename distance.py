@@ -1,10 +1,10 @@
 import pandas as pd
 import time
 
-from shared import METRES_TO_MILES
+from shared import METRES_TO_MILES, ZoneCentred, Region, Code
 
 
-def calculate_distance_matrix(zones, region):
+def calculate_distance_matrix(zones: ZoneCentred, region: Region) -> dict[Code, dict[Code, float]]:
   """Get hash table matrix of distances (m) between each zone and save to file"""
 
   length = len(zones)
@@ -47,7 +47,7 @@ def calculate_distance_matrix(zones, region):
   return distance_matrix
 
 
-def calculate_distance_band_matrix(distance_matrix, region):
+def calculate_distance_band_matrix(distance_matrix: dict[Code, dict[Code, float]], region: Region) -> dict[Code, dict[Code, int]]:
   "Get hash table matrix of distance bands (1-13) between each zone and save to file"
 
   print(f"Calculating distance bands...")
@@ -107,7 +107,7 @@ def calculate_distance_band_matrix(distance_matrix, region):
   return distance_band_matrix
 
 
-def get_matrix(file):
+def get_matrix(file: str) -> dict[Code, dict[Code, int | float]]:
   """Read distance matrix from csv and convert to hash table"""
 
   print(f"Reading matrix csv from {file}...")

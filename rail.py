@@ -1,5 +1,5 @@
 import pandas as pd
-from shared import METRES_TO_MILES, VOT_COMMUTING, VOT_BUSINESS, VOT_OTHER
+from shared import METRES_TO_MILES, VOT_COMMUTING, VOT_BUSINESS, VOT_OTHER, Peak, Type
 
 
 AVERAGE_RAIL_SPEED_KPH = 100  # From 60-65mph
@@ -33,12 +33,14 @@ AVERAGE_OTHER = AVERAGE_PURPOSE_TOTAL - AVERAGE_COMMUTING - AVERAGE_BUSINESS
 # Value of time in pence per minute
 VALUE_OF_TIME = (VOT_COMMUTING * AVERAGE_COMMUTING + VOT_BUSINESS * AVERAGE_BUSINESS + VOT_OTHER * AVERAGE_OTHER) / (AVERAGE_PURPOSE_TOTAL * 60)
 
+
 class Rail:
   def __init__(self):
     self.access_egress = self.read_dict("model_data/rail/access_egress_times.csv")
     self.wait_peak = self.read_dict("model_data/rail/wait_times_peak.csv")
     self.wait_interpeak = self.read_dict("model_data/rail/wait_times_interpeak.csv")
 
+  # TODO: Remove and replace with shared
   def read_dict(self, file: str) -> dict:
     """Read table from file and convert to dict"""
 
@@ -47,12 +49,12 @@ class Rail:
 
     return dict
 
-  def get_ridetime(distance: int) -> int:
+  def get_ridetime(distance: float) -> float:
     """Get ridetime in minutes given a distance in metres"""
 
     return ((distance) / (AVERAGE_RAIL_SPEED_KPH * 1000)) * 60
 
-  def get_access_egress(self, origin: int, destination: int, peak: str) -> int:
+  def get_access_egress(self, origin: Type, destination: Type, peak: Peak) -> int:
     """Determine access + egress time for Peak/Interpeak using known table"""
 
     access = self.access_egress[origin][f'Access {peak}']
@@ -60,7 +62,7 @@ class Rail:
 
     return access + egress
 
-  def get_wait(self, origin: int, distance_band: int, peak: str) -> int:
+  def get_wait(self, origin: Type, distance_band: int, peak: Peak) -> float:
     """Determine wait time for Peak/Interpeak using known table"""
 
     if (peak == 'Peak'):
@@ -68,23 +70,23 @@ class Rail:
     else:
       return self.wait_interpeak[origin][str(distance_band)]
 
-  def get_interconnect(distance_band: int) -> int:
+  def get_interconnect(distance_band: int) -> float:
     """Get average interchange time"""
 
     # Allow for 5 minutes per interchange as in NTM
     return AVERAGE_INTERCHANGES[distance_band] * 5
 
-  def get_time_components(self, origin: int, destination: int, distance: int, distance_band: int, peak: str) -> int:
+  def get_time_components(self, origin: Type, destination: Type, distance: float, distance_band: int, peak: Peak) -> float:
     """Get time components as specified in NTM, using specified weights"""
 
     return Rail.get_ridetime(distance) + 2*self.get_access_egress(origin, destination, peak) + 2*self.get_wait(origin, distance_band, peak) + Rail.get_interconnect(distance_band)
 
-  def get_money_costs(distance: int) -> int:
+  def get_money_costs(distance: float) -> float:
     """Get average ticket price in pence based on distance"""
 
     return distance * METRES_TO_MILES * AVERAGE_COST_PER_MILE
 
-  def get_disutility(self, origin: int, destination: int, distance: int, distance_band: int, peak: str) -> int:
+  def get_disutility(self, origin: Type, destination: Type, distance: float, distance_band: int, peak: Peak) -> float:
     """Get rail disutility in generalised minutes"""
     
     return self.get_time_components(origin, destination, distance, distance_band, peak) + Rail.get_money_costs(distance)/VALUE_OF_TIME

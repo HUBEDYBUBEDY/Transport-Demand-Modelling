@@ -1,4 +1,5 @@
 from math import sqrt
+from typing import Literal
 
 # Multiply by value in metres to get miles
 METRES_TO_MILES = 0.0006213712
@@ -8,13 +9,23 @@ VOT_COMMUTING = 1143
 VOT_BUSINESS = 1859
 VOT_OTHER = 522
 
+# Literal type to specify if data is for Peak/Interpeak times
+Peak = Literal['Peak', 'Interpeak']
+
+# All region codes for Great Britain
+Region = Literal['EAST', 'EM', 'GB', 'LON', 'NE', 'NW', 'SCOTLAND', 'SE', 'SW', 'WALES', 'WM', 'YH']
+
+# Type aliases to help with method readability
+Code = str
+Type = int
+
 
 class Coord:
-  def __init__(self, x, y):
+  def __init__(self, x: float, y: float):
     self.x = x
     self.y = y
 
-  def distance_to(self, coord):
+  def distance_to(self, coord) -> float:
     """Calculate Euclidian distance"""
 
     return sqrt((self.x - coord.x)**2 + (self.y - coord.y)**2)
@@ -24,7 +35,7 @@ class Coord:
 
 
 class Zone:
-  def __init__(self, code, type):
+  def __init__(self, code: Code, type: Type):
     self.code = code
     self.type = type
 
@@ -33,7 +44,7 @@ class Zone:
 
 
 class ZoneCentred(Zone):
-  def __init__(self, code, type, centre):
+  def __init__(self, code: Code, type: Type, centre: Coord):
     Zone.__init__(self, code, type)
     self.centre = centre
 
@@ -42,7 +53,7 @@ class ZoneCentred(Zone):
 
 
 class ZoneExtended:
-  def __init__(self, record, shape):
+  def __init__(self, record: list, shape):
     self.id = record[0]
     self.code = record[1]
     self.name = record[2]
@@ -54,7 +65,7 @@ class ZoneExtended:
     self.set_area()
     self.set_centre()
 
-  def set_area(self):
+  def set_area(self) -> None:
     """Calculate using Shoelace formula"""
 
     area = 0
@@ -72,7 +83,7 @@ class ZoneExtended:
     self.coord_diff = coord_diff
     self.area = abs(area / 2)
 
-  def set_centre(self):
+  def set_centre(self) -> None:
     """Calculate using Centroid formula"""
 
     x = 0

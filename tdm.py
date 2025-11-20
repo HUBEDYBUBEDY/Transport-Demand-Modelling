@@ -3,16 +3,16 @@ import pandas as pd
 from zone_info import ZONE_AXIS, get_zone_types
 from rail import Rail
 from distance import get_matrix
-from shared import Zone
+from shared import Zone, Peak, Region
 
 
 class TripModel:
-  def __init__(self, region: str):
+  def __init__(self, region: Region):
     self.rail = Rail()
     self.distance_matrix = get_matrix(f"model_data/distances/distances_{region}.csv")
     self.distance_band_matrix = get_matrix(f"model_data/distances/distance_bands_{region}.csv")
 
-  def get_disutility_i_j_l(self, origin: Zone, destination: Zone, peak: str) -> int:
+  def get_disutility_i_j_l(self, origin: Zone, destination: Zone, peak: Peak) -> float:
     """Get the disutility of travel associated with each distance band (l) from the logsum of the modal disutilities
     for each zone pair and distance band (ijl). Currently only implemented for rail."""
 
@@ -22,7 +22,7 @@ class TripModel:
     return self.rail.get_disutility(origin.type, destination.type, distance, distance_band, peak)
 
 
-def parse_trip_end_csv(csv_file):
+def parse_trip_end_csv(csv_file: str) -> pd.DataFrame:
   # Read trip-end data from input csv
   te_df = pd.read_csv(f"{csv_file}.csv", header=2)
 
