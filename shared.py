@@ -140,10 +140,10 @@ class ZoneExtended:
 
 
 # Read generic dictionary from given file
-def read_dict(file: str) -> dict[str | int, str | int]:
+def read_dict(file: str, orient: Literal['columns', 'index']='index') -> dict:
   """Read table from file and convert to dict"""
 
   df = pd.read_csv(file, index_col=0)
-  dict = df.to_dict(orient='index')
+  dict = df.to_dict()
 
   return dict
