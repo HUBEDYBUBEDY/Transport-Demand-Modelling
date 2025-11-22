@@ -21,28 +21,30 @@ Region = Literal['EAST', 'EM', 'GB', 'LON', 'NE', 'NW', 'SCOTLAND', 'SE', 'SW', 
   Journey Purpose codes describing:
   'HBW':    Home-Based Work
   'HBEB':   Home-Based Employers Business
-  'HBED':   Home-Based Eduaction
+  'HBEd':   Home-Based Eduaction
   'HBPB':   Home-Based Personal Business/Shopping
-  'HBREC':  Home-Based Recreation/Visiting friends
-  'HBHOL':  Home-Based Holidays/Day trips
+  'HBRec':  Home-Based Recreation/Visiting friends
+  'HBHol':  Home-Based Holidays/Day trips
   'NHBEB':  Non Home-Based Employers Business
   'NHBO':   Non Home-Based Other
-  'ALL':    All Purposes
+  'All':    All Purposes
 """
-Purpose = Literal['HBW', 'HBEB', 'HBED', 'HBPB', 'HBREC', 'HBHOL', 'NHBEB', 'NHBO', 'ALL']
+Purpose = Literal['HBW', 'HBEB', 'HBEd', 'HBPB', 'HBRec', 'HBHol', 'NHBEB', 'NHBO', 'All']
 
 # Proportion of trips by journey purpose, from NTM Analysis
 TOTAL_PURPOSE_SPLIT: dict[Purpose, float] = {
   'HBW':    18.7,
   'HBEB':   2.4,
-  'HBED':   12.3,
+  'HBEd':   12.3,
   'HBPB':   30.1,
-  'HBREC':  21.1,
-  'HBHOL':  3.9,
+  'HBRec':  21.1,
+  'HBHol':  3.9,
   'NHBEB':  1.5,
   'NHBO':   10.0,
-  'ALL':    100.0,
+  'All':    100.0,
 }
+
+Mode = Literal['Walk', 'Cycle', 'Car', 'Bus', 'Rail', 'Total']
 
 # Type aliases to help with method readability
 Code = str
@@ -144,6 +146,8 @@ def read_dict(file: str, orient: Literal['columns', 'index']='index') -> dict:
   """Read table from file and convert to dict"""
 
   df = pd.read_csv(file, index_col=0)
-  dict = df.to_dict()
 
-  return dict
+  if(orient == 'index'):
+    return df.to_dict(columns='index')
+  else:
+    return df.to_dict()

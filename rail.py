@@ -36,13 +36,13 @@ VALUE_OF_TIME = (VOT_COMMUTING * AVERAGE_COMMUTING + VOT_BUSINESS * AVERAGE_BUSI
 RAIL_PURPOSE_SPLIT: dict[Purpose, float] = {
   'HBW':    1.5,
   'HBEB':   0.2,
-  'HBED':   0.2,
+  'HBEd':   0.2,
   'HBPB':   0.4,
-  'HBREC':  0.6,
-  'HBHOL':  0.2,
+  'HBRec':  0.6,
+  'HBHol':  0.2,
   'NHBEB':  0.1,
   'NHBO':   0.3,
-  'ALL':    3.5,
+  'All':    3.5,
 }
 
 class Rail:
