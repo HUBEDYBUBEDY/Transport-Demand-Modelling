@@ -1,7 +1,29 @@
 import pandas as pd
 import time
 
-from shared import METRES_TO_MILES, ZoneCentred, Region, Code
+from zone_info import get_zone_info
+from shared import METRES_TO_MILES, ZoneCentred, Region, Code, Coord, read_dict
+
+
+DISTANCES_PATH = "model_data/distances"
+
+
+class Distance:
+  def __init__(self, region: Region):
+    self.distance_matrix = Distance.get_distance_matrix(region)
+    self.distance_band_matrix = Distance.get_distance_band_matrix(region)
+
+  def get_distance_matrix(region: Region) -> dict[Code, dict[Code, float]]:
+    return read_dict(f"{DISTANCES_PATH}/distances_{region}.csv", 'columns')
+
+  def get_distance_band_matrix(region: Region) -> dict[Code, dict[Code, int]]:
+    return read_dict(f"{DISTANCES_PATH}/distance_bands_{region}.csv", 'columns')
+
+  def get_i_j(self, origin: Code, destination: Code) -> float:
+    return self.distance_matrix[origin][destination]
+  
+  def get_band_i_j(self, origin: Code, destination: Code) -> float:
+    return self.distance_band_matrix[origin][destination]
 
 
 def calculate_distance_matrix(zones: ZoneCentred, region: Region) -> dict[Code, dict[Code, float]]:
@@ -21,7 +43,7 @@ def calculate_distance_matrix(zones: ZoneCentred, region: Region) -> dict[Code, 
     i_distances = {}
 
     for j in zones:
-      i_j_distance = i.centre.distance_to(j.centre)
+      i_j_distance = round(i.centre.distance_to(j.centre), 2)
       i_distances[j.code] = i_j_distance
 
     distance_matrix[i.code] = i_distances
@@ -39,7 +61,7 @@ def calculate_distance_matrix(zones: ZoneCentred, region: Region) -> dict[Code, 
   start = time.process_time()
 
   distance_df = pd.DataFrame.from_dict(distance_matrix)
-  distance_df.to_csv(f"model_data/distances/distances_{region}.csv")
+  distance_df.to_csv(f"{DISTANCES_PATH}/distances_{region}.csv")
 
   end = time.process_time()
   print(f"Completed in: {end - start}s")
@@ -99,7 +121,7 @@ def calculate_distance_band_matrix(distance_matrix: dict[Code, dict[Code, float]
   start = time.process_time()
 
   distance_bands_df = pd.DataFrame.from_dict(distance_band_matrix)
-  distance_bands_df.to_csv(f"model_data/distances/distance_bands_{region}.csv")
+  distance_bands_df.to_csv(f"{DISTANCES_PATH}/distance_bands_{region}.csv")
 
   end = time.process_time()
   print(f"Completed in: {end - start}s")
@@ -107,44 +129,20 @@ def calculate_distance_band_matrix(distance_matrix: dict[Code, dict[Code, float]
   return distance_band_matrix
 
 
-def get_matrix(file: str) -> dict[Code, dict[Code, int | float]]:
-  """Read distance matrix from csv and convert to hash table"""
-
-  print(f"Reading matrix csv from {file}...")
-  start = time.process_time()
-
-  df = pd.read_csv(file, index_col=0)
-  
-  end = time.process_time()
-  print(f"Completed in: {end - start}s")
-
-  print(f"Converting to hash table matrix...")
-  start = time.process_time()
-
-  matrix = df.to_dict()
-
-  end = time.process_time()
-  print(f"Completed in: {end - start}s")
-
-  return matrix
-
-
 def main():
-  region = 'NW'
+  region = 'GB'
 
-  # # 1: Get zone_info and zone list for region
-  # zone_info = zi.get_zone_info(region)
-  # zones = []
-  # for r in zone_info.itertuples(index=False):
-  #   zones.append(Zone(r.Code, r.Type, zi.Coord(r.x, r.y)))
+  # 1: Get zone_info and zone list for region
+  zone_info = get_zone_info(region)
+  zones = []
+  for r in zone_info.itertuples(index=False):
+    zones.append(ZoneCentred(r.Code, r.Type, Coord(r.x, r.y)))
 
-  # # 2: Calculate matrix of distances between them
-  # distance_matrix = calculate_distance_matrix(zones, region)
-  # distance_matrix = get_matrix(region)
+  # 2: Calculate matrix of distances between them
+  distance_matrix = calculate_distance_matrix(zones, region)
 
-  # # 3: Calculate matrix of distance bands between them
-  # distance_band_matrix = calculate_distance_band_matrix(distance_matrix, region)
-  # print(distance_band_matrix)
+  # 3: Calculate matrix of distance bands between them
+  calculate_distance_band_matrix(distance_matrix, region)
 
 
 if __name__ == "__main__":

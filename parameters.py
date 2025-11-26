@@ -4,9 +4,9 @@ from typing import Literal
 from shared import Purpose, TOTAL_PURPOSE_SPLIT, Mode
 from rail import RAIL_PURPOSE_SPLIT
 
-Sensitivity = Literal['distance_band_choice', 'attraction_type_choice', 'main_mode_choice']
+SensitivityType = Literal['distance_band_choice', 'attraction_type_choice', 'main_mode_choice']
 
-def generate_sensitivity_table(sensitivity: Sensitivity, mode: Mode, purpose_split: dict[Purpose, float], precision: int):
+def generate_sensitivity_table(sensitivity: SensitivityType, mode: Mode, purpose_split: dict[Purpose, float], precision: int):
   """Read values for sensitivity parameter from csv and calculate"""
   
   # Read existing sensitivity table
@@ -33,25 +33,42 @@ def generate_sensitivity_table(sensitivity: Sensitivity, mode: Mode, purpose_spl
   sensitivity_df.to_csv(file)
 
 
-def get_sensitivity(sensitivity: Sensitivity, mode: Mode):
-  "Get sensitivity parameters weighted for given mode, from csv"
+class Sensitivity:
+  def __init__(self, mode: Mode):
+    self.D = Sensitivity.get_sensitivity('distance_band_choice', mode)['all']
+    self.A = Sensitivity.get_sensitivity('attraction_type_choice', mode)
+    self.M = Sensitivity.get_sensitivity('main_mode_choice', mode)
 
-  sensitivity_df = pd.read_csv(f"model_data/parameters/{sensitivity}_sensitivity.csv", index_col=0)
-  return sensitivity_df.loc[f'All {mode}'].to_dict()
+  def get_sensitivity(sensitivity: SensitivityType, mode: Mode):
+    "Get sensitivity parameters weighted for given mode, from csv"
+
+    sensitivity_df = pd.read_csv(f"model_data/parameters/{sensitivity}_sensitivity.csv", index_col=0)
+    sensitivity_dict = sensitivity_df.loc[f'All {mode}'].to_dict()
+    
+    if (sensitivity == 'distance_band_choice'):
+      return sensitivity_dict
+    else:
+      return {int(key): value for key, value in sensitivity_dict.items()}
 
 
 def main():
-  generate_sensitivity_table('distance_band_choice', 'Total', TOTAL_PURPOSE_SPLIT, 5)
-  generate_sensitivity_table('distance_band_choice', 'Rail', RAIL_PURPOSE_SPLIT, 5)
+  # # 1: generate sensitivity tables for all types/modes
+  # generate_sensitivity_table('distance_band_choice', 'Total', TOTAL_PURPOSE_SPLIT, 5)
+  # generate_sensitivity_table('distance_band_choice', 'Rail', RAIL_PURPOSE_SPLIT, 5)
 
-  generate_sensitivity_table('attraction_type_choice', 'Total', TOTAL_PURPOSE_SPLIT, 3)
-  generate_sensitivity_table('attraction_type_choice', 'Rail', RAIL_PURPOSE_SPLIT, 3)
+  # generate_sensitivity_table('attraction_type_choice', 'Total', TOTAL_PURPOSE_SPLIT, 3)
+  # generate_sensitivity_table('attraction_type_choice', 'Rail', RAIL_PURPOSE_SPLIT, 3)
 
-  generate_sensitivity_table('main_mode_choice', 'Total', TOTAL_PURPOSE_SPLIT, 3)
-  generate_sensitivity_table('main_mode_choice', 'Rail', RAIL_PURPOSE_SPLIT, 3)
+  # generate_sensitivity_table('main_mode_choice', 'Total', TOTAL_PURPOSE_SPLIT, 3)
+  # generate_sensitivity_table('main_mode_choice', 'Rail', RAIL_PURPOSE_SPLIT, 3)
 
-  print(get_sensitivity('distance_band_choice', 'Rail'))
-  print(get_sensitivity('main_mode_choice', 'Rail'))
+  # 2: Read tables into sensitivity class
+  sensitivity = Sensitivity('Rail')
+  print(sensitivity.D)
+  print(sensitivity.A)
+  print(sensitivity.M)
+
+
 
 if __name__ == "__main__":
   main()

@@ -1,4 +1,5 @@
 import pandas as pd
+import time
 
 from math import sqrt
 from typing import Literal
@@ -10,6 +11,24 @@ METRES_TO_MILES = 0.0006213712
 VOT_COMMUTING = 1143
 VOT_BUSINESS = 1859
 VOT_OTHER = 522
+
+"""
+  Distance band: Range (miles)
+  1:  <1 mile
+  2:  1-2 miles
+  3:  2-3 miles
+  4:  3-5 miles
+  5:  5-10 miles
+  6:  10-15 miles
+  7:  15-25 miles
+  8:  25-35 miles
+  9:  35-50 miles
+  10: 50-100 miles
+  11: 100-200 miles
+  12: 200-300 miles
+  13: >300 miles
+"""
+DISTANCE_BANDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
 
 # Literal type to specify if data is for Peak/Interpeak times
 Peak = Literal['Peak', 'Interpeak']
@@ -65,25 +84,43 @@ class Coord:
     return f"({self.x}, {self.y})"
 
 
-class Zone:
-  def __init__(self, code: Code, type: Type):
+class ZoneBase:
+  def __init__(self, code: Code):
     self.code = code
+
+  def __repr__(self):
+    return f"{self.code}"
+
+
+class ZoneType(ZoneBase):
+  def __init__(self, code: Code, type: Type):
+    ZoneBase.__init__(self, code)
     self.type = type
 
   def __repr__(self):
     return f"{self.code}: {self.type}"
 
 
-class ZoneCentred(Zone):
+class ZoneCentred(ZoneType):
   def __init__(self, code: Code, type: Type, centre: Coord):
-    Zone.__init__(self, code, type)
+    ZoneType.__init__(self, code, type)
     self.centre = centre
 
   def __repr__(self):
     return f"{self.code}: {self.type} at {self.centre}"
 
 
-class ZoneExtended:
+class Zone(ZoneType):
+  def __init__(self, code: Code, type: Type, productions: int, attractions: int):
+    ZoneType.__init__(self, code, type)
+    self.productions = productions
+    self.attractions = attractions
+
+  def __repr__(self):
+    return f"{self.code}: {self.type} with P/A: ({self.productions}, {self.attractions})"
+
+
+class ZoneGeographic:
   def __init__(self, record: list, shape):
     self.id = record[0]
     self.code = record[1]
@@ -145,9 +182,23 @@ class ZoneExtended:
 def read_dict(file: str, orient: Literal['columns', 'index']='index') -> dict:
   """Read table from file and convert to dict"""
 
+  print(f"Reading csv table from {file}...")
+  start = time.process_time()
+
   df = pd.read_csv(file, index_col=0)
 
+  end = time.process_time()
+  print(f"Completed in: {end - start}s")
+
+  print(f"Converting to hash table...")
+  start = time.process_time()
+
   if(orient == 'index'):
-    return df.to_dict(columns='index')
+    dictionary = df.to_dict(orient='index')
   else:
-    return df.to_dict()
+    dictionary = df.to_dict()
+
+  end = time.process_time()
+  print(f"Completed in: {end - start}s")
+
+  return dictionary

@@ -81,7 +81,12 @@ class Rail:
   def get_time_components(self, origin: Type, destination: Type, distance: float, distance_band: int, peak: Peak) -> float:
     """Get time components as specified in NTM, using specified weights"""
 
-    return Rail.get_ridetime(distance) + 2*self.get_access_egress(origin, destination, peak) + 2*self.get_wait(origin, distance_band, peak) + Rail.get_interconnect(distance_band)
+    ridetime = Rail.get_ridetime(distance)
+    access_egress = self.get_access_egress(origin, destination, peak)
+    wait = self.get_wait(origin, distance_band, peak)
+    interconnect = Rail.get_interconnect(distance_band)
+
+    return ridetime + 2*access_egress + 2*wait + interconnect
 
   def get_money_costs(distance: float) -> float:
     """Get average ticket price in pence based on distance"""
@@ -90,8 +95,11 @@ class Rail:
 
   def get_disutility(self, origin: Type, destination: Type, distance: float, distance_band: int, peak: Peak) -> float:
     """Get rail disutility in generalised minutes"""
-    
-    return self.get_time_components(origin, destination, distance, distance_band, peak) + Rail.get_money_costs(distance)/VALUE_OF_TIME
+
+    time_components = self.get_time_components(origin, destination, distance, distance_band, peak)
+    money_costs = Rail.get_money_costs(distance)
+
+    return time_components + money_costs/VALUE_OF_TIME
 
 
 def main():

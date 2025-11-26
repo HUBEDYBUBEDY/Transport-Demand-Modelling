@@ -2,7 +2,7 @@ import pandas as pd
 import shapefile as shp
 import time
 
-from shared import Region, Code, Type, Coord, Zone, ZoneCentred, ZoneExtended
+from shared import Region, Code, Type, Coord, ZoneType, ZoneCentred, ZoneGeographic
 
 # Obtained from the .dbf file for NTEM zones
 SHP_FIELD_NAMES = ['Zone_ID', 'Zone_Code', 'Zone_Name', 'Local_Auth', 'Region']
@@ -171,7 +171,7 @@ def parse_zone_shapefile(region: Region) -> pd.DataFrame:
 
   # Iterate through zone shapefiles, retrieve info and calculate centres
   for i in range(len(zone_sf.shapes())):
-    zone = ZoneExtended(zone_sf.record(i), zone_sf.shape(i))
+    zone = ZoneGeographic(zone_sf.record(i), zone_sf.shape(i))
     zones.append(zone.to_array())
     zone_codes.append(zone.code)
 
@@ -247,14 +247,14 @@ def get_zone_info(region: Region) -> pd.DataFrame:
   return pd.read_csv(zone_info_filename)
 
 
-def get_zone_list(region: Region) -> list[Zone]:
+def get_zone_list(region: Region) -> list[ZoneType]:
   """Get list of zones from info for region"""
 
   zone_info = get_zone_info(region)
   zones = []
 
   for r in zone_info.itertuples(index=False):
-    zones.append(Zone(r.Code, r.Type))
+    zones.append(ZoneType(r.Code, r.Type))
 
   return zones
 
