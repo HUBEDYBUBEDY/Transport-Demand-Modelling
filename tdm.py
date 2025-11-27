@@ -1,5 +1,6 @@
 import pandas as pd
 from math import log, exp
+import time
 
 from shared import DISTANCE_BANDS, Zone, Peak, Region, Mode, Code, Zone
 from zone_info import ZONE_AXIS, get_zone_types
@@ -14,6 +15,9 @@ TRIP_END_PATH = "trip_end_data/"
 
 class TripModel:
   def __init__(self, test: str, region: Region, mode: Mode):
+    print(f"===== Initialising Trip Model for {test} in {region}: =====")
+    start = time.process_time()
+
     self.zone_list: list[Zone] = TripModel.get_zone_list(region, test)
 
     self.rail: Rail = Rail()
@@ -21,6 +25,9 @@ class TripModel:
 
     self.sensitivity: Sensitivity = Sensitivity(mode)
     self.size: Size = Size(self.zone_list, self.distance)
+
+    end = time.process_time()
+    print(f"===== Trip Model initialised in {end - start}s =====")
 
   def get_zone_list(region: Region, test: str) -> list[Zone]:
     te_df = read_parsed_trip_end_csv(test)
@@ -32,9 +39,12 @@ class TripModel:
 
     return zones
 
-  def get_disutility_i_j_l(self, origin: Zone, destination: Zone, peak: Peak) -> float:
+  def get_disutility_i_j_l(self, origin: Zone, destination: Zone, peak: Peak, debug: bool = False) -> float:
     """Get disutility of travel between zones (i, j) at distance band (l) from logsum of modal disutilities
      for each zone pair and distance band (ijl) (Currently only implemented for rail)"""
+
+    if (debug == True):
+      start = time.process_time()
 
     distance = self.distance.get_i_j(origin.code, destination.code)
     distance_band = self.distance.get_band_i_j(origin.code, destination.code)
@@ -45,11 +55,20 @@ class TripModel:
     # Since we are only implementing for rail, we do not need to implement the logsum as follows:
     # -(1/sensitivity_M) * log(exp(-sensitivity_M * rail_disutility))
     # This simplifies to:
-    return rail_disutility
+    disutility_i_j_l = rail_disutility
 
-  def get_size_i_j_l(self, origin: Zone, destination: Zone) -> float:
+    if (debug == True):
+      end = time.process_time()
+      print(f"disutility_i_j_l {origin.code}, {destination.code} in {end - start}s")
+
+    return disutility_i_j_l
+
+  def get_size_i_j_l(self, origin: Zone, destination: Zone, debug: bool = False) -> float:
     """Get importance of travel between zones (i, j) at distance band (l) given geography of country
      and volume of attractions at destination"""
+
+    if (debug == True):
+      start = time.process_time()
 
     distance_band = self.distance.get_band_i_j(origin.code, destination.code)
 
@@ -57,7 +76,13 @@ class TripModel:
     origin_weight = self.size.get_origin_weight(origin, distance_band)
     max_origin_weight = self.size.get_max_origin_weight(destination, distance_band)
 
-    return -(1/sensitivity_A) * log(origin_weight / max_origin_weight)
+    size_i_j_l = -(1/sensitivity_A) * log(origin_weight / max_origin_weight)
+
+    if (debug == True):
+      end = time.process_time()
+      print(f"size_i_j_l {origin.code}, {destination.code} in {end - start}s")
+
+    return size_i_j_l
 
   def get_disutility_i_l(self, origin: Zone, target_band: int, peak: Peak) -> float:
     """Get disutility of travel from zone (i) at distance band (l) from logsum of disutilities
@@ -104,8 +129,8 @@ class TripModel:
 
     return trip_productions_i * (exp(-sensitivity_D * disutility_i_l) / disutility_sum_i_L)
 
-  def get_trip_productions_i_j_l(self, origin: Zone, destination: Zone, peak: Peak) -> float:
-    """Get trip productions from zone (i) to zone (j) at distance band (l) from trip productions
+  def get_trips_i_j_l(self, origin: Zone, destination: Zone, peak: Peak) -> float:
+    """Get trips from zone (i) to zone (j) at distance band (l) from trip productions
      by distance band from zone (i)"""
 
     # TODO: Pass this directly instead of calculating in each function?
@@ -134,6 +159,41 @@ class TripModel:
 
     return trip_productions_i_l * (exp(-sensitivity_A * (disutility_i_j_l + size_i_j_l)) / disutility_sum_i_J_l)
 
+  def get_all_trips_I_J(self, peak: Peak) -> dict[Code, dict[Code, float]]:
+    """Get trips between all zones (i) to (j) in set of zones under study"""
+
+    length = len(self.zone_list)**2
+    count = 0
+    increment = round(length / 100)
+    next_print = increment
+
+    print(f"===== Calculating Trip Model for {len(self.zone_list)} zones: =====")
+    start = time.process_time()
+
+    trips_I_J = {}
+
+    for origin in self.zone_list:
+      trips_i_J = {}
+
+      for destination in self.zone_list:
+        if (origin.code != destination.code):
+          trips_i_j = self.get_trips_i_j_l(origin, destination, peak)
+          trips_i_J[destination.code] = trips_i_j
+        else:
+          trips_i_J[destination.code] = 0
+
+        count += 1
+        if (count == next_print):
+          end = time.process_time()
+          print(f"{count}/{length} completed in {end-start}s")
+          next_print += increment
+
+      trips_I_J[origin.code] = trips_i_J
+
+    end = time.process_time()
+    print(f"===== Trip Model completed in {end - start}s =====")
+
+    print(trips_I_J)
 
 def parse_trip_end_csv(test: str) -> pd.DataFrame:
   # Read trip-end data from input csv
@@ -180,19 +240,19 @@ def main():
   # 2: Create model using parsed trip end data
   trip_model = TripModel(test, region, "Rail")
 
-  zone_1 = trip_model.zone_list[0]
-  zone_2 = trip_model.zone_list[1]
+  # 3: Generate trips between all origin/destination zone pairs (I, J)
+  print(trip_model.get_all_trips_I_J('Interpeak'))
 
-  print(zone_1)
-  print(zone_2)
+  # # (Testing):
+  # zone_1 = trip_model.zone_list[0]
+  # zone_2 = trip_model.zone_list[1]
+  # print(zone_1)
+  # print(zone_2)
 
-  print(trip_model.get_disutility_i_j_l(zone_1, zone_2, 'Interpeak'))
-
-  print(trip_model.get_size_i_j_l(zone_1, zone_2))
-
-  print(trip_model.get_disutility_i_l(zone_1, 2, 'Interpeak'))
-
-  print(trip_model.get_trip_productions_i_l(zone_1, 2, 'Interpeak'))
+  # print(trip_model.get_disutility_i_j_l(zone_1, zone_2, 'Interpeak'))
+  # print(trip_model.get_size_i_j_l(zone_1, zone_2))
+  # print(trip_model.get_disutility_i_l(zone_1, 2, 'Interpeak'))
+  # print(trip_model.get_trip_productions_i_l(zone_1, 2, 'Interpeak'))
 
   # # Total trip productions should add up to 0:
   # total_trip_productions = 0
@@ -202,7 +262,7 @@ def main():
   #   total_trip_productions += trip_productions_i_l
   # print(total_trip_productions)
 
-  print(trip_model.get_trip_productions_i_j_l(zone_1, zone_2, 'Interpeak'))
+  # print(trip_model.get_trips_i_j_l(zone_1, zone_2, 'Interpeak'))
 
 if __name__ == "__main__":
   main()
