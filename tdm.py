@@ -129,6 +129,38 @@ class TripModel:
 
     return trip_productions_i * (exp(-sensitivity_D * disutility_i_l) / disutility_sum_i_L)
 
+  def get_total_trips_I_L(self, peak: Peak) -> dict[int, int]:
+    """Get total trip productions from all zones (i) at each distance band (l)"""
+
+    length = len(self.zone_list)*len(DISTANCE_BANDS)
+    count = 0
+    increment = round(length / 100)
+    next_print = increment
+
+    print(f"===== Calculating Trip Productions for {len(self.zone_list)} zones at {len(DISTANCE_BANDS)} distance bands: =====")
+    start = time.process_time()
+
+    trips_I_L = {}
+
+    for distance_band in DISTANCE_BANDS:
+      total_trips_l = 0
+
+      for origin in self.zone_list:
+        total_trips_l += self.get_trip_productions_i_l(origin, distance_band, peak)
+
+        count += 1
+        if (count == next_print):
+          end = time.process_time()
+          print(f"{count}/{length} completed in {end-start}s")
+          next_print += increment
+
+      trips_I_L[distance_band] = round(total_trips_l)
+
+    end = time.process_time()
+    print(f"===== Completed Trip Productions in {end - start}s =====")
+
+    return trips_I_L
+
   def get_trips_i_j_l(self, origin: Zone, destination: Zone, peak: Peak) -> float:
     """Get trips from zone (i) to zone (j) at distance band (l) from trip productions
      by distance band from zone (i)"""
@@ -231,17 +263,17 @@ def read_parsed_trip_end_csv(test: str) -> pd.DataFrame:
 
 
 def main():
-  test = "gm_rail_2025"
-  region = 'NW'
+  test = "gb_rail_2015"
+  region = 'GB'
 
-  # # 1: Parse trip end data for test
-  # print(parse_trip_end_csv(f"trip_end_data/{test}"))
+  # 1: Parse trip end data for test
+  print(parse_trip_end_csv(test))
 
-  # 2: Create model using parsed trip end data
-  trip_model = TripModel(test, region, "Rail")
+  # # 2: Create model using parsed trip end data
+  # trip_model = TripModel(test, region, "Rail")
 
-  # 3: Generate trips between all origin/destination zone pairs (I, J)
-  print(trip_model.get_all_trips_I_J('Interpeak'))
+  # # 3: Generate trips between all origin/destination zone pairs (I, J)
+  # print(trip_model.get_all_trips_I_J('Interpeak'))
 
   # # (Testing):
   # zone_1 = trip_model.zone_list[0]
