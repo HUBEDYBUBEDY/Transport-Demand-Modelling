@@ -120,6 +120,18 @@ class Zone(ZoneType):
     return f"{self.code}: {self.type} with P/A: ({self.productions}, {self.attractions})"
 
 
+class ZoneSplit(ZoneType):
+  def __init__(self, code: Code, type: Type, peak_productions: int, peak_attractions: int, interpeak_productions: int, interpeak_attractions: int):
+    super().__init__(code, type)
+    self.peak_productions = peak_productions
+    self.peak_attractions = peak_attractions
+    self.interpeak_productions = interpeak_productions
+    self.interpeak_attractions = interpeak_attractions
+
+  def __repr__(self):
+    return f"{self.code}: {self.type} with Peak P/A: ({self.peak_productions}, {self.peak_attractions}), Interpeak P/A: ({self.interpeak_productions}, {self.interpeak_attractions})"
+
+
 class ZoneGeographic:
   def __init__(self, record: list, shape):
     self.id = record[0]

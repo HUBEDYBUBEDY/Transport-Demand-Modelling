@@ -9,9 +9,17 @@ DISTANCES_PATH = "model_data/distances"
 
 
 class Distance:
-  def __init__(self, region: Region):
+  def __init__(self, region: Region, debug: bool = True):
+    if (debug == True):
+      print(f"Reading Distance matrices...")
+      start = time.process_time()
+
     self.distance_matrix = Distance.get_distance_matrix(region)
     self.distance_band_matrix = Distance.get_distance_band_matrix(region)
+
+    if (debug == True):
+      end = time.process_time()
+      print(f"Completed reading distance matrices in: {end - start}s")
 
   def get_distance_matrix(region: Region) -> dict[Code, dict[Code, float]]:
     return read_dict(f"{DISTANCES_PATH}/distances_{region}.csv", 'columns')

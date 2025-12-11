@@ -1,7 +1,7 @@
 import pandas as pd
 
 from shared import Region, Peak, Mode
-from tdm import TripModel
+from tdm import TripModel, TripModelSplit
 
 
 CALIBRATION_PATH = "calibration_data"
@@ -98,7 +98,6 @@ def parse_mode_long_distance() -> pd.DataFrame:
 
   return nts_df
 
-
 def get_nts_total_trips() -> dict[str, int]:
   """Get total yearly trips by each NTS distance band from parsed NTS data"""
   
@@ -112,21 +111,9 @@ def get_nts_total_trips() -> dict[str, int]:
 
   return year_totals_row
 
+def get_total_trips_nts_bands(ntm_total_trips: dict[int, int]):
+  """Convert from ntm_total_trips in NTM distance bands to NTS distance bands"""
 
-def get_total_trips_df(test: str, region: Region, mode: Mode, peak: Peak) -> pd.DataFrame:
-  """Generate total yearly trips with model, create dataframe to compare with NTS"""
-
-  # # Parse the trips by mode to get total for rail over whole sample
-  # parse_mode_distance()
-
-  # Get NTS total yearly trips by rail for each NTS distance band in 2015
-  nts_total_trips = get_nts_total_trips()
-
-  # Generate average daily trips by rail for each NTM distance band in 2015 using model
-  trip_model = TripModel(test, region, mode)
-  ntm_total_trips = trip_model.get_total_trips_I_L(peak)
-
-  # Convert to NTS distance bands
   ntm_total_trips_nts_bands = {}
   ntm_total_trips_nts_bands['<1']     = ntm_total_trips[1]
   ntm_total_trips_nts_bands['1-2']    = ntm_total_trips[2]
@@ -138,6 +125,21 @@ def get_total_trips_df(test: str, region: Region, mode: Mode, peak: Peak) -> pd.
   ntm_total_trips_nts_bands['>100']   = ntm_total_trips[11] + ntm_total_trips[12] + ntm_total_trips[13]
   ntm_total_trips_nts_bands['All']    = sum(ntm_total_trips.values())
 
+  return ntm_total_trips_nts_bands
+
+def get_total_trips_df(test: str, region: Region, mode: Mode, peak: Peak) -> pd.DataFrame:
+  """Generate total yearly trips with model, create dataframe to compare with NTS"""
+
+  # Get NTS total yearly trips by rail for each NTS distance band in 2015
+  nts_total_trips = get_nts_total_trips()
+
+  # Generate average daily trips by rail for each NTM distance band in 2015 using model
+  trip_model = TripModel(test, region, mode)
+  ntm_total_trips = trip_model.get_total_trips_I_L(peak)
+
+  # Convert to NTS distance bands
+  ntm_total_trips_nts_bands = get_total_trips_nts_bands(ntm_total_trips)
+
   # Convert to yearly trips
   for nts_band in NTS_BANDS:
     ntm_total_trips_nts_bands[nts_band] = round(ntm_total_trips_nts_bands[nts_band]*365)
@@ -148,6 +150,22 @@ def get_total_trips_df(test: str, region: Region, mode: Mode, peak: Peak) -> pd.
 
   return calibration_df
 
+def get_total_yearly_trips_df(test: str, region: Region, year: int, mode: Mode) -> pd.DataFrame:
+  # Get NTS total yearly trips by rail for each NTS distance band in 2015
+  nts_total_trips = get_nts_total_trips()
+
+  # Generate average yearly trips by rail for each NTM distance band using model
+  trip_model = TripModelSplit(test, region, year, mode)
+  ntm_total_trips = trip_model.get_total_trips_I_L()
+
+  # Convert to NTS distance bands
+  ntm_total_trips_nts_bands = get_total_trips_nts_bands(ntm_total_trips)
+
+  calibration_df = pd.DataFrame.from_dict({NTS_TOTAL: nts_total_trips, MODEL_TOTAL: ntm_total_trips_nts_bands}, orient='index')
+
+  calibration_df.to_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/{test}_calibration.csv")
+
+  return calibration_df
 
 def get_trip_difference(test: str) -> pd.DataFrame:
   """Get the trip differences for a given test, add to existing dataframe"""
@@ -175,15 +193,19 @@ def get_trip_difference(test: str) -> pd.DataFrame:
 
   print(calibration_df)
 
-
 def main():
-  test = "gb_rail_2015"
+  test = "gb_rail_2015_combined"
   region = "GB"
+  year = 2015
 
-  # 1: Get dataframe with total trips
-  get_total_trips_df(test, region, "Rail", "Interpeak")
+  # # 1: Parse the NTS trips by mode to get total for rail over whole sample
+  # parse_mode_distance()
 
-  # 2: Calculate difference between NTS and Model trips
+  # 2: Get dataframe with total trips from model
+  # get_total_trips_df(test, region, "Rail", "Interpeak")
+  get_total_yearly_trips_df(test, region, year, "Rail")
+
+  # 3: Calculate difference between NTS and model trips
   get_trip_difference(test)
 
 if __name__ == "__main__":
