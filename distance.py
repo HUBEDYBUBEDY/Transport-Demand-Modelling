@@ -2,20 +2,26 @@ import pandas as pd
 import time
 
 from zone_info import get_zone_info
-from shared import METRES_TO_MILES, ZoneCentred, Region, Code, Coord, read_dict
+from shared import DISTANCE_BANDS, METRES_TO_MILES, ZoneBase, ZoneCentred, Region, Code, Coord, read_dict
+from trip_end import get_zone_list, get_zone_list_split
 
 
 DISTANCES_PATH = "model_data/distances"
 
 
 class Distance:
-  def __init__(self, region: Region, debug: bool = True):
+  distance_matrix: dict[Code, dict[Code, float]]        # Distance between zones (i, j)
+  distance_band_matrix: dict[Code, dict[Code, int]]     # Distance band between zones (i, j)
+  zone_band_matrix: dict[Code, dict[int, list[ZoneBase]]]   # List of zones (j) at distance band (l) from (i)
+
+  def __init__(self, region: Region, zone_list: list[ZoneBase], debug: bool = True):
     if (debug == True):
       print(f"Reading Distance matrices...")
       start = time.process_time()
 
     self.distance_matrix = Distance.get_distance_matrix(region)
     self.distance_band_matrix = Distance.get_distance_band_matrix(region)
+    self.zone_band_matrix = self.generate_zone_band_matrix(zone_list)
 
     if (debug == True):
       end = time.process_time()
@@ -26,6 +32,31 @@ class Distance:
 
   def get_distance_band_matrix(region: Region) -> dict[Code, dict[Code, int]]:
     return read_dict(f"{DISTANCES_PATH}/distance_bands_{region}.csv", 'columns')
+  
+  def generate_zone_band_matrix(self, zone_list: list[ZoneBase]) -> dict[Code, dict[int, list[ZoneBase]]]:
+    """Get a matrix giving the list of destination zones (j) at distance band (l) from origin zone (i)"""
+
+    print(f"Calculating zone band matrix...")
+    start = time.process_time()
+
+    zone_band_matrix = {origin.code: {target_band: None for target_band in DISTANCE_BANDS} for origin in zone_list}
+
+    for origin in zone_list:
+      for target_band in DISTANCE_BANDS:
+        zones_at_target_band = []
+
+        for destination in zone_list:
+          distance_band = self.get_band_i_j(origin.code, destination.code)
+
+          if (distance_band == target_band and destination.code != origin.code):
+            zones_at_target_band.append(destination)
+
+        zone_band_matrix[origin.code][target_band] = zones_at_target_band
+
+    end = time.process_time()
+    print(f"Completed calculating zone band matrix in: {end - start}s")
+
+    return zone_band_matrix
 
   def get_i_j(self, origin: Code, destination: Code) -> float:
     return self.distance_matrix[origin][destination]
@@ -33,6 +64,8 @@ class Distance:
   def get_band_i_j(self, origin: Code, destination: Code) -> float:
     return self.distance_band_matrix[origin][destination]
 
+  def get_zones_i_l(self, origin: Code, distance_band: int) -> list[ZoneBase]:
+    return self.zone_band_matrix[origin][distance_band]
 
 def calculate_distance_matrix(zones: ZoneCentred, region: Region) -> dict[Code, dict[Code, float]]:
   """Get hash table matrix of distances (m) between each zone and save to file"""
@@ -75,7 +108,6 @@ def calculate_distance_matrix(zones: ZoneCentred, region: Region) -> dict[Code, 
   print(f"Completed in: {end - start}s")
 
   return distance_matrix
-
 
 def calculate_distance_band_matrix(distance_matrix: dict[Code, dict[Code, float]], region: Region) -> dict[Code, dict[Code, int]]:
   "Get hash table matrix of distance bands (1-13) between each zone and save to file"
@@ -136,21 +168,26 @@ def calculate_distance_band_matrix(distance_matrix: dict[Code, dict[Code, float]
 
   return distance_band_matrix
 
-
 def main():
   region = 'GB'
 
-  # 1: Get zone_info and zone list for region
-  zone_info = get_zone_info(region)
-  zones = []
-  for r in zone_info.itertuples(index=False):
-    zones.append(ZoneCentred(r.Code, r.Type, Coord(r.x, r.y)))
+  # # 1: Get zone_info and zone list for region
+  # zone_info = get_zone_info(region)
+  # zones = []
+  # for r in zone_info.itertuples(index=False):
+  #   zones.append(ZoneCentred(r.Code, r.Type, Coord(r.x, r.y)))
 
-  # 2: Calculate matrix of distances between them
-  distance_matrix = calculate_distance_matrix(zones, region)
+  # # 2: Calculate matrix of distances between them
+  # distance_matrix = calculate_distance_matrix(zones, region)
 
-  # 3: Calculate matrix of distance bands between them
-  calculate_distance_band_matrix(distance_matrix, region)
+  # # 3: Calculate matrix of distance bands between them
+  # calculate_distance_band_matrix(distance_matrix, region)
+
+  # 4: Read in distance/distance_band matrices and calculate zone_band_matrix
+  distance = Distance('NW', get_zone_list('NW', "gm_rail_2025"))
+  print(distance.get_zones_i_l('E02001326', 2))
+  distance = Distance('GB', get_zone_list_split('GB', "gb_rail_2015_combined"))
+  print(distance.get_zones_i_l('E02001326', 2))
 
 
 if __name__ == "__main__":
