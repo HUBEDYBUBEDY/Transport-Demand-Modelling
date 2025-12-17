@@ -21,7 +21,7 @@ AVERAGE_INTERCHANGES = {
 }
 
 # Average ticket price per mile in pence
-AVERAGE_COST_PER_MILE = 55
+AVERAGE_COST_PER_MILE = 25
 
 # Using National Transport Survey trip purposes for surface rail, 2015 (NTS0409)
 AVERAGE_COMMUTING = 9

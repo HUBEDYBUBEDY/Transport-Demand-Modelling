@@ -5,7 +5,7 @@ from shared import DISTANCE_BANDS, Zone, ZoneSplit, Peak, Region, Mode, Code, Zo
 from rail import Rail
 from distance import Distance
 from parameters import Sensitivity
-from size import Size, SizeSplitReader
+from size import SizeReader, SizeSplitReader
 from trip_end import get_zone_list, get_zone_list_split
 
 class TripModel:
@@ -13,9 +13,9 @@ class TripModel:
   rail: Rail
   distance: Distance
   sensitivity: Sensitivity
-  size: Size
+  size: SizeReader
 
-  def __init__(self, test: str, region: Region, mode: Mode):
+  def __init__(self, test: str, region: Region, year: int, mode: Mode):
     print(f"===== Initialising Trip Model for {test} in {region}: =====")
     start = time.process_time()
 
@@ -25,7 +25,7 @@ class TripModel:
     self.distance: Distance = Distance(region, self.zone_list)
 
     self.sensitivity: Sensitivity = Sensitivity(mode)
-    self.size: Size = Size(self.zone_list, self.distance)
+    self.size: SizeReader = SizeReader(year)
 
     end = time.process_time()
     print(f"===== Trip Model initialised in {end - start}s =====")
