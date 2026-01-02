@@ -100,7 +100,7 @@ def parse_mode_long_distance() -> pd.DataFrame:
 
 def get_nts_total_trips() -> dict[str, int]:
   """Get total yearly trips by each NTS distance band from parsed NTS data"""
-  
+
   nts_df = pd.read_csv(f"{CALIBRATION_PATH}/rail_trips_distance.csv", index_col=0)
 
   daily_totals_row = nts_df.loc[nts_df.index[nts_df['Year'] == 'Average Total'].to_list()[0]].to_dict()
@@ -197,7 +197,7 @@ def main():
   source = "gb_rail_2015"
   region = "GB"
   year = 2015
-  test = "low_fare"
+  test = "high_interconnect"
 
   # # 1: Parse the NTS trips by mode to get total for rail over whole sample
   # parse_mode_distance()
