@@ -2,10 +2,12 @@ import pandas as pd
 
 from shared import Region, Peak, Mode
 from tdm import TripModel, TripModelSplit
+from rail import RailParams, AVERAGE_RAIL_SPEED_MPH_BASE, AVERAGE_INTERCHANGES_BASE, AVERAGE_COST_PER_MILE_BASE
 
 
 CALIBRATION_PATH = "calibration_data"
 RESULTS_PATH = "results"
+PARAMS_PATH = "params"
 
 SAMPLE_START = 2006
 SAMPLE_END = 2014
@@ -21,6 +23,38 @@ NTS_TOTAL = 'NTS Total'
 MODEL_TOTAL = 'Model Total'
 ABSOLUTE_DIFF = 'Absolute Difference'
 PERCENTAGE_DIFF = 'Percentage Difference'
+
+class RailParamsCalibration:
+  speed: pd.DataFrame
+  interchange: pd.DataFrame
+  cost: pd.DataFrame
+  params: RailParams
+
+  def __init__(self):
+    self.speed = RailParamsCalibration.read_param("speed")
+    self.interchange = RailParamsCalibration.read_param("interchange")
+    self.cost = RailParamsCalibration.read_param("cost")
+
+    self.params = RailParams(RailParamsCalibration.get_latest(self.speed), RailParamsCalibration.get_latest(self.interchange), RailParamsCalibration.get_latest(self.cost))
+    print(self.params)
+
+  def create_params() -> None:
+    pd.DataFrame.from_dict({0: AVERAGE_RAIL_SPEED_MPH_BASE}, orient='index').to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/speed_params.csv")
+    pd.DataFrame.from_dict({0: AVERAGE_INTERCHANGES_BASE}, orient='index').to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/interchange_params.csv")
+    pd.DataFrame.from_dict({0: AVERAGE_COST_PER_MILE_BASE}, orient='index').to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/cost_params.csv")
+
+  def get_latest(df: pd.DataFrame) -> dict:
+    latest = df.iloc[-1].to_dict()
+    latest.pop('Index')
+    return {int(key): value for key, value in latest.items()}
+
+  def read_param(param: str) -> pd.DataFrame:
+    return pd.read_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/{param}_params.csv")
+
+  def save_params(params: RailParams) -> None:
+    params_dict = {"Average Rail Speed (mph)": params.speed, "Average Interchanges": params.interchange, "Average Cost Per Mile": params.cost}
+    params_df = pd.DataFrame.from_dict(params_dict, orient='index')
+    params_df.to_csv(f"")
 
 def parse_mode_distance() -> pd.DataFrame:
   # Read trip-end data from input csv
@@ -127,14 +161,14 @@ def get_total_trips_nts_bands(ntm_total_trips: dict[int, int]):
 
   return ntm_total_trips_nts_bands
 
-def get_total_trips_df(source: str, test: str, region: Region, year: int, mode: Mode, peak: Peak) -> pd.DataFrame:
+def get_total_trips_df(source: str, test: str, region: Region, year: int, mode: Mode, peak: Peak, params: RailParams  = RailParams()) -> pd.DataFrame:
   """Generate total yearly trips with model, create dataframe to compare with NTS"""
 
   # Get NTS total yearly trips by rail for each NTS distance band in 2015
   nts_total_trips = get_nts_total_trips()
 
   # Generate average daily trips by rail for each NTM distance band in 2015 using model
-  trip_model = TripModel(source, region, year, mode)
+  trip_model = TripModel(source, region, year, mode, params)
   ntm_total_trips = trip_model.get_total_trips_I_L(peak)
 
   # Convert to NTS distance bands
@@ -197,17 +231,19 @@ def main():
   source = "gb_rail_2015"
   region = "GB"
   year = 2015
-  test = "high_interconnect"
+  test = "params_test"
 
   # # 1: Parse the NTS trips by mode to get total for rail over whole sample
   # parse_mode_distance()
 
-  # 2: Get dataframe with total trips from model
-  get_total_trips_df(source, test, region, year, "Rail", "Interpeak")
-  # get_total_yearly_trips_df(source, region, year, "Rail")
+  rail_params_calibration = RailParamsCalibration()
 
-  # 3: Calculate difference between NTS and model trips
-  get_trip_difference(test)
+  # # 2: Get dataframe with total trips from model
+  # get_total_trips_df(source, test, region, year, "Rail", "Interpeak")
+  # # get_total_yearly_trips_df(source, region, year, "Rail")
+
+  # # 3: Calculate difference between NTS and model trips
+  # get_trip_difference(test)
 
 if __name__ == "__main__":
   main()

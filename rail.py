@@ -83,6 +83,9 @@ class RailParams:
     self.interchange = interchange
     self.cost = cost
 
+  def __repr__(self):
+    return f"Speed: {self.speed}\nInterchange: {self.interchange}\nCost: {self.cost}"
+
 class Rail:
   access_egress: dict[Type, dict[str, int]]
   wait_peak: dict[Type, dict[str, int]]
