@@ -1,4 +1,5 @@
 import pandas as pd
+from typing import Literal
 
 from shared import Region, Peak, Mode
 from tdm import TripModel, TripModelSplit
@@ -8,6 +9,8 @@ from rail import RailParams, AVERAGE_RAIL_SPEED_MPH_BASE, AVERAGE_INTERCHANGES_B
 CALIBRATION_PATH = "calibration_data"
 RESULTS_PATH = "results"
 PARAMS_PATH = "params"
+
+Param = Literal["speed", "interchange", "cost"]
 
 SAMPLE_START = 2006
 SAMPLE_END = 2014
@@ -45,16 +48,27 @@ class RailParamsCalibration:
 
   def get_latest(df: pd.DataFrame) -> dict:
     latest = df.iloc[-1].to_dict()
-    latest.pop('Index')
     return {int(key): value for key, value in latest.items()}
 
-  def read_param(param: str) -> pd.DataFrame:
-    return pd.read_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/{param}_params.csv")
+  def read_param(param: Param) -> pd.DataFrame:
+    return pd.read_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/{param}_params.csv", index_col='Index')
 
-  def save_params(params: RailParams) -> None:
-    params_dict = {"Average Rail Speed (mph)": params.speed, "Average Interchanges": params.interchange, "Average Cost Per Mile": params.cost}
-    params_df = pd.DataFrame.from_dict(params_dict, orient='index')
-    params_df.to_csv(f"")
+  def save_param(self, param: Param, new_values: dict[int, int | float]) -> None:
+    print(f"Saving new {param}: {new_values}...")
+    new_values_str_key = {str(key): value for key, value in new_values.items()}
+
+    if (param == "speed"):
+      self.params.speed = new_values
+      self.speed.loc[len(self.speed)] = new_values_str_key
+      self.speed.to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/speed_params.csv")
+    if (param == "interchange"):
+      self.params.interchange = new_values
+      self.interchange.loc[len(self.interchange)] = new_values_str_key
+      self.interchange.to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/interchange_params.csv")
+    if (param == "cost"):
+      self.params.cost = new_values
+      self.cost.loc[len(self.cost)] = new_values_str_key
+      self.cost.to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/cost_params.csv")
 
 def parse_mode_distance() -> pd.DataFrame:
   # Read trip-end data from input csv
