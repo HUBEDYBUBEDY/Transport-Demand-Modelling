@@ -103,6 +103,8 @@ class Rail:
     self.set_params(params)
 
   def set_params(self, params: RailParams) -> None:
+    print("Setting params to:")
+    print(params)
     self.average_rail_speed_mph = params.speed if params.speed != None else AVERAGE_RAIL_SPEED_MPH_BASE
     self.average_interchanges = params.interchange if params.interchange != None else AVERAGE_INTERCHANGES_BASE
     self.average_cost_per_mile = params.cost if params.cost != None else AVERAGE_COST_PER_MILE_BASE

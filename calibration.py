@@ -121,7 +121,7 @@ class RailParamsCalibration:
 
       # Run simulation and determine accuracy
       print(f"===== Simulation {len(self.log)} of {simulation}/{N}: =====")
-      print(self.params)
+      trip_model.rail.set_params(self.params)
       get_total_trips_df(trip_model, test, "Interpeak")
       get_trip_difference(test)
       abs_diff, new_diff = get_trip_average_difference(test)

@@ -119,7 +119,7 @@ class TripModel:
 
     length = len(self.zone_list)*len(DISTANCE_BANDS)
     count = 0
-    increment = round(length / 100)
+    increment = round(length / 10)
     next_print = increment
 
     print(f"===== Calculating Trip Productions for {len(self.zone_list)} zones at {len(DISTANCE_BANDS)} distance bands: =====")
@@ -176,7 +176,7 @@ class TripModel:
 
     length = len(self.zone_list)**2
     count = 0
-    increment = round(length / 100)
+    increment = round(length / 10)
     next_print = increment
 
     print(f"===== Calculating Trip Model for {len(self.zone_list)} zones: =====")
