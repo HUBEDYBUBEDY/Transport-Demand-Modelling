@@ -1,5 +1,8 @@
 import pandas as pd
 from typing import Literal
+from random import randint, sample, gauss, uniform
+from copy import deepcopy
+from math import exp, log
 
 from shared import Region, Peak, Mode
 from tdm import TripModel, TripModelSplit
@@ -28,10 +31,12 @@ ABSOLUTE_DIFF = 'Absolute Difference'
 PERCENTAGE_DIFF = 'Percentage Difference'
 
 class RailParamsCalibration:
+
   speed: pd.DataFrame
   interchange: pd.DataFrame
   cost: pd.DataFrame
   params: RailParams
+  log: pd.DataFrame
 
   def __init__(self):
     self.speed = RailParamsCalibration.read_param("speed")
@@ -39,7 +44,8 @@ class RailParamsCalibration:
     self.cost = RailParamsCalibration.read_param("cost")
 
     self.params = RailParams(RailParamsCalibration.get_latest(self.speed), RailParamsCalibration.get_latest(self.interchange), RailParamsCalibration.get_latest(self.cost))
-    print(self.params)
+
+    self.log = pd.read_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/log.csv", index_col='Index')
 
   def create_params() -> None:
     pd.DataFrame.from_dict({0: AVERAGE_RAIL_SPEED_MPH_BASE}, orient='index').to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/speed_params.csv")
@@ -49,26 +55,97 @@ class RailParamsCalibration:
   def get_latest(df: pd.DataFrame) -> dict:
     latest = df.iloc[-1].to_dict()
     return {int(key): value for key, value in latest.items()}
+  
+  def get_latest_log(df: pd.DataFrame) -> dict:
+    latest = df.iloc[-1].to_dict()
+    return {key: value for key, value in latest.items()}
 
   def read_param(param: Param) -> pd.DataFrame:
     return pd.read_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/{param}_params.csv", index_col='Index')
 
-  def save_param(self, param: Param, new_values: dict[int, int | float]) -> None:
-    print(f"Saving new {param}: {new_values}...")
-    new_values_str_key = {str(key): value for key, value in new_values.items()}
-
+  def save_param(self, param: Param) -> None:
     if (param == "speed"):
-      self.params.speed = new_values
-      self.speed.loc[len(self.speed)] = new_values_str_key
+      new_values = self.params.speed
+      print(f"Saving new speed: {new_values}")
+      self.speed.loc[len(self.speed)] = {str(key): value for key, value in new_values.items()}
       self.speed.to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/speed_params.csv")
     if (param == "interchange"):
-      self.params.interchange = new_values
-      self.interchange.loc[len(self.interchange)] = new_values_str_key
+      new_values = self.params.interchange
+      print(f"Saving new interchange: {new_values}")
+      self.interchange.loc[len(self.interchange)] = {str(key): value for key, value in new_values.items()}
       self.interchange.to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/interchange_params.csv")
     if (param == "cost"):
-      self.params.cost = new_values
-      self.cost.loc[len(self.cost)] = new_values_str_key
+      new_values = self.params.cost
+      print(f"Saving new cost: {new_values}")
+      self.cost.loc[len(self.cost)] = {str(key): value for key, value in new_values.items()}
       self.cost.to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/cost_params.csv")
+
+  def save_log(self, diff: float) -> None:
+    self.log.loc[len(self.log)] = {"speed": len(self.speed)-1, "interchange": len(self.interchange)-1, "cost": len(self.cost)-1, "difference": round(diff, 1)}
+    self.log.to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/log.csv")
+
+  def simulated_annealing(self, target_diff: float, N: int, source: str, region: Region, year: int) -> None:
+    """Start simulated annealing for given accuracy and number of iterations"""
+
+    BANDS_ADJUST = 6    # Number of distance band values to adjust per iteration
+    # MAX_ADJUST = 0.01   # Maximum % adjustment accepted
+    # MIN_PROB = 0.1      # Probability of accepting maximum % adjustment
+
+    old_diff = RailParamsCalibration.get_latest_log(self.log)['difference']
+    simulation = 0
+    trip_model = TripModel(source, region, year, "Rail", self.params)
+
+    while(abs(old_diff) > target_diff and simulation < N):
+      simulation += 1
+      test = f"simulated_annealing/{len(self.log)}"
+
+      # Select random parameter and given number of distance band values in set to adjust
+      param_select = randint(1,3)
+      if(param_select == 1):    param: Param = "speed"
+      elif(param_select == 2):  param: Param = "interchange"
+      elif(param_select == 3):  param: Param = "cost"
+      distance_bands = sample(range(1,14), BANDS_ADJUST)
+
+      # Adjust distance band values by random walks
+      old_params = deepcopy(self.params)
+      for i in range(0, BANDS_ADJUST):
+        if (param == "speed"):
+          adjust = gauss(0, 2.5)
+          self.params.speed[distance_bands[i]] = abs(self.params.speed[distance_bands[i]] + adjust)
+        elif (param == "interchange"):
+          adjust = gauss(0, 0.1)
+          self.params.interchange[distance_bands[i]] = abs(self.params.interchange[distance_bands[i]] + adjust)
+        elif (param == "cost"):
+          adjust = gauss(0, 2.5)
+          self.params.cost[distance_bands[i]] = abs(self.params.cost[distance_bands[i]] + adjust)
+
+      # Run simulation and determine accuracy
+      print(f"===== Simulation {len(self.log)} of {simulation}/{N}: =====")
+      print(self.params)
+      get_total_trips_df(trip_model, test, "Interpeak")
+      get_trip_difference(test)
+      abs_diff, new_diff = get_trip_average_difference(test)
+      print(f"===== Simulation {len(self.log)} complete with {new_diff}% average difference =====")
+
+      # # Probability of exploring non-improved value
+      # p = exp((abs(new_diff) / abs(old_diff)))
+      # print(p)
+
+      if(abs(new_diff) < abs(old_diff)):
+        # If accuracy improved, save new parameters
+        print(f"Accuracy improved ({new_diff} < {old_diff})")
+        self.save_param(param)
+        self.save_log(new_diff)
+      # elif(p > uniform(0, 1)):
+      #   # If accuracy not improved, check for random explore
+      #   print(f"Accuracy not improved ({new_diff} < {old_diff}), exploring with (p = {p})")
+      #   self.save_param(param)
+      #   self.save_log(new_diff)
+      else:
+        # Otherwise, restore old parameters
+        print(f"Accuracy not improved, restoring old parameters...")
+        self.params = deepcopy(old_params)
+
 
 def parse_mode_distance() -> pd.DataFrame:
   # Read trip-end data from input csv
@@ -175,14 +252,13 @@ def get_total_trips_nts_bands(ntm_total_trips: dict[int, int]):
 
   return ntm_total_trips_nts_bands
 
-def get_total_trips_df(source: str, test: str, region: Region, year: int, mode: Mode, peak: Peak, params: RailParams  = RailParams()) -> pd.DataFrame:
+def get_total_trips_df(trip_model: TripModel, test: str, peak: Peak) -> pd.DataFrame:
   """Generate total yearly trips with model, create dataframe to compare with NTS"""
 
   # Get NTS total yearly trips by rail for each NTS distance band in 2015
   nts_total_trips = get_nts_total_trips()
 
   # Generate average daily trips by rail for each NTM distance band in 2015 using model
-  trip_model = TripModel(source, region, year, mode, params)
   ntm_total_trips = trip_model.get_total_trips_I_L(peak)
 
   # Convert to NTS distance bands
@@ -194,10 +270,11 @@ def get_total_trips_df(source: str, test: str, region: Region, year: int, mode: 
 
   calibration_df = pd.DataFrame.from_dict({NTS_TOTAL: nts_total_trips, MODEL_TOTAL: ntm_total_trips_nts_bands}, orient='index')
 
-  calibration_df.to_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/{test}_calibration.csv")
+  calibration_df.to_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/{test}.csv")
 
   return calibration_df
 
+# Not used
 def get_total_yearly_trips_df(source: str, test: str, region: Region, year: int, mode: Mode) -> pd.DataFrame:
   # Get NTS total yearly trips by rail for each NTS distance band in 2015
   nts_total_trips = get_nts_total_trips()
@@ -211,7 +288,7 @@ def get_total_yearly_trips_df(source: str, test: str, region: Region, year: int,
 
   calibration_df = pd.DataFrame.from_dict({NTS_TOTAL: nts_total_trips, MODEL_TOTAL: ntm_total_trips_nts_bands}, orient='index')
 
-  calibration_df.to_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/{test}_calibration.csv")
+  calibration_df.to_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/{test}.csv")
 
   return calibration_df
 
@@ -219,7 +296,7 @@ def get_trip_difference(test: str) -> pd.DataFrame:
   """Get the trip differences for a given test, add to existing dataframe"""
 
   # Read in the existing dataframe
-  calibration_df = pd.read_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/{test}_calibration.csv", index_col=0)
+  calibration_df = pd.read_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/{test}.csv", index_col=0)
   calibration_dict = calibration_df.to_dict(orient='index')
 
   nts_totals = calibration_dict[NTS_TOTAL]
@@ -237,27 +314,49 @@ def get_trip_difference(test: str) -> pd.DataFrame:
   calibration_dict[PERCENTAGE_DIFF] = percentage_diffs
 
   calibration_df = pd.DataFrame.from_dict(calibration_dict, orient='index')
-  calibration_df.to_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/{test}_calibration.csv")
+  calibration_df.to_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/{test}.csv")
 
   print(calibration_df)
+
+def get_trip_average_difference(test: str) -> tuple[int, float]:
+  # Read in the existing dataframe
+  calibration_df = pd.read_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/{test}.csv", index_col=0)
+  calibration_dict = calibration_df.to_dict(orient='index')
+
+  average_absolute_diff = 0
+  average_percentage_diff = 0
+
+  for nts_band in NTS_BANDS:
+    if nts_band != 'All':
+      average_absolute_diff += calibration_dict[ABSOLUTE_DIFF][nts_band]
+      average_percentage_diff += calibration_dict[PERCENTAGE_DIFF][nts_band]
+
+  # Divide by number of NTS distance bands
+  NUM_NTS_BANDS = 8
+  average_absolute_diff /= NUM_NTS_BANDS
+  average_percentage_diff /= NUM_NTS_BANDS
+
+  return (average_absolute_diff, average_percentage_diff)
 
 def main():
   source = "gb_rail_2015"
   region = "GB"
   year = 2015
-  test = "params_test"
+  test = "gb_rail_2015_calibration"
 
   # # 1: Parse the NTS trips by mode to get total for rail over whole sample
   # parse_mode_distance()
 
   rail_params_calibration = RailParamsCalibration()
+  rail_params_calibration.simulated_annealing(5, 1, source, region, year)
 
   # # 2: Get dataframe with total trips from model
-  # get_total_trips_df(source, test, region, year, "Rail", "Interpeak")
-  # # get_total_yearly_trips_df(source, region, year, "Rail")
+  # get_total_trips_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak")
 
   # # 3: Calculate difference between NTS and model trips
   # get_trip_difference(test)
+  # abs_diff, diff = get_trip_average_difference(test)
+  # rail_params_calibration.save_log(diff)
 
 if __name__ == "__main__":
   main()

@@ -15,11 +15,11 @@ class TripModel:
   sensitivity: Sensitivity
   size: SizeReader
 
-  def __init__(self, test: str, region: Region, year: int, mode: Mode, rail_params: RailParams = RailParams()):
-    print(f"===== Initialising Trip Model for {test} in {region}: =====")
+  def __init__(self, source: str, region: Region, year: int, mode: Mode, rail_params: RailParams = RailParams()):
+    print(f"===== Initialising Trip Model for {source} in {region}: =====")
     start = time.process_time()
 
-    self.zone_list: list[Zone] = get_zone_list(region, test)
+    self.zone_list: list[Zone] = get_zone_list(region, source)
 
     self.rail: Rail = Rail(rail_params)
     self.distance: Distance = Distance(region, self.zone_list)
