@@ -2,19 +2,19 @@ from shared import METRES_TO_MILES, VOT_COMMUTING, VOT_BUSINESS, VOT_OTHER, Peak
 
 # NO AVAILABLE DATA, use best estimates based on online sources for each distance band
 AVERAGE_RAIL_SPEED_MPH_BASE = {
-  1: 20,
-  2: 22,
-  3: 25,
-  4: 30,
-  5: 40,
-  6: 50,
+  1: 60,
+  2: 60,
+  3: 60,
+  4: 60,
+  5: 60,
+  6: 60,
   7: 60,
-  8: 55,
-  9: 55,
-  10: 50,
-  11: 50,
-  12: 50,
-  13: 50
+  8: 60,
+  9: 60,
+  10: 60,
+  11: 60,
+  12: 60,
+  13: 60
 }
 
 # NO AVAILABLE DATA, use best estimate based on given table
@@ -36,19 +36,19 @@ AVERAGE_INTERCHANGES_BASE = {
 
 # Cost per mile in pence, NO AVAILABLE DATA, use average based on survey data
 AVERAGE_COST_PER_MILE_BASE = {
-  1: 100,
-  2: 90,
-  3: 80,
-  4: 70,
-  5: 50,
-  6: 50,
-  7: 50,
+  1: 55,
+  2: 55,
+  3: 55,
+  4: 55,
+  5: 55,
+  6: 55,
+  7: 55,
   8: 55,
   9: 55,
-  10: 60,
-  11: 60,
-  12: 60,
-  13: 60
+  10: 55,
+  11: 55,
+  12: 55,
+  13: 55
 }
 
 # Using National Transport Survey trip purposes for surface rail, 2015 (NTS0409)
