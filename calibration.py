@@ -55,7 +55,7 @@ class RailParamsCalibration:
   def get_latest(df: pd.DataFrame) -> dict:
     latest = df.iloc[-1].to_dict()
     return {int(key): value for key, value in latest.items()}
-  
+
   def get_latest_log(df: pd.DataFrame) -> dict:
     latest = df.iloc[-1].to_dict()
     return {key: value for key, value in latest.items()}
@@ -81,7 +81,7 @@ class RailParamsCalibration:
       self.cost.to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/cost_params.csv")
 
   def save_log(self, diff: float) -> None:
-    self.log.loc[len(self.log)] = {"speed": len(self.speed)-1, "interchange": len(self.interchange)-1, "cost": len(self.cost)-1, "difference": round(diff, 1)}
+    self.log.loc[len(self.log)] = {"speed": len(self.speed)-1, "interchange": len(self.interchange)-1, "cost": len(self.cost)-1, "difference": round(diff, 5)}
     self.log.to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/log.csv")
 
   def simulated_annealing(self, target_diff: float, N: int, source: str, region: Region, year: int) -> None:
@@ -136,14 +136,15 @@ class RailParamsCalibration:
         print(f"Accuracy improved ({new_diff} < {old_diff})")
         self.save_param(param)
         self.save_log(new_diff)
+        old_diff = new_diff
       # elif(p > uniform(0, 1)):
       #   # If accuracy not improved, check for random explore
-      #   print(f"Accuracy not improved ({new_diff} < {old_diff}), exploring with (p = {p})")
+      #   print(f"Accuracy not improved ({new_diff} > {old_diff}), exploring with (p = {p})")
       #   self.save_param(param)
       #   self.save_log(new_diff)
       else:
         # Otherwise, restore old parameters
-        print(f"Accuracy not improved, restoring old parameters...")
+        print(f"Accuracy not improved ({new_diff} > {old_diff}), restoring old parameters...")
         self.params = deepcopy(old_params)
 
 
@@ -328,8 +329,8 @@ def get_trip_average_difference(test: str) -> tuple[int, float]:
 
   for nts_band in NTS_BANDS:
     if nts_band != 'All':
-      average_absolute_diff += calibration_dict[ABSOLUTE_DIFF][nts_band]
-      average_percentage_diff += calibration_dict[PERCENTAGE_DIFF][nts_band]
+      average_absolute_diff += abs(calibration_dict[ABSOLUTE_DIFF][nts_band])
+      average_percentage_diff += abs(calibration_dict[PERCENTAGE_DIFF][nts_band])
 
   # Divide by number of NTS distance bands
   NUM_NTS_BANDS = 8
@@ -348,7 +349,7 @@ def main():
   # parse_mode_distance()
 
   rail_params_calibration = RailParamsCalibration()
-  rail_params_calibration.simulated_annealing(5, 1, source, region, year)
+  rail_params_calibration.simulated_annealing(5, 10, source, region, year)
 
   # # 2: Get dataframe with total trips from model
   # get_total_trips_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak")

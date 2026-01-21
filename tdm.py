@@ -136,7 +136,7 @@ class TripModel:
         count += 1
         if (count == next_print):
           end = time.process_time()
-          print(f"{round(count/increment)}% = {count}/{length} completed in {end-start}s")
+          print(f"{round(count/increment)*10}% = {count}/{length} completed in {end-start}s")
           next_print += increment
 
       trips_I_L[distance_band] = round(total_trips_l)
