@@ -349,7 +349,7 @@ def main():
   # parse_mode_distance()
 
   rail_params_calibration = RailParamsCalibration()
-  rail_params_calibration.simulated_annealing(5, 10, source, region, year)
+  rail_params_calibration.simulated_annealing(5, 30, source, region, year)
 
   # # 2: Get dataframe with total trips from model
   # get_total_trips_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak")
