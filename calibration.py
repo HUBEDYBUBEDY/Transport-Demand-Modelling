@@ -368,7 +368,7 @@ def main():
   rail_params_calibration = RailParamsCalibration()
   # print(rail_params_calibration.get_best_diff())
   # print(rail_params_calibration.get_best_abs_diff())
-  rail_params_calibration.simulated_annealing(1, source, region, year)
+  rail_params_calibration.simulated_annealing(50, source, region, year)
 
   # get_trip_difference("simulated_annealing/33")
   # abs_diff, diff = get_trip_average_difference("simulated_annealing/33")
