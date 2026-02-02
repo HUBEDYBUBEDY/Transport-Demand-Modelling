@@ -101,10 +101,9 @@ class RailParamsCalibration:
     BANDS_ADJUST = 6      # Number of distance band values to adjust per iteration
     ALPHA = 0.99
 
-    T = 85000
+    T = 0.22
     simulation = 1
     prev_diff = self.get_best_diff()
-    prev_abs_diff = self.get_best_abs_diff()
     trip_model = TripModel(source, region, year, "Rail", self.params)
 
     while(simulation <= N):
@@ -139,27 +138,23 @@ class RailParamsCalibration:
       print(f"===== Simulation {len(self.log)} complete with {new_diff}% average difference =====")
 
       # Probability of exploring non-improved value in random walk
-      # prev_abs_diff = 156446991.375
-      # new_abs_diff = 156641262.625
-      p = exp(-(abs(new_abs_diff) - abs(prev_abs_diff)) / T)
-      # print(p)
-
       # prev_diff = 431.1125
       # new_diff = 430.65
-      if(abs(new_abs_diff) < abs(prev_abs_diff)):
+      p = exp(-(abs(abs(new_diff) - abs(prev_diff))) / T)
+      # print(p)
+
+      if(abs(new_diff) < abs(prev_diff)):
         # If accuracy improved, save new parameters
         print(f"Accuracy improved ({new_diff} < {prev_diff})")
         self.save_param(param)
         self.save_log(new_diff, new_abs_diff, 'improved')
         prev_diff = new_diff
-        prev_abs_diff = new_abs_diff
       elif(p > uniform(0, 1)):
         # If accuracy not improved, check for random walk
         print(f"Accuracy not improved ({new_diff} > {prev_diff}), exploring with (p = {p}) in random walk")
         self.save_param(param)
         self.save_log(new_diff, new_abs_diff, 'explore')
         prev_diff = new_diff
-        prev_abs_diff = new_abs_diff
       else:
         # Otherwise, restore old parameters
         print(f"Accuracy not improved ({new_diff} > {prev_diff}), restoring old parameters...")
