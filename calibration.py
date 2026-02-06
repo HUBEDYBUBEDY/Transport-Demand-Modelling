@@ -63,8 +63,7 @@ class RailParamsCalibration:
     return {key: value for key, value in best_log.items()}
 
   def get_latest_log(self) -> dict:
-    best_index = self.log.idxmin(numeric_only=True)['diff']
-    best_log = self.log.iloc[best_index].to_dict()
+    best_log = self.log.iloc[len(self.log)-1].to_dict()
     return {key: value for key, value in best_log.items()}
 
   def get_best_diff(self) -> float:
