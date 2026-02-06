@@ -3,6 +3,7 @@ from typing import Literal
 from random import randint, sample, gauss, uniform
 from copy import deepcopy
 from math import exp, log
+from argparse import ArgumentParser
 
 from shared import Region, Peak, Mode
 from tdm import TripModel, TripModelSplit
@@ -37,7 +38,7 @@ class RailParamsCalibration:
   cost: pd.DataFrame
   params: RailParams
   log: pd.DataFrame
-  best_log: dict
+  inital_log: dict
 
   def __init__(self):
     self.speed = RailParamsCalibration.read_param("speed")
@@ -45,12 +46,6 @@ class RailParamsCalibration:
     self.cost = RailParamsCalibration.read_param("cost")
 
     self.log = pd.read_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/log.csv", index_col='Index')
-    self.best_log = self.get_best_log()
-    print("===== Initialising Calibration: =====")
-    print(self.best_log)
-
-    self.params = RailParams(RailParamsCalibration.get_param_from_index(self.speed, self.best_log['speed']), RailParamsCalibration.get_param_from_index(self.interchange, self.best_log['interchange']), RailParamsCalibration.get_param_from_index(self.cost, self.best_log['cost']))
-    # print(self.params)
 
   def create_params() -> None:
     pd.DataFrame.from_dict({0: AVERAGE_RAIL_SPEED_MPH_BASE}, orient='index').to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/speed_params.csv")
@@ -63,6 +58,11 @@ class RailParamsCalibration:
     return {int(key): value for key, value in param.items()}
 
   def get_best_log(self) -> dict:
+    best_index = self.log.idxmin(numeric_only=True)['diff']
+    best_log = self.log.iloc[best_index].to_dict()
+    return {key: value for key, value in best_log.items()}
+
+  def get_latest_log(self) -> dict:
     best_index = self.log.idxmin(numeric_only=True)['diff']
     best_log = self.log.iloc[best_index].to_dict()
     return {key: value for key, value in best_log.items()}
@@ -101,17 +101,34 @@ class RailParamsCalibration:
 
     self.log.to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/log.csv")
 
-  def simulated_annealing(self, N: int, source: str, region: Region, year: int) -> None:
+  def simulated_annealing(self, N: int = 0, resume: bool = False) -> None:
     """Start simulated annealing for given accuracy and number of iterations"""
+
+    print("===== Initialising Simulated Annealing: =====")
 
     BANDS_ADJUST = 6      # Number of distance band values to adjust per iteration
     ALPHA = 0.99
 
-    T = 0.22
-    START = len(self.log)
-    END = len(self.log) + N - 1
+    if (resume == False):
+      # Initialise from best current parameters
+      self.inital_log = self.get_best_log()
+      T = 0.22
+      START = len(self.log)
+      END = len(self.log) + N - 1
+    else:
+      # Initialise from latest parameters, restore temperature, start, end, N values
+      self.inital_log = self.get_latest_log()
+      T = self.inital_log['temp']
+      START = self.inital_log['start']
+      END = self.inital_log['end']
+      N = END - START + 1
+
+    print(self.inital_log)
+    self.params = RailParams(RailParamsCalibration.get_param_from_index(self.speed, self.inital_log['speed']), RailParamsCalibration.get_param_from_index(self.interchange, self.inital_log['interchange']), RailParamsCalibration.get_param_from_index(self.cost, self.inital_log['cost']))
+    print(self.params)
+
     prev_diff = self.get_best_diff()
-    trip_model = TripModel(source, region, year, "Rail", self.params)
+    trip_model = TripModel("gb_rail_2015", "GB", 2015, "Rail", self.params)
 
     while(len(self.log) <= END):
       test = f"simulated_annealing/{len(self.log)}"
@@ -136,7 +153,7 @@ class RailParamsCalibration:
           adjust = gauss(0, 2.5)
           self.params.cost[distance_bands[i]] = abs(self.params.cost[distance_bands[i]] + adjust)
 
-      # # Run simulation and determine accuracy
+      # Run simulation and determine accuracy
       print(f"===== Simulation {len(self.log)-START+1}/{N}: =====")
       trip_model.rail.set_params(self.params)
       get_total_trips_df(trip_model, test, "Interpeak")
@@ -361,15 +378,42 @@ def get_trip_average_difference(test: str) -> tuple[int, float]:
 
   return (average_absolute_diff, average_percentage_diff)
 
+def get_parser() -> ArgumentParser:
+  parser = ArgumentParser(
+    prog="Calibrate",
+    description="Run simulated annealing for a specified number of iterations, using the best existing parameter set"
+  )
+
+  parser.add_argument(
+    "-N",
+    default=0,
+    type=int,
+    help="Number of iterations"
+  )
+  parser.add_argument(
+    "-r",
+    action="store_true",
+    help="Will resume current simulated annealing run if set (ignores N)"
+  )
+
+  return parser
+
+
 def main():
   source = "gb_rail_2015"
   region = "GB"
   year = 2015
   test = "gb_rail_2015_calibration"
 
-  # Run simulated annealing for specified number of simulations
-  rail_params_calibration = RailParamsCalibration()
-  rail_params_calibration.simulated_annealing(10, source, region, year)
+  parser = get_parser()
+
+  # Use command line spec, otherwise run main code
+  args = parser.parse_args()
+  if args.N != 0 or args.r == True:
+    # Run simulated annealing for specified number of simulations
+    rail_params_calibration = RailParamsCalibration()
+    rail_params_calibration.simulated_annealing(args.N, args.r)
+    return
 
   # get_trip_difference("simulated_annealing/33")
   # abs_diff, diff = get_trip_average_difference("simulated_annealing/33")
