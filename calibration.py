@@ -360,14 +360,21 @@ def main():
   year = 2015
   test = "gb_rail_2015_calibration"
 
-  rail_params_calibration = RailParamsCalibration()
-  # print(rail_params_calibration.get_best_diff())
-  # print(rail_params_calibration.get_best_abs_diff())
-  rail_params_calibration.simulated_annealing(100, source, region, year)
+  # Run simulated annealing for specified number of simulations
+  # rail_params_calibration = RailParamsCalibration()
+  # rail_params_calibration.simulated_annealing(100, source, region, year)
 
   # get_trip_difference("simulated_annealing/33")
   # abs_diff, diff = get_trip_average_difference("simulated_annealing/33")
   # rail_params_calibration.save_log(diff, abs_diff, "improved")
+
+  # Test manual set of params
+  manual_params = RailParams(speed={1: 35, 2: 40, 3: 80, 4: 30, 5: 80, 6: 40, 7: 80, 8: 70, 9: 40, 10: 80, 11: 70, 12: 90, 13: 80},interchange={1: 0.612257812783177, 2: 0.7204551803749196, 3: 1.042909878477984, 4: 0.8546672867963095, 5: 0.2303181822329196, 6: 1.1573293942178773, 7: 1.0354359985999513, 8: 0.7428163973992317, 9: 2.2817498475722764, 10: 2.0718478503946907, 11: 2.3831507150171016, 12: 2.5526211272616552, 13: 3.5653135558669797},cost={1: 80, 2: 80, 3: 30, 4: 30, 5: 40, 6: 40, 7: 45, 8: 20, 9: 35, 10: 30, 11: 15, 12: 20, 13: 5})
+  trip_model = TripModel(source, region, year, "Rail", manual_params)
+  get_total_trips_df(trip_model, "manual_test", "Interpeak")
+  get_trip_difference("manual_test")
+  abs_diff, diff = get_trip_average_difference("manual_test")
+  print(f"Average diff: {diff}, Absolute: {abs_diff}")
 
   # # 1: Parse the NTS trips by mode to get total for rail over whole sample
   # parse_mode_distance()
