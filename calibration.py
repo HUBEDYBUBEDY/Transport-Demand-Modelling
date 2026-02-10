@@ -117,7 +117,7 @@ class RailParamsCalibration:
     else:
       # Initialise from latest parameters, restore temperature, start, end, N values
       self.inital_log = self.get_latest_log()
-      T = self.inital_log['temp']
+      T = self.inital_log['temp'] * ALPHA
       START = self.inital_log['start']
       END = self.inital_log['end']
       N = END - START + 1
