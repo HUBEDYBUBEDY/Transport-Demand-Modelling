@@ -1,0 +1,66 @@
+python: can't open file '/home/g90130tc/git/tdm-tc/calibration': [Errno 2] No such file or directory
+===== Initialising Simulated Annealing: =====
+{'speed': 44, 'interchange': 54, 'cost': 55, 'diff': 408.2375, 'abs_diff': 166533173.25, 'accept': 'manual', 'temp': -1.0, 'start': 0, 'end': 0}
+Speed: {1: 35.0, 2: 40.0, 3: 80.0, 4: 30.0, 5: 80.0, 6: 40.0, 7: 80.0, 8: 70.0, 9: 40.0, 10: 80.0, 11: 70.0, 12: 90.0, 13: 80.0}
+Interchange: {1: 0.612257812783177, 2: 0.7204551803749196, 3: 1.042909878477984, 4: 0.8546672867963095, 5: 0.2303181822329196, 6: 1.1573293942178773, 7: 1.0354359985999513, 8: 0.7428163973992317, 9: 2.2817498475722764, 10: 2.0718478503946907, 11: 2.3831507150171016, 12: 2.5526211272616552, 13: 3.56531355586698}
+Cost: {1: 80.0, 2: 80.0, 3: 30.0, 4: 30.0, 5: 40.0, 6: 40.0, 7: 45.0, 8: 20.0, 9: 35.0, 10: 30.0, 11: 15.0, 12: 20.0, 13: 5.0}
+===== Initialising Trip Model for gb_rail_2015 in GB: =====
+Reading csv table from model_data/rail/access_egress_times.csv...
+Completed in: 0.0009630230000000073s
+Converting to hash table...
+Completed in: 0.000555035000000037s
+Reading csv table from model_data/rail/wait_times_peak.csv...
+Completed in: 0.0008460120000000071s
+Converting to hash table...
+Completed in: 0.0006457239999999587s
+Reading csv table from model_data/rail/wait_times_interpeak.csv...
+Completed in: 0.0007973460000000321s
+Converting to hash table...
+Completed in: 0.0005832239999999933s
+Setting params to:
+Speed: {1: 35.0, 2: 40.0, 3: 80.0, 4: 30.0, 5: 80.0, 6: 40.0, 7: 80.0, 8: 70.0, 9: 40.0, 10: 80.0, 11: 70.0, 12: 90.0, 13: 80.0}
+Interchange: {1: 0.612257812783177, 2: 0.7204551803749196, 3: 1.042909878477984, 4: 0.8546672867963095, 5: 0.2303181822329196, 6: 1.1573293942178773, 7: 1.0354359985999513, 8: 0.7428163973992317, 9: 2.2817498475722764, 10: 2.0718478503946907, 11: 2.3831507150171016, 12: 2.5526211272616552, 13: 3.56531355586698}
+Cost: {1: 80.0, 2: 80.0, 3: 30.0, 4: 30.0, 5: 40.0, 6: 40.0, 7: 45.0, 8: 20.0, 9: 35.0, 10: 30.0, 11: 15.0, 12: 20.0, 13: 5.0}
+Reading Distance matrices...
+Reading csv table from model_data/distances/distances_GB.csv...
+Completed in: 7.208952719s
+Converting to hash table...
+Traceback (most recent call last):
+  File "/home/g90130tc/git/tdm-tc/calibration.py", line 439, in <module>
+    main()
+  File "/home/g90130tc/git/tdm-tc/calibration.py", line 414, in main
+    rail_params_calibration.simulated_annealing(args.N, args.r)
+  File "/home/g90130tc/git/tdm-tc/calibration.py", line 130, in simulated_annealing
+    trip_model = TripModel("gb_rail_2015", "GB", 2015, "Rail", self.params)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/g90130tc/git/tdm-tc/tdm.py", line 25, in __init__
+    self.distance: Distance = Distance(region, self.zone_list)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/g90130tc/git/tdm-tc/distance.py", line 22, in __init__
+    self.distance_matrix = Distance.get_distance_matrix(region)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/g90130tc/git/tdm-tc/distance.py", line 31, in get_distance_matrix
+    return read_dict(f"{DISTANCES_PATH}/distances_{region}.csv", 'columns')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/g90130tc/git/tdm-tc/shared.py", line 211, in read_dict
+    dictionary = df.to_dict()
+                 ^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/site-packages/pandas/util/_decorators.py", line 333, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/site-packages/pandas/core/frame.py", line 2178, in to_dict
+    return to_dict(self, orient, into=into, index=index)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/site-packages/pandas/core/methods/to_dict.py", line 167, in to_dict
+    return into_c((k, v.to_dict(into=into)) for k, v in df.items())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/site-packages/pandas/core/methods/to_dict.py", line 167, in <genexpr>
+    return into_c((k, v.to_dict(into=into)) for k, v in df.items())
+                      ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/site-packages/pandas/util/_decorators.py", line 333, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/site-packages/pandas/core/series.py", line 2081, in to_dict
+    return into_c(self.items())
+           ^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
