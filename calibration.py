@@ -117,7 +117,7 @@ class RailParamsCalibration:
     else:
       # Initialise from latest parameters, restore temperature, start, end, N values
       self.inital_log = self.get_latest_log()
-      T = self.inital_log['temp']
+      T = self.inital_log['temp'] * ALPHA
       START = self.inital_log['start']
       END = self.inital_log['end']
       N = END - START + 1
@@ -126,7 +126,7 @@ class RailParamsCalibration:
     self.params = RailParams(RailParamsCalibration.get_param_from_index(self.speed, self.inital_log['speed']), RailParamsCalibration.get_param_from_index(self.interchange, self.inital_log['interchange']), RailParamsCalibration.get_param_from_index(self.cost, self.inital_log['cost']))
     print(self.params)
 
-    prev_diff = self.get_best_diff()
+    prev_diff = self.inital_log['diff']
     trip_model = TripModel("gb_rail_2015", "GB", 2015, "Rail", self.params)
 
     while(len(self.log) <= END):
