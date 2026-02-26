@@ -98,7 +98,7 @@ def combine_parsed_trip_end_csvs(year: str) -> pd.DataFrame:
 
 def parse_entry_exit_csv(test: str) -> pd.DataFrame:
   # Read trip-end data from input csv
-  ee_df = pd.read_csv(f"{TRIP_END_PATH}/station_entry_exit/{test}.csv")
+  ee_df = pd.read_csv(f"{TRIP_END_PATH}station/{test}.csv")
 
   # The exported format is always the same
   # so we can use specific indexes/labels to locate relevant data
@@ -110,7 +110,7 @@ def parse_entry_exit_csv(test: str) -> pd.DataFrame:
   ee_df = ee_df.replace(',','',regex=True)
 
   # Save to csv
-  ee_df.to_csv(f"{TRIP_END_PATH}/station_entry_exit/{test}_parsed.csv")
+  ee_df.to_csv(f"{TRIP_END_PATH}station/{test}_parsed.csv")
 
   return ee_df
 
