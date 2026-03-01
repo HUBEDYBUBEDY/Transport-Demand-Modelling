@@ -205,7 +205,7 @@ class TripModel:
     end = time.process_time()
     print(f"===== Trip Model completed in {end - start}s =====")
 
-    print(trips_I_J)
+    return trips_I_J
 
 class TripModelSplit:
   zone_list: list[ZoneSplit]
@@ -421,28 +421,28 @@ def main():
   trip_model = TripModel(test, region, year, "Rail")
 
   # # 2: Generate trips between all origin/destination zone pairs (I, J)
-  # print(trip_model.get_all_trips_I_J('Interpeak'))
+  trips_I_J = trip_model.get_all_trips_I_J('Interpeak')
 
-  # (Testing):
-  zone_1 = trip_model.zone_list[0]
-  zone_2 = trip_model.zone_list[1]
-  print(zone_1)
-  print(zone_2)
+  # # (Testing):
+  # zone_1 = trip_model.zone_list[0]
+  # zone_2 = trip_model.zone_list[1]
+  # print(zone_1)
+  # print(zone_2)
 
-  print(trip_model.get_disutility_i_j_l(zone_1, zone_2, 2, 'Interpeak'))
-  print(trip_model.get_size_i_j_l(zone_1, zone_2, 2))
-  print(trip_model.get_disutility_i_l(zone_1, 2, 'Interpeak'))
-  print(trip_model.get_trip_productions_i_l(zone_1, 2, 'Interpeak'))
+  # print(trip_model.get_disutility_i_j_l(zone_1, zone_2, 2, 'Interpeak'))
+  # print(trip_model.get_size_i_j_l(zone_1, zone_2, 2))
+  # print(trip_model.get_disutility_i_l(zone_1, 2, 'Interpeak'))
+  # print(trip_model.get_trip_productions_i_l(zone_1, 2, 'Interpeak'))
 
-  # Total trip productions should add up to 0:
-  total_trip_productions = 0
-  for distance_band in DISTANCE_BANDS:
-    trip_productions_i_l = trip_model.get_trip_productions_i_l(zone_1, distance_band, 'Interpeak')
-    print(distance_band, trip_productions_i_l)
-    total_trip_productions += trip_productions_i_l
-  print(total_trip_productions)
+  # # Total trip productions should add up to 0:
+  # total_trip_productions = 0
+  # for distance_band in DISTANCE_BANDS:
+  #   trip_productions_i_l = trip_model.get_trip_productions_i_l(zone_1, distance_band, 'Interpeak')
+  #   print(distance_band, trip_productions_i_l)
+  #   total_trip_productions += trip_productions_i_l
+  # print(total_trip_productions)
 
-  print(trip_model.get_trips_i_j_l(zone_1, zone_2, 'Interpeak'))
+  # print(trip_model.get_trips_i_j_l(zone_1, zone_2, 'Interpeak'))
 
 if __name__ == "__main__":
   main()

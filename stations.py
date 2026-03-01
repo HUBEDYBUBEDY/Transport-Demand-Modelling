@@ -102,7 +102,7 @@ def get_station_list() -> list[StationCentred]:
   stations = []
 
   for r in station_info.itertuples():
-    stations.append(StationCentred(r.TLC, Coord(r.x, r.y)))
+    stations.append(StationCentred(r.Index, Coord(r.x, r.y)))
 
   return stations
 
@@ -116,6 +116,7 @@ def generate_nearest_stations_to_zones(region: Region) -> dict:
   for zone in centred_zones:
     nearest_station = stations[0]
     nearest_distance = zone.centre.distance_to(nearest_station.centre)
+    nearest_station = nearest_station.tlc
 
     for station in stations:
       distance = zone.centre.distance_to(station.centre)
@@ -144,6 +145,12 @@ def get_nearest_stations_to_zones(region: Region) -> dict[Code, TLC]:
 def draw_zone_to_station(region: Region):
   """Read csv info for zones/station, draw lines between nearest station to each zone, save to shapefile"""
 
+  # Prepare a new shapefile to store simple station info
+  zone_station_paths_sf = shp.Writer(f"shapefiles/stations/zone_station_paths.shp")
+  zone_station_paths_sf.field('zone', 'C')
+  zone_station_paths_sf.field('station', 'C')
+  zone_station_paths_sf.field('station_region', 'C')
+
   zones_centred = get_centred_zone_list(region)
   station_info = get_station_info()
   zones_to_stations = get_nearest_stations_to_zones(region)
@@ -151,15 +158,22 @@ def draw_zone_to_station(region: Region):
   for zone in zones_centred:
     tlc = zones_to_stations[str(zone.code)]
     station_row = station_info.loc[tlc]
-    print(station_row)
-    # station_coords = Coord(station_info
+    # print(station_row)
+    station_coords = Coord(station_row['x'], station_row['y'])
+    print(zone.centre, station_coords)
+
+    zone_station_paths_sf.line([[[zone.centre.x, zone.centre.y], [station_coords.x, station_coords.y]]])
+    zone_station_paths_sf.record(zone.code, tlc, station_row['Region'])
+
+  zone_station_paths_sf.close()
+
 
 def main():
   # parse_station_shapefile()
   # print(get_station_info())
   # print(get_station_list())
-  # generate_nearest_stations_to_zones('GB')
-  # print(get_nearest_stations_to_zones('GB'))
+  # generate_nearest_stations_to_zones('NW')
+  # print(get_nearest_stations_to_zones('NW'))
   draw_zone_to_station('GB')
 
 if __name__ == "__main__":
