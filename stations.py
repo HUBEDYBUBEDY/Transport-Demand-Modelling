@@ -1,21 +1,41 @@
 import pandas as pd
 import shapefile as shp
 
-from shared import Coord
+from shared import Coord, Region, Code
 from trip_end import TRIP_END_PATH, parse_entry_exit_csv
+from zone_info import ZONE_AXIS, get_centred_zone_list
+
+STATION_MODEL_PATH = "model_data/stations/"
 
 STATION_INFO_COLUMNS = ['Name', 'Entry/Exits', 'Interchanges', 'Region', 'Owner', 'x', 'y']
+STATION_DISTANCE_COLUMNS = ['TLC', 'Distance']
 
-class Station:
+TLC = str
+
+class StationBase:
+  def __init__(self, tlc: TLC):
+    self.tlc = tlc
+
+  def __repr__(self):
+    return f"{self.code}"
+
+class StationCentred(StationBase):
+  def __init__(self, tlc: TLC, centre: Coord):
+    StationBase.__init__(self, tlc)
+    self.centre = centre
+
+  def __repr__(self):
+    return f"{self.tlc}: {self.centre}"
+
+class StationGeographic(StationCentred):
   def __init__(self, data_row, coords):
-      self.tlc = data_row['TLC']
+      StationCentred.__init__(self, data_row['TLC'], Coord(coords[0], coords[1]))
+
       self.name = data_row['Station name']
       self.entry_exits = data_row['All tickets']    if(data_row['All tickets'] != '[z]') else 0
       self.interchanges = data_row['Interchanges']  if(data_row['Interchanges'] != '[z]') else 0
       self.region = data_row['Region']
       self.owner = data_row['Owner']
-
-      self.centre = Coord(coords[0], coords[1])
 
   def to_array(self):
     return [self.name, self.entry_exits, self.interchanges, self.region, self.owner, self.centre.x, self.centre.y]
@@ -24,6 +44,8 @@ class Station:
     return f"{self.tlc}: {self.to_array()}"
 
 def parse_station_shapefile() -> pd.DataFrame:
+  """Parse station shapefiles to generate combined info using ORR data"""
+
   station_sf = shp.Reader(f"shapefiles/stations/uk_stations_parsed.shp")
   station_info_sf = shp.Writer(f"shapefiles/stations/uk_stations_info.shp")
   station_df = pd.read_csv(f"{TRIP_END_PATH}station/station_entry_exit_2025_parsed.csv")
@@ -48,14 +70,14 @@ def parse_station_shapefile() -> pd.DataFrame:
 
     if(len(row_index) > 0):
       row = station_df.iloc[row_index[0]]
-      station = Station(row, station_sf.shape(i).points[0])
+      station = StationGeographic(row, station_sf.shape(i).points[0])
       stations.append(station.to_array())
       TLCs.append(station.tlc)
 
       # print(station)
       station_info_sf.point(station.centre.x, station.centre.y)
       station_info_sf.record(station.tlc, station.name, station.entry_exits, station.interchanges, station.region, station.owner)
-  
+
   station_sf.close()
   station_info_sf.close()
 
@@ -68,9 +90,77 @@ def parse_station_shapefile() -> pd.DataFrame:
 
   return station_info
 
+def get_station_info() -> pd.DataFrame:
+  """Read in existing info from file"""
+
+  return pd.read_csv(f"{TRIP_END_PATH}station/station_info.csv", index_col=0)
+
+def get_station_list() -> list[StationCentred]:
+  """Get list of centred stations from info"""
+
+  station_info = get_station_info()
+  stations = []
+
+  for r in station_info.itertuples():
+    stations.append(StationCentred(r.TLC, Coord(r.x, r.y)))
+
+  return stations
+
+def generate_nearest_stations_to_zones(region: Region) -> dict:
+  """Generate csv map of zones to nearest station"""
+
+  centred_zones = get_centred_zone_list(region)
+  stations = get_station_list()
+  zones_to_station = {}
+
+  for zone in centred_zones:
+    nearest_station = stations[0]
+    nearest_distance = zone.centre.distance_to(nearest_station.centre)
+
+    for station in stations:
+      distance = zone.centre.distance_to(station.centre)
+      if (distance < nearest_distance):
+        nearest_station = station.tlc
+        nearest_distance = distance
+
+    zones_to_station[zone.code] = (nearest_station, nearest_distance)
+
+  zones_to_station_df = pd.DataFrame.from_dict(zones_to_station, orient='index')
+  zones_to_station_df.index.name = ZONE_AXIS
+  zones_to_station_df.columns = STATION_DISTANCE_COLUMNS
+  zones_to_station_df.to_csv(f"{STATION_MODEL_PATH}{region}_nearest_stations.csv")
+
+  return zones_to_station
+
+def get_nearest_stations_to_zones(region: Region) -> dict[Code, TLC]:
+  """Read csv map of zones to nearest station, convert to dict"""
+
+  zones_to_station_df = pd.read_csv(f"{STATION_MODEL_PATH}{region}_nearest_stations.csv", index_col=0)
+  zones_to_station_df = zones_to_station_df.drop(columns={'Distance'})
+  zones_to_station_dict = zones_to_station_df.to_dict()['TLC']
+
+  return zones_to_station_dict
+
+def draw_zone_to_station(region: Region):
+  """Read csv info for zones/station, draw lines between nearest station to each zone, save to shapefile"""
+
+  zones_centred = get_centred_zone_list(region)
+  station_info = get_station_info()
+  zones_to_stations = get_nearest_stations_to_zones(region)
+
+  for zone in zones_centred:
+    tlc = zones_to_stations[str(zone.code)]
+    station_row = station_info.loc[tlc]
+    print(station_row)
+    # station_coords = Coord(station_info
 
 def main():
-  parse_station_shapefile()
+  # parse_station_shapefile()
+  # print(get_station_info())
+  # print(get_station_list())
+  # generate_nearest_stations_to_zones('GB')
+  # print(get_nearest_stations_to_zones('GB'))
+  draw_zone_to_station('GB')
 
 if __name__ == "__main__":
   main()
