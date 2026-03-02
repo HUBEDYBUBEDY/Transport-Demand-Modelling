@@ -156,7 +156,7 @@ class TripModel:
     print(f"===== Calculating Trip Productions for {len(self.zone_list)} zones at {len(DISTANCE_BANDS)} distance bands: =====")
     start_time = time.time()
 
-    # Calculate indicies and corresponding tasks to schedule
+    # Calculate indices and corresponding tasks to inititate
     index_incr = floor(len(self.zone_list)/cores)
     tasks = []
     for core in range(cores):
@@ -170,7 +170,7 @@ class TripModel:
 
       tasks.append((self, peak, start, end))
 
-    # Use Pool to collect results
+    # Use Pool to initiate tasks and collect results
     with Pool(processes=cores) as pool:
       results = pool.map(TripModel.get_trips_I_L, tasks)
 
@@ -209,9 +209,10 @@ class TripModel:
 
     return trip_productions_i_l * (exp(-sensitivity_A * (disutility_i_j_l + size_i_j_l)) / disutility_sum_i_J_l)
 
-  def get_trips_I_J(self, peak: Peak, start: int, end: int, trips_I_J: dict[Code, dict[Code, float]]) -> None:
+  def get_trips_I_J(args) -> None:
     """Get trips between all origin zones (i) within start/end index to all destination zones (j)"""
 
+    self, peak, start, end, trips_I_J = args
     pid = getpid()
     process_zone_list = self.zone_list[start:end]
 
@@ -253,11 +254,11 @@ class TripModel:
     print(f"===== Calculating Trip Model for {len(self.zone_list)} zones: =====")
     start_time = time.time()
 
+    # Calculate indices and corresponding tasks to initiate
     index_incr = floor(len(self.zone_list)/cores)
     manager = Manager()
     trips_I_J = manager.dict()
-    processes: list[Process] = []
-
+    tasks = []
     for core in range(cores):
       start = index_incr*core
 
@@ -267,12 +268,12 @@ class TripModel:
       else:
         end = len(self.zone_list)
 
-      process = Process(target=self.get_trips_I_J, args=(peak, start, end, trips_I_J))
-      process.start()
-      processes.append(process)
+      self.get_trips_I_J
+      tasks.append((self, peak, start, end, trips_I_J))
 
-    for process in processes:
-      process.join()
+    # Use Pool to initiate tasks
+    with Pool(processes=cores) as pool:
+      pool.map(TripModel.get_trips_I_J, tasks)
 
     end_time = time.time()
     print(f"===== Trip Model completed in {end_time - start_time}s =====")

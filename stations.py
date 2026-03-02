@@ -232,7 +232,7 @@ def main():
   # draw_zone_to_station('GB')
 
   # assign_trips_to_stations("gm_rail_2025_test", "NW")
-  compare_model_trips_to_entry_exit("gm_rail_2025_test_multi", "NW")
+  compare_model_trips_to_entry_exit("gm_rail_2025_test", "NW")
 
 if __name__ == "__main__":
   main()
