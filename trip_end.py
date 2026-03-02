@@ -96,6 +96,23 @@ def combine_parsed_trip_end_csvs(year: str) -> pd.DataFrame:
   print(combined_df)
   combined_df.to_csv(f"{TRIP_END_PATH}gb_rail_{year}_combined_parsed.csv")
 
+def parse_entry_exit_csv(test: str) -> pd.DataFrame:
+  # Read trip-end data from input csv
+  ee_df = pd.read_csv(f"{TRIP_END_PATH}station/{test}.csv")
+
+  # The exported format is always the same
+  # so we can use specific indexes/labels to locate relevant data
+
+  # Format with more relevant columns/index
+  ee_df = ee_df.drop(columns={'Main origin or destination station','Number of journeys to or from main origin or destination station','Data source or adjustments','Estimates supplemented by local ticketing data or by retailing organisation','Quality limitations','Additional information','Station group'})
+
+  # Remove commas
+  ee_df = ee_df.replace(',','',regex=True)
+
+  # Save to csv
+  ee_df.to_csv(f"{TRIP_END_PATH}station/{test}_parsed.csv")
+
+  return ee_df
 
 def main():
   test = "gb_rail_2015_combined"
@@ -106,6 +123,9 @@ def main():
 
   # (combine parsed trip-ends for peak/interpeak)
   # combine_parsed_trip_end_csvs(2015)
+
+  # Parse station entry/exit data for test
+  print(parse_entry_exit_csv("station_entry_exit_2025"))
 
 if __name__ == "__main__":
   main()
