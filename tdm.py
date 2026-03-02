@@ -1,6 +1,6 @@
 from math import log, exp, floor
 import time
-from multiprocessing import Process, Manager
+from multiprocessing import Process, Manager, Pool
 from os import getpid
 
 from shared import DISTANCE_BANDS, Zone, ZoneSplit, Peak, Region, Mode, Code, ZoneSplit
@@ -116,35 +116,71 @@ class TripModel:
 
     return trip_productions_i * (exp(-sensitivity_D * disutility_i_l) / disutility_sum_i_L)
 
-  def get_total_trips_I_L(self, peak: Peak) -> dict[int, int]:
-    """Get total trip productions from all zones (i) at each distance band (l)"""
+  def get_trips_I_L(args) -> dict[int, int]:
+    """Get trip productions from all zones (i) within start/end index at each distance band (l)"""
 
-    length = len(self.zone_list)*len(DISTANCE_BANDS)
+    self, peak , start, end = args
+    pid = getpid()
+    local_zone_list = self.zone_list[start:end]
+    local_trips_I_L = {db: 0.0 for db in DISTANCE_BANDS}
+
+    length = len(local_zone_list)*len(DISTANCE_BANDS)
     count = 0
-    increment = round(length / 10)
+    percent = 0
+    percent_increment = 10
+    increment = round(length / percent_increment)
     next_print = increment
 
-    print(f"===== Calculating Trip Productions for {len(self.zone_list)} zones at {len(DISTANCE_BANDS)} distance bands: =====")
-    start = time.process_time()
-
-    trips_I_L = {}
+    print(f"===== {pid}: Calculating Trip Productions for {len(local_zone_list)} zones between ({start}, {end}): =====")
+    start_time = time.process_time()
 
     for distance_band in DISTANCE_BANDS:
-      total_trips_l = 0
-
-      for origin in self.zone_list:
-        total_trips_l += self.get_trip_productions_i_l(origin, distance_band, peak)
+      for origin in local_zone_list:
+        local_trips_I_L[distance_band] += self.get_trip_productions_i_l(origin, distance_band, peak)
 
         count += 1
         if (count == next_print):
-          end = time.process_time()
-          print(f"{round(count/increment)*10}% = {count}/{length} completed in {end-start}s")
+          end_time = time.process_time()
+          percent += percent_increment
+          print(f"{pid}: {percent}% completed in {end_time-start_time}s")
           next_print += increment
 
-      trips_I_L[distance_band] = round(total_trips_l)
+    end_time = time.process_time()
+    print(f"===== {pid}: Process completed in {end_time-start_time}s =====")
 
-    end = time.process_time()
-    print(f"===== Completed Trip Productions in {end - start}s =====")
+    return local_trips_I_L
+
+  def get_total_trips_I_L(self, peak: Peak, cores: int = 10) -> dict[int, int]:
+    """Get total trip productions from all zones (i) at each distance band (l)"""
+
+    print(f"===== Calculating Trip Productions for {len(self.zone_list)} zones at {len(DISTANCE_BANDS)} distance bands: =====")
+    start_time = time.time()
+
+    # Calculate indicies and corresponding tasks to schedule
+    index_incr = floor(len(self.zone_list)/cores)
+    tasks = []
+    for core in range(cores):
+      start = index_incr*core
+
+      # Ensure end index matches dataset
+      if (core < cores-1):
+        end = index_incr*(core+1)
+      else:
+        end = len(self.zone_list)
+
+      tasks.append((self, peak, start, end))
+
+    # Use Pool to collect results
+    with Pool(processes=cores) as pool:
+      results = pool.map(TripModel.get_trips_I_L, tasks)
+
+    # Aggregate results for return
+    trips_I_L = {db: 0 for db in DISTANCE_BANDS}
+    for distance_band in DISTANCE_BANDS:
+      trips_I_L[distance_band] = round(sum(r[distance_band] for r in results))
+
+    end_time = time.time()
+    print(f"===== Completed Trip Productions in {end_time - start_time}s =====")
 
     return trips_I_L
 
@@ -187,7 +223,7 @@ class TripModel:
     next_print = increment
 
     print(f"===== {pid}: Calculating Trip Model for {len(process_zone_list)} zones between ({start}, {end}): =====")
-    start = time.process_time()
+    start_time = time.process_time()
 
     for origin in process_zone_list:
       trips_i_J = {}
@@ -201,23 +237,18 @@ class TripModel:
 
         count += 1
         if (count == next_print):
-          end = time.process_time()
+          end_time = time.process_time()
           percent += percent_increment
-          print(f"{pid}: {percent}% completed in {end-start}s")
+          print(f"{pid}: {percent}% completed in {end_time-start_time}s")
           next_print += increment
 
       trips_I_J[origin.code] = trips_i_J
 
-    end = time.process_time()
-    print(f"===== {pid}: Process completed in {end - start}s =====")
+    end_time = time.process_time()
+    print(f"===== {pid}: Process completed in {end_time-start_time}s =====")
 
   def get_all_trips_I_J(self, peak: Peak, cores: int = 10) -> dict[Code, dict[Code, float]]:
     """Get trips between all zones (i) to (j) in set of zones under study"""
-
-    length = len(self.zone_list)**2
-    count = 0
-    increment = round(length / 100)
-    next_print = increment
 
     print(f"===== Calculating Trip Model for {len(self.zone_list)} zones: =====")
     start_time = time.time()
@@ -230,6 +261,7 @@ class TripModel:
     for core in range(cores):
       start = index_incr*core
 
+      # Ensure end index matches dataset
       if (core < cores-1):
         end = index_incr*(core+1)
       else:
@@ -241,12 +273,11 @@ class TripModel:
 
     for process in processes:
       process.join()
-    # print(trips_I_J)
 
     end_time = time.time()
     print(f"===== Trip Model completed in {end_time - start_time}s =====")
 
-    return trips_I_J
+    return trips_I_J.copy()
 
 class TripModelSplit:
   zone_list: list[ZoneSplit]
@@ -461,8 +492,9 @@ def main():
   # 1: Create model using parsed trip end data
   trip_model = TripModel(test, region, year, "Rail")
 
-  # # 2: Generate trips between all origin/destination zone pairs (I, J)
-  trips_I_J = trip_model.get_all_trips_I_J('Interpeak', 10)
+  # 2: Generate trips between all origin/destination zone pairs (I, J)
+  # trips_I_J = trip_model.get_all_trips_I_J('Interpeak', 10)
+  trips_I_L = trip_model.get_total_trips_I_L('Interpeak', 10)
 
   # # (Testing):
   # zone_1 = trip_model.zone_list[0]
