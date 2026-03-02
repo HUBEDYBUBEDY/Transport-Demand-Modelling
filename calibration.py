@@ -358,9 +358,9 @@ def get_total_trips_I_J_df(trip_model: TripModel, test: str, peak: Peak) -> pd.D
   """Generate yearly trips between each NTEM zone pair, save to csv"""
 
   # Generate total yearly trips between each NTEM zone pair
-  total_trips_I_J = trip_model.get_all_trips_I_J(peak)
+  total_trips_I_J = trip_model.get_all_trips_I_J(peak, 10)
 
-  trips_df = pd.DataFrame.from_dict(total_trips_I_J)
+  trips_df = pd.DataFrame.from_dict(total_trips_I_J.copy())
 
   trips_df.to_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/station_assignment/{test}.csv")
 
@@ -390,10 +390,10 @@ def main():
   # # 3: Calculate difference between NTS and model trips
   # get_trip_difference(test)
 
-  source = "gb_rail_2015"
-  region = "GB"
+  source = "gm_rail_2025"
+  region = "NW"
   year = 2015
-  test = "gb_rail_2015_test"
+  test = "gm_rail_2025_test"
 
   get_total_trips_I_J_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak")
 

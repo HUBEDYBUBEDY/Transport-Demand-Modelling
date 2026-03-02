@@ -208,6 +208,7 @@ def compare_model_trips_to_entry_exit(test: str, region: Region) -> pd.DataFrame
     differences[station] = {'Actual': actual_entry_exits, 'Model': model_entry_exits, 'Difference': diff, 'Percentage Difference': percentage_diff}
 
   differences_df = pd.DataFrame.from_dict(differences, orient='index')
+  differences_df.to_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/station_assignment/{test}_station_diff.csv")
   print(f"Total actual entry/exits vs model: {differences_df.loc[:, 'Actual'].sum()} vs {round(differences_df.loc[:, 'Model'].sum(), 1)}")
   print(f"Total difference: {round(differences_df.loc[:, 'Difference'].mean(),1)} = {round(differences_df.loc[:, 'Percentage Difference'].mean(), 5)}%")
 
@@ -231,7 +232,7 @@ def main():
   # draw_zone_to_station('GB')
 
   # assign_trips_to_stations("gm_rail_2025_test", "NW")
-  compare_model_trips_to_entry_exit("gm_rail_2025_test", "NW")
+  compare_model_trips_to_entry_exit("gm_rail_2025_test_multi", "NW")
 
 if __name__ == "__main__":
   main()
