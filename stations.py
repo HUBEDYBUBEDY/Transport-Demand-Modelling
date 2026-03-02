@@ -4,6 +4,7 @@ import shapefile as shp
 from shared import Coord, Region, Code
 from trip_end import TRIP_END_PATH, parse_entry_exit_csv
 from zone_info import ZONE_AXIS, get_centred_zone_list
+from calibration import CALIBRATION_PATH, RESULTS_PATH
 
 STATION_MODEL_PATH = "model_data/stations/"
 
@@ -167,6 +168,59 @@ def draw_zone_to_station(region: Region):
 
   zone_station_paths_sf.close()
 
+def assign_trips_to_stations(test: str, region: Region) -> dict[TLC, float]:
+  """Read trips csv and assign to nearest station"""
+
+  total_trips_df = read_total_trips_I_J(test)
+  total_trips_dict = total_trips_df.to_dict()
+  nearest_stations = get_nearest_stations_to_zones(region)
+
+  model_entry_exits = {station: 0 for station in nearest_stations.values()}
+
+  for origin, trip_pairs in total_trips_dict.items():
+    for destination, trips in trip_pairs.items():
+      # For each trip between origin/destination pair:
+      # 1. add entries to origin station
+      model_entry_exits[nearest_stations[origin]] += trips
+
+      # 2. add exits to destination station
+      model_entry_exits[nearest_stations[destination]] += trips
+
+  return model_entry_exits
+
+def compare_model_trips_to_entry_exit(test: str, region: Region) -> pd.DataFrame:
+  """Calculate absolute/percentage difference with each station and return"""
+
+  print(f"Calculating difference between actual/model entry/exits per station in {test}...")
+
+  model_entry_exits_dict = assign_trips_to_stations(test, region)
+  station_info = get_station_info()
+  differences = {station: {} for station in model_entry_exits_dict.keys()}
+
+  for station, model_entry_exits in model_entry_exits_dict.items():
+    actual_entry_exits = station_info.loc[station]['Entry/Exits']
+    diff = model_entry_exits - actual_entry_exits
+    if (actual_entry_exits != 0):
+      percentage_diff = round((diff/actual_entry_exits) * 100, 5)
+    else:
+      diff = 0
+      percentage_diff = 0
+    differences[station] = {'Actual': actual_entry_exits, 'Model': model_entry_exits, 'Difference': diff, 'Percentage Difference': percentage_diff}
+
+  differences_df = pd.DataFrame.from_dict(differences, orient='index')
+  print(f"Total actual entry/exits vs model: {differences_df.loc[:, 'Actual'].sum()} vs {round(differences_df.loc[:, 'Model'].sum(), 1)}")
+  print(f"Total difference: {round(differences_df.loc[:, 'Difference'].mean(),1)} = {round(differences_df.loc[:, 'Percentage Difference'].mean(), 5)}%")
+
+  return differences_df
+
+def add_model_entry_exits_to_shapefile():
+  pass
+
+
+# NOTE: Move to calibration.py
+def read_total_trips_I_J(test: str) -> pd.DataFrame:
+  return pd.read_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/station_assignment/{test}.csv", index_col=0)
+
 
 def main():
   # parse_station_shapefile()
@@ -174,7 +228,10 @@ def main():
   # print(get_station_list())
   # generate_nearest_stations_to_zones('NW')
   # print(get_nearest_stations_to_zones('NW'))
-  draw_zone_to_station('GB')
+  # draw_zone_to_station('GB')
+
+  # assign_trips_to_stations("gm_rail_2025_test", "NW")
+  compare_model_trips_to_entry_exit("gm_rail_2025_test", "NW")
 
 if __name__ == "__main__":
   main()

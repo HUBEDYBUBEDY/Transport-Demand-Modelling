@@ -132,7 +132,7 @@ class RailParamsCalibration:
       # Run simulation and determine accuracy
       print(f"===== Simulation {len(self.log)} of {simulation}/{N}: =====")
       trip_model.rail.set_params(self.params)
-      get_total_trips_df(trip_model, test, "Interpeak")
+      get_total_trips_I_L_df(trip_model, test, "Interpeak")
       get_trip_difference(test)
       new_abs_diff, new_diff = get_trip_average_difference(test)
       print(f"===== Simulation {len(self.log)} complete with {new_diff}% average difference =====")
@@ -268,7 +268,7 @@ def get_total_trips_nts_bands(ntm_total_trips: dict[int, int]):
 
   return ntm_total_trips_nts_bands
 
-def get_total_trips_df(trip_model: TripModel, test: str, peak: Peak) -> pd.DataFrame:
+def get_total_trips_I_L_df(trip_model: TripModel, test: str, peak: Peak) -> pd.DataFrame:
   """Generate total yearly trips with model, create dataframe to compare with NTS"""
 
   # Get NTS total yearly trips by rail for each NTS distance band in 2015
@@ -354,16 +354,28 @@ def get_trip_average_difference(test: str) -> tuple[int, float]:
 
   return (average_absolute_diff, average_percentage_diff)
 
-def main():
-  source = "gb_rail_2015"
-  region = "GB"
-  year = 2015
-  test = "gb_rail_2015_calibration"
+def get_total_trips_I_J_df(trip_model: TripModel, test: str, peak: Peak) -> pd.DataFrame:
+  """Generate yearly trips between each NTEM zone pair, save to csv"""
 
-  rail_params_calibration = RailParamsCalibration()
+  # Generate total yearly trips between each NTEM zone pair
+  total_trips_I_J = trip_model.get_all_trips_I_J(peak)
+
+  trips_df = pd.DataFrame.from_dict(total_trips_I_J)
+
+  trips_df.to_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/station_assignment/{test}.csv")
+
+  return trips_df
+
+def main():
+  # source = "gb_rail_2015"
+  # region = "GB"
+  # year = 2015
+  # test = "gb_rail_2015_calibration"
+
+  # rail_params_calibration = RailParamsCalibration()
   # print(rail_params_calibration.get_best_diff())
   # print(rail_params_calibration.get_best_abs_diff())
-  rail_params_calibration.simulated_annealing(50, source, region, year)
+  # rail_params_calibration.simulated_annealing(50, source, region, year)
 
   # get_trip_difference("simulated_annealing/33")
   # abs_diff, diff = get_trip_average_difference("simulated_annealing/33")
@@ -377,6 +389,13 @@ def main():
 
   # # 3: Calculate difference between NTS and model trips
   # get_trip_difference(test)
+
+  source = "gb_rail_2015"
+  region = "GB"
+  year = 2015
+  test = "gb_rail_2015_test"
+
+  get_total_trips_I_J_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak")
 
 if __name__ == "__main__":
   main()
