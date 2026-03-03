@@ -6,7 +6,7 @@ from math import exp, log
 from argparse import ArgumentParser
 
 from shared import Region, Peak, Mode
-from tdm import TripModel, TripModelSplit
+from tdm import TripModel
 from rail import RailParams, AVERAGE_RAIL_SPEED_MPH_BASE, AVERAGE_INTERCHANGES_BASE, AVERAGE_COST_PER_MILE_BASE
 
 
@@ -313,24 +313,6 @@ def get_total_trips_I_L_df(trip_model: TripModel, test: str, peak: Peak, cores: 
 
   return calibration_df
 
-# Not used
-def get_total_yearly_trips_df(source: str, test: str, region: Region, year: int, mode: Mode) -> pd.DataFrame:
-  # Get NTS total yearly trips by rail for each NTS distance band in 2015
-  nts_total_trips = get_nts_total_trips()
-
-  # Generate average yearly trips by rail for each NTM distance band using model
-  trip_model = TripModelSplit(source, region, year, mode)
-  ntm_total_trips = trip_model.get_total_trips_I_L()
-
-  # Convert to NTS distance bands
-  ntm_total_trips_nts_bands = get_total_trips_nts_bands(ntm_total_trips)
-
-  calibration_df = pd.DataFrame.from_dict({NTS_TOTAL: nts_total_trips, MODEL_TOTAL: ntm_total_trips_nts_bands}, orient='index')
-
-  calibration_df.to_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/{test}.csv")
-
-  return calibration_df
-
 def get_trip_difference(test: str) -> pd.DataFrame:
   """Get the trip differences for a given test, add to existing dataframe"""
 
@@ -452,12 +434,12 @@ def main():
   # get_trip_difference(test)
 
   # ===== Trip matrix generation =====
-  source = "gb_rail_2015"
-  region = "GB"
+  source = "gm_rail_2025"
+  region = "NW"
   year = 2015
-  test = "gb_rail_2015_test"
+  test = "gm_rail_2025_test_numpy_dist"
 
-  get_total_trips_I_J_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak", 1)
+  get_total_trips_I_J_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak", 10)
 
   # get_total_trips_I_L_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak", 10)
   # get_trip_difference(test)
