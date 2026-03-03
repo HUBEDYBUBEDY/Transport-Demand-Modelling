@@ -4,7 +4,7 @@ import shapefile as shp
 from shared import Coord, Region, Code
 from trip_end import TRIP_END_PATH, parse_entry_exit_csv
 from zone_info import ZONE_AXIS, get_centred_zone_list
-from calibration import CALIBRATION_PATH, RESULTS_PATH
+from calibration import CALIBRATION_PATH, RESULTS_PATH, read_total_trips_I_J
 
 STATION_MODEL_PATH = "model_data/stations/"
 
@@ -216,12 +216,6 @@ def compare_model_trips_to_entry_exit(test: str, region: Region) -> pd.DataFrame
 
 def add_model_entry_exits_to_shapefile():
   pass
-
-
-# NOTE: Move to calibration.py
-def read_total_trips_I_J(test: str) -> pd.DataFrame:
-  return pd.read_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/station_assignment/{test}.csv", index_col=0)
-
 
 def main():
   # parse_station_shapefile()

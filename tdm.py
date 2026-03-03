@@ -219,8 +219,8 @@ class TripModel:
     length = len(process_zone_list)*len(self.zone_list)
     count = 0
     percent = 0
-    percent_increment = 10
-    increment = round(length / percent_increment)
+    percent_increment = 1
+    increment = round(length / (100/percent_increment))
     next_print = increment
 
     print(f"===== {pid}: Calculating Trip Model for {len(process_zone_list)} zones between ({start}, {end}): =====")
@@ -486,8 +486,8 @@ class TripModelSplit:
     print(trips_I_J)
 
 def main():
-  test = "gm_rail_2025"
-  region = 'NW'
+  test = "gb_rail_2015"
+  region = 'GB'
   year = 2015
 
   # 1: Create model using parsed trip end data

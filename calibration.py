@@ -389,6 +389,9 @@ def get_total_trips_I_J_df(trip_model: TripModel, test: str, peak: Peak, cores: 
 
   return trips_df
 
+def read_total_trips_I_J(test: str) -> pd.DataFrame:
+  return pd.read_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/station_assignment/{test}.csv", index_col=0)
+
 def get_parser() -> ArgumentParser:
   parser = ArgumentParser(
     prog="Calibrate",
@@ -411,21 +414,21 @@ def get_parser() -> ArgumentParser:
 
 
 def main():
-  # ===== Trip distance generation =====
-  source = "gb_rail_2015"
-  region = "GB"
-  year = 2015
-  test = "gb_rail_2015_calibration"
+  # # ===== Trip distance generation =====
+  # source = "gb_rail_2015"
+  # region = "GB"
+  # year = 2015
+  # test = "gb_rail_2015_calibration"
 
-  parser = get_parser()
+  # parser = get_parser()
 
-  # Use command line spec, otherwise run main code
-  args = parser.parse_args()
-  if args.N != 0 or args.r == True:
-    # Run simulated annealing for specified number of simulations
-    rail_params_calibration = RailParamsCalibration()
-    rail_params_calibration.simulated_annealing(args.N, args.r)
-    return
+  # # Use command line spec, otherwise run main code
+  # args = parser.parse_args()
+  # if args.N != 0 or args.r == True:
+  #   # Run simulated annealing for specified number of simulations
+  #   rail_params_calibration = RailParamsCalibration()
+  #   rail_params_calibration.simulated_annealing(args.N, args.r)
+  #   return
 
   # get_trip_difference("simulated_annealing/33")
   # abs_diff, diff = get_trip_average_difference("simulated_annealing/33")
@@ -449,12 +452,12 @@ def main():
   # get_trip_difference(test)
 
   # ===== Trip matrix generation =====
-  # source = "gm_rail_2025"
-  # region = "NW"
-  # year = 2015
-  # test = "gm_rail_2025_test_pool_1"
+  source = "gb_rail_2015"
+  region = "GB"
+  year = 2015
+  test = "gb_rail_2015_test"
 
-  # get_total_trips_I_J_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak", 1)
+  get_total_trips_I_J_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak", 1)
 
   # get_total_trips_I_L_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak", 10)
   # get_trip_difference(test)
