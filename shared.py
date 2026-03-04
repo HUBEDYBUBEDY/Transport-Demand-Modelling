@@ -86,7 +86,11 @@ class Coord:
 
 class ZoneBase:
   def __init__(self, code: Code):
-    self.code = code
+    self.code: Code = code
+    self.matrix_index: int = -1
+
+  def set_matrix_index(self, matrix_index):
+    self.matrix_index = matrix_index
 
   def __repr__(self):
     return f"{self.code}"
