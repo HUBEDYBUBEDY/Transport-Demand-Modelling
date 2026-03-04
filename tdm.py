@@ -1,6 +1,6 @@
 from math import log, exp, floor
 import time
-from multiprocessing import Process, Manager, Pool
+import multiprocessing as mp
 from os import getpid
 
 from shared import DISTANCE_BANDS, Zone, ZoneSplit, Peak, Region, Mode, Code, ZoneSplit
@@ -9,6 +9,28 @@ from distance import Distance
 from parameters import Sensitivity
 from size import SizeReader, SizeSplitReader
 from trip_end import get_zone_list, get_zone_list_split
+
+def set_fork():
+  """Ensure we use 'fork' on supported systems (this allows shared global read-only memory)"""
+
+  if mp.get_start_method(allow_none=True) != 'fork':
+    try:
+      mp.set_start_method('fork', force=True)
+    except RuntimeError:
+      print("Warning: 'fork' not available. Memory usage will be high.")
+
+def init_worker(shared_trip_model_instance):
+  """
+  This runs once per worker. We set the global variable here.
+  Works for LINUX ONLY:
+    On Linux, this doesn't copy the data; it just points to it,
+    sharing the same memory across processes.
+    However, on Windows, this will copy the data, creating a new
+    copy for each instance in memory.
+  """
+
+  global _GLOBAL_TRIP_MODEL
+  _GLOBAL_TRIP_MODEL = shared_trip_model_instance
 
 class TripModel:
   zone_list: list[Zone]
@@ -82,8 +104,7 @@ class TripModel:
 
     disutility_logsum = 0
 
-    for destination_index in self.distance.get_zones_i_l(origin.code, distance_band):
-      destination = self.zone_list[destination_index]
+    for destination in self.distance.get_zones_i_l(origin.code, distance_band):
       disutility_i_J_l = self.get_disutility_i_j_l(origin, destination, distance_band, peak)
       size_i_J_l = self.get_size_i_j_l(origin, destination, distance_band)
 
@@ -120,9 +141,9 @@ class TripModel:
   def get_trips_I_L(args) -> dict[int, int]:
     """Get trip productions from all zones (i) within start/end index at each distance band (l)"""
 
-    self, peak , start, end = args
+    peak, start, end = args
     pid = getpid()
-    local_zone_list = self.zone_list[start:end]
+    local_zone_list = _GLOBAL_TRIP_MODEL.zone_list[start:end]
     local_trips_I_L = {db: 0.0 for db in DISTANCE_BANDS}
 
     length = len(local_zone_list)*len(DISTANCE_BANDS)
@@ -137,7 +158,7 @@ class TripModel:
 
     for distance_band in DISTANCE_BANDS:
       for origin in local_zone_list:
-        local_trips_I_L[distance_band] += self.get_trip_productions_i_l(origin, distance_band, peak)
+        local_trips_I_L[distance_band] += _GLOBAL_TRIP_MODEL.get_trip_productions_i_l(origin, distance_band, peak)
 
         count += 1
         if (count == next_print):
@@ -157,6 +178,8 @@ class TripModel:
     print(f"===== Calculating Trip Productions for {len(self.zone_list)} zones at {len(DISTANCE_BANDS)} distance bands: =====")
     start_time = time.time()
 
+    set_fork()
+
     # Calculate indices and corresponding tasks to inititate
     index_incr = floor(len(self.zone_list)/cores)
     tasks = []
@@ -169,10 +192,10 @@ class TripModel:
       else:
         end = len(self.zone_list)
 
-      tasks.append((self, peak, start, end))
+      tasks.append((peak, start, end))
 
     # Use Pool to initiate tasks and collect results
-    with Pool(processes=cores) as pool:
+    with mp.Pool(processes=cores, initializer=init_worker, initargs=(self,)) as pool:
       results = pool.map(TripModel.get_trips_I_L, tasks)
 
     # Aggregate results for return
@@ -198,8 +221,7 @@ class TripModel:
 
     disutility_sum_i_J_l = 0
 
-    for other_destination_index in self.distance.get_zones_i_l(origin.code, distance_band):
-      other_destination = self.zone_list[other_destination_index]
+    for other_destination in self.distance.get_zones_i_l(origin.code, distance_band):
       disutility_i_J_l = self.get_disutility_i_j_l(origin, other_destination, distance_band, peak)
       size_i_J_l = self.get_size_i_j_l(origin, other_destination, distance_band)
 
@@ -214,11 +236,11 @@ class TripModel:
   def get_trips_I_J(args) -> None:
     """Get trips between all origin zones (i) within start/end index to all destination zones (j)"""
 
-    self, peak, start, end, trips_I_J = args
+    peak, start, end, trips_I_J = args
     pid = getpid()
-    process_zone_list = self.zone_list[start:end]
+    process_zone_list = _GLOBAL_TRIP_MODEL.zone_list[start:end]
 
-    length = len(process_zone_list)*len(self.zone_list)
+    length = len(process_zone_list)*len(_GLOBAL_TRIP_MODEL.zone_list)
     count = 0
     percent = 0
     percent_increment = 1
@@ -231,9 +253,9 @@ class TripModel:
     for origin in process_zone_list:
       trips_i_J = {}
 
-      for destination in self.zone_list:
+      for destination in _GLOBAL_TRIP_MODEL.zone_list:
         if (origin.code != destination.code):
-          trips_i_j = self.get_trips_i_j_l(origin, destination, peak)
+          trips_i_j = _GLOBAL_TRIP_MODEL.get_trips_i_j_l(origin, destination, peak)
           trips_i_J[destination.code] = trips_i_j
         else:
           trips_i_J[destination.code] = 0
@@ -256,9 +278,11 @@ class TripModel:
     print(f"===== Calculating Trip Model for {len(self.zone_list)} zones: =====")
     start_time = time.time()
 
+    set_fork()
+
     # Calculate indices and corresponding tasks to initiate
     index_incr = floor(len(self.zone_list)/cores)
-    manager = Manager()
+    manager = mp.Manager()
     trips_I_J = manager.dict()
     tasks = []
     for core in range(cores):
@@ -270,10 +294,10 @@ class TripModel:
       else:
         end = len(self.zone_list)
 
-      tasks.append((self, peak, start, end, trips_I_J))
+      tasks.append((peak, start, end, trips_I_J))
 
     # Use Pool to initiate tasks
-    with Pool(processes=cores) as pool:
+    with mp.Pool(processes=cores, initializer=init_worker, initargs=(self,)) as pool:
       pool.map(TripModel.get_trips_I_J, tasks)
 
     end_time = time.time()
