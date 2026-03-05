@@ -437,7 +437,7 @@ def main():
   source = "gm_rail_2025"
   region = "NW"
   year = 2015
-  test = "gm_rail_2025_test_numpy_dist"
+  test = "gm_rail_2025_test_aggregated"
 
   # source = "gb_rail_2015"
   # region = "GB"

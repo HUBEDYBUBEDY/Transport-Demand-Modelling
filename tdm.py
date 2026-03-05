@@ -56,12 +56,9 @@ class TripModel:
     end = time.process_time()
     print(f"===== Trip Model initialised in {end - start}s =====")
 
-  def get_disutility_i_j_l(self, origin: Zone, destination: Zone, distance_band: int, peak: Peak, debug: bool = False) -> float:
+  def get_disutility_i_j_l(self, origin: Zone, destination: Zone, distance_band: int, peak: Peak) -> float:
     """Get disutility of travel between zones (i, j) at distance band (l) from logsum of modal disutilities
      for each zone pair and distance band (ijl) (Currently only implemented for rail)"""
-
-    if (debug == True):
-      start = time.process_time()
 
     distance = self.distance.get_i_j(origin.code, destination.code)
 
@@ -73,28 +70,17 @@ class TripModel:
     # This simplifies to:
     disutility_i_j_l = rail_disutility
 
-    if (debug == True):
-      end = time.process_time()
-      print(f"disutility_i_j_l {origin.code}, {destination.code} in {end - start}s")
-
     return disutility_i_j_l
 
-  def get_size_i_j_l(self, origin: Zone, destination: Zone, distance_band: int, debug: bool = False) -> float:
+  def get_size_i_j_l(self, origin: Zone, destination: Zone, distance_band: int) -> float:
     """Get importance of travel between zones (i, j) at distance band (l) given geography of country
      and volume of attractions at destination"""
-
-    if (debug == True):
-      start = time.process_time()
 
     sensitivity_A = self.sensitivity.A[distance_band]
     origin_weight = self.size.get_origin_weight(origin, distance_band)
     max_origin_weight = self.size.get_max_origin_weight(destination, distance_band)
 
     size_i_j_l = -(1/sensitivity_A) * log(origin_weight / max_origin_weight)
-
-    if (debug == True):
-      end = time.process_time()
-      print(f"size_i_j_l {origin.code}, {destination.code} in {end - start}s")
 
     return size_i_j_l
 
@@ -140,7 +126,7 @@ class TripModel:
 
     return trip_productions_i * (exp(-sensitivity_D * disutility_i_l) / disutility_sum_i_L)
 
-  def get_trips_I_L(args) -> dict[int, int]:
+  def get_trips_I_L(args) -> dict[int, float]:
     """Get trip productions from all zones (i) within start/end index at each distance band (l)"""
 
     peak, start, end = args
@@ -235,24 +221,25 @@ class TripModel:
 
     return trip_productions_i_l * (exp(-sensitivity_A * (disutility_i_j_l + size_i_j_l)) / disutility_sum_i_J_l)
 
-  def get_trips_I_J(args) -> None:
+  def get_trips_I_J(args) -> dict[Code, dict[Code, float]]:
     """Get trips between all origin zones (i) within start/end index to all destination zones (j)"""
 
-    peak, start, end, trips_I_J = args
+    peak, start, end = args
     pid = getpid()
-    process_zone_list = _GLOBAL_TRIP_MODEL.zone_list[start:end]
+    local_zone_list = _GLOBAL_TRIP_MODEL.zone_list[start:end]
+    local_trips_I_J = {}
 
-    length = len(process_zone_list)*len(_GLOBAL_TRIP_MODEL.zone_list)
+    length = len(local_zone_list)*len(_GLOBAL_TRIP_MODEL.zone_list)
     count = 0
     percent = 0
     percent_increment = 1
     increment = round(length / (100/percent_increment))
     next_print = increment
 
-    print(f"===== {pid}: Calculating Trip Model for {len(process_zone_list)} zones between ({start}, {end}): =====")
+    print(f"===== {pid}: Calculating Trip Model for {len(local_zone_list)} zones between ({start}, {end}): =====")
     start_time = time.process_time()
 
-    for origin in process_zone_list:
+    for origin in local_zone_list:
       trips_i_J = {}
 
       for destination in _GLOBAL_TRIP_MODEL.zone_list:
@@ -269,10 +256,12 @@ class TripModel:
           print(f"{pid}: {percent}% completed in {end_time-start_time}s")
           next_print += increment
 
-      trips_I_J[origin.code] = trips_i_J
+      local_trips_I_J[origin.code] = trips_i_J
 
     end_time = time.process_time()
     print(f"===== {pid}: Process completed in {end_time-start_time}s =====")
+
+    return local_trips_I_J
 
   def get_all_trips_I_J(self, peak: Peak, cores: int = 10) -> dict[Code, dict[Code, float]]:
     """Get trips between all zones (i) to (j) in set of zones under study"""
@@ -284,8 +273,6 @@ class TripModel:
 
     # Calculate indices and corresponding tasks to initiate
     index_incr = floor(len(self.zone_list)/cores)
-    manager = mp.Manager()
-    trips_I_J = manager.dict()
     tasks = []
     for core in range(cores):
       start = index_incr*core
@@ -296,16 +283,22 @@ class TripModel:
       else:
         end = len(self.zone_list)
 
-      tasks.append((peak, start, end, trips_I_J))
+      tasks.append((peak, start, end))
 
-    # Use Pool to initiate tasks
+    # Use Pool to initiate tasks and collect results
     with mp.Pool(processes=cores, initializer=init_worker, initargs=(self,)) as pool:
-      pool.map(TripModel.get_trips_I_J, tasks)
+      results = pool.map(TripModel.get_trips_I_J, tasks)
+
+    # Aggregate results for return
+    trips_I_J = {}
+    for partial_trips_I_J in results:
+      for key, value in partial_trips_I_J.items():
+        trips_I_J[key] = value
 
     end_time = time.time()
     print(f"===== Trip Model completed in {end_time - start_time}s =====")
 
-    return trips_I_J.copy()
+    return trips_I_J
 
 def main():
   test = "gb_rail_2015"
