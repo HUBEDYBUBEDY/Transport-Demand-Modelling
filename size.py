@@ -18,6 +18,7 @@ class SizeReader:
       print(f"Reading Size matrices...")
       start = time.process_time()
 
+    # NOTE: Convert index to int here
     self.origin_weights = SizeReader.get_origin_weights_matrix(year)
     self.max_origin_weights = SizeReader.get_max_origin_weights_matrix(year)
 
@@ -187,7 +188,7 @@ class SizeSplitReader:
 
   def get_origin_weights_matrix(peak: Peak, year: int) -> dict[Code, dict[int, int]]:
     return read_dict(f"{SIZE_PATH}/origin_weights_{peak}_{year}.csv", 'index')
-  
+
   def get_max_origin_weights_matrix(peak: Peak, year: int) -> dict[Code, dict[int, int]]:
     return read_dict(f"{SIZE_PATH}/max_origin_weights_{peak}_{year}.csv", 'index')
 
