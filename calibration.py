@@ -434,17 +434,17 @@ def main():
   # get_trip_difference(test)
 
   # ===== Trip matrix generation =====
-  # source = "gm_rail_2025"
-  # region = "NW"
-  # year = 2015
-  # test = "gm_rail_2025_test_numpy_dist"
-
-  source = "gb_rail_2015"
-  region = "GB"
+  source = "gm_rail_2025"
+  region = "NW"
   year = 2015
-  test = "gb_rail_2015_shared_pool_test"
+  test = "gm_rail_2025_test_numpy_dist"
 
-  get_total_trips_I_J_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak", 10)
+  # source = "gb_rail_2015"
+  # region = "GB"
+  # year = 2015
+  # test = "gb_rail_2015_shared_pool_test"
+
+  get_total_trips_I_J_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak", 6)
 
   # get_total_trips_I_L_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak", 10)
   # get_trip_difference(test)

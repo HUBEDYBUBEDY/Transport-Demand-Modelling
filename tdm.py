@@ -3,21 +3,23 @@ import time
 import multiprocessing as mp
 from os import getpid
 
-from shared import DISTANCE_BANDS, Zone, ZoneSplit, Peak, Region, Mode, Code, ZoneSplit
+from shared import DISTANCE_BANDS, Zone, Peak, Region, Mode, Code
 from rail import Rail, RailParams
 from distance import Distance
 from parameters import Sensitivity
-from size import SizeReader, SizeSplitReader
-from trip_end import get_zone_list, get_zone_list_split
+from size import SizeReader
+from trip_end import get_zone_list
 
 def set_fork():
   """Ensure we use 'fork' on supported systems (this allows shared global read-only memory)"""
 
-  if mp.get_start_method(allow_none=True) != 'fork':
-    try:
-      mp.set_start_method('fork', force=True)
-    except RuntimeError:
-      print("Warning: 'fork' not available. Memory usage will be high.")
+  pass
+
+  # if mp.get_start_method(allow_none=True) != 'fork':
+  #   try:
+  #     mp.set_start_method('fork', force=True)
+  #   except RuntimeError:
+  #     print("Warning: 'fork' not available. Memory usage will be high.")
 
 def init_worker(shared_trip_model_instance):
   """
