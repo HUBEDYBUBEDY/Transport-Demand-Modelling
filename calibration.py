@@ -403,11 +403,6 @@ def get_parser() -> ArgumentParser:
 
 def main():
   # ===== Trip distance generation =====
-  source = "gb_rail_2015"
-  region = "GB"
-  year = 2015
-  test = "gb_rail_2015_calibration"
-
   parser = get_parser()
 
   # Use command line spec, otherwise run main code
@@ -419,6 +414,13 @@ def main():
     return
   else:
     print("Need N>0 or resume!")
+
+  return
+
+  # source = "gb_rail_2015"
+  # region = "GB"
+  # year = 2015
+  # test = "gb_rail_2015_calibration"
 
   # get_trip_difference("simulated_annealing/33")
   # abs_diff, diff = get_trip_average_difference("simulated_annealing/33")
@@ -447,14 +449,14 @@ def main():
   # year = 2015
   # test = "gm_rail_2025_test_aggregated"
 
-  source = "gb_rail_2015"
-  region = "GB"
-  year = 2015
-  test = "gb_rail_2015_shared_pool_test"
+  # source = "gb_rail_2015"
+  # region = "GB"
+  # year = 2015
+  # test = "gb_rail_2015_shared_pool_test"
 
-  get_total_trips_I_J_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak", 1)
+  # # get_total_trips_I_J_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak", 1)
 
-  # get_total_trips_I_L_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak", 10)
+  # get_total_trips_I_L_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak", 1)
   # get_trip_difference(test)
 
 if __name__ == "__main__":
