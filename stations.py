@@ -214,8 +214,40 @@ def compare_model_trips_to_entry_exit(test: str, region: Region) -> pd.DataFrame
 
   return differences_df
 
-def add_model_entry_exits_to_shapefile():
-  pass
+def create_model_entry_exits_shapefile(test: str) -> pd.DataFrame:
+  """Parse souce station shapefile, create new shapefile with model data"""
+
+  print(f"Writing {test} results to shapefile...")
+
+  source_sf = shp.Reader(f"shapefiles/stations/uk_stations_info.shp")
+  output_sf = shp.Writer(f"shapefiles/stations/stations_{test}.shp")
+  differences_df = pd.read_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/station_assignment/{test}_station_diff.csv", index_col=0)
+
+  # Prepare new shapefile to store station info with model data
+  output_sf.fields = list(source_sf.fields)
+  output_sf.field('model_entry_exits', 'N')
+  output_sf.field('diff', 'N')
+  output_sf.field('percent_diff', 'N')
+
+  for shape_rec in source_sf.iterShapeRecords():
+    station_rec = shape_rec.record
+    tlc = station_rec[0]
+
+    # Add model data to existing record
+    if tlc in differences_df.index:
+      model_entry_exits = differences_df._get_value(tlc, 'Model')
+      diff = differences_df._get_value(tlc, 'Difference')
+      percent_diff = differences_df._get_value(tlc, 'Percentage Difference')
+      station_rec.append(model_entry_exits)
+      station_rec.append(diff)
+      station_rec.append(percent_diff)
+
+    # Save shape with new record
+    output_sf.record(*station_rec)
+    output_sf.shape(shape_rec.shape)
+
+  source_sf.close()
+  output_sf.close()
 
 def main():
   # parse_station_shapefile()
@@ -226,7 +258,8 @@ def main():
   # draw_zone_to_station('GB')
 
   # assign_trips_to_stations("gm_rail_2025_test", "NW")
-  compare_model_trips_to_entry_exit("gm_rail_2025_test_aggregated", "NW")
+  # compare_model_trips_to_entry_exit("gm_rail_2025_test_aggregated", "NW")
+  create_model_entry_exits_shapefile("gm_rail_2025_test_aggregated")
 
 if __name__ == "__main__":
   main()
