@@ -1,4 +1,4 @@
-from math import log, exp, floor
+from math import log, exp, ceil
 import time
 import multiprocessing as mp
 from os import getpid
@@ -13,13 +13,11 @@ from trip_end import get_zone_list
 def set_fork():
   """Ensure we use 'fork' on supported systems (this allows shared global read-only memory)"""
 
-  pass
-
-  # if mp.get_start_method(allow_none=True) != 'fork':
-  #   try:
-  #     mp.set_start_method('fork', force=True)
-  #   except RuntimeError:
-  #     print("Warning: 'fork' not available. Memory usage will be high.")
+  if mp.get_start_method(allow_none=True) != 'fork':
+    try:
+      mp.set_start_method('fork', force=True)
+    except RuntimeError:
+      print("Warning: 'fork' not available. Memory usage will be high.")
 
 def init_worker(shared_trip_model_instance):
   """
@@ -169,7 +167,7 @@ class TripModel:
     set_fork()
 
     # Calculate indices and corresponding tasks to inititate
-    index_incr = floor(len(self.zone_list)/cores)
+    index_incr = ceil(len(self.zone_list)/cores)
     tasks = []
     for core in range(cores):
       start = index_incr*core
@@ -272,7 +270,7 @@ class TripModel:
     set_fork()
 
     # Calculate indices and corresponding tasks to initiate
-    index_incr = floor(len(self.zone_list)/cores)
+    index_incr = ceil(len(self.zone_list)/cores)
     tasks = []
     for core in range(cores):
       start = index_incr*core

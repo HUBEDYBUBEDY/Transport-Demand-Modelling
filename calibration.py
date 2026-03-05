@@ -100,7 +100,7 @@ class RailParamsCalibration:
 
     self.log.to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/log.csv")
 
-  def simulated_annealing(self, N: int = 0, resume: bool = False) -> None:
+  def simulated_annealing(self, N: int = 0, resume: bool = False, cores: int = 12) -> None:
     """Start simulated annealing for given accuracy and number of iterations"""
 
     print("===== Initialising Simulated Annealing: =====")
@@ -155,7 +155,7 @@ class RailParamsCalibration:
       # Run simulation and determine accuracy
       print(f"===== Simulation {len(self.log)-START+1}/{N}: =====")
       trip_model.rail.set_params(self.params)
-      get_total_trips_I_L_df(trip_model, test, "Interpeak")
+      get_total_trips_I_L_df(trip_model, test, "Interpeak", cores)
       get_trip_difference(test)
       new_abs_diff, new_diff = get_trip_average_difference(test)
       print(f"===== Simulation {len(self.log)} complete with {new_diff}% average difference =====")
@@ -391,26 +391,34 @@ def get_parser() -> ArgumentParser:
     action="store_true",
     help="Will resume current simulated annealing run if set (ignores N)"
   )
+  parser.add_argument(
+    "-c",
+    default=12,
+    type=int,
+    help="Number of cores to use in multiprocessing"
+  )
 
   return parser
 
 
 def main():
-  # # ===== Trip distance generation =====
-  # source = "gb_rail_2015"
-  # region = "GB"
-  # year = 2015
-  # test = "gb_rail_2015_calibration"
+  # ===== Trip distance generation =====
+  source = "gb_rail_2015"
+  region = "GB"
+  year = 2015
+  test = "gb_rail_2015_calibration"
 
-  # parser = get_parser()
+  parser = get_parser()
 
-  # # Use command line spec, otherwise run main code
-  # args = parser.parse_args()
-  # if args.N != 0 or args.r == True:
-  #   # Run simulated annealing for specified number of simulations
-  #   rail_params_calibration = RailParamsCalibration()
-  #   rail_params_calibration.simulated_annealing(args.N, args.r)
-  #   return
+  # Use command line spec, otherwise run main code
+  args = parser.parse_args()
+  if args.N != 0 or args.r == True:
+    # Run simulated annealing for specified number of simulations
+    rail_params_calibration = RailParamsCalibration()
+    rail_params_calibration.simulated_annealing(args.N, args.r, args.c)
+    return
+  else:
+    print("Need N>0 or resume!")
 
   # get_trip_difference("simulated_annealing/33")
   # abs_diff, diff = get_trip_average_difference("simulated_annealing/33")
@@ -434,17 +442,17 @@ def main():
   # get_trip_difference(test)
 
   # ===== Trip matrix generation =====
-  source = "gm_rail_2025"
-  region = "NW"
-  year = 2015
-  test = "gm_rail_2025_test_aggregated"
-
-  # source = "gb_rail_2015"
-  # region = "GB"
+  # source = "gm_rail_2025"
+  # region = "NW"
   # year = 2015
-  # test = "gb_rail_2015_shared_pool_test"
+  # test = "gm_rail_2025_test_aggregated"
 
-  get_total_trips_I_J_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak", 6)
+  source = "gb_rail_2015"
+  region = "GB"
+  year = 2015
+  test = "gb_rail_2015_shared_pool_test"
+
+  get_total_trips_I_J_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak", 1)
 
   # get_total_trips_I_L_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak", 10)
   # get_trip_difference(test)
