@@ -374,6 +374,36 @@ def get_total_trips_I_J_df(trip_model: TripModel, test: str, peak: Peak, cores: 
 def read_total_trips_I_J(test: str) -> pd.DataFrame:
   return pd.read_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/station_assignment/{test}.csv", index_col=0)
 
+def extend_log(data: Literal['new', 'initial']) -> pd.DataFrame:
+  if data == 'initial':
+    log_name = 'initial_log'
+    results_table_path = 'simulated_annealing/initial_simulated_annealing'
+  else:
+    log_name = 'log'
+    results_table_path = 'simulated_annealing'
+
+  # Read in existing logs
+  log_path = f"{CALIBRATION_PATH}/{PARAMS_PATH}/{log_name}.csv"
+  log = pd.read_csv(log_path, index_col='Index')
+  additional_cols = {band: {} for band in NTS_BANDS}
+  print(log)
+
+  # For each log, read corresponding results table, save percentage difference per band
+  for i in range(1,len(log)):
+    row = log.loc[i]
+    results_table = pd.read_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/{results_table_path}/{i}.csv", index_col=0)
+    
+    for band in NTS_BANDS:
+      percent_diff = results_table.loc['Percentage Difference'][band]
+      additional_cols[band][i] = percent_diff
+
+  # Add columns for percentage difference per band
+  for band in NTS_BANDS:
+    log[band] = log.index.map(additional_cols[band])
+
+  print(log)
+  log.to_csv(log_path)
+
 def get_parser() -> ArgumentParser:
   parser = ArgumentParser(
     prog="Calibrate",
@@ -402,20 +432,20 @@ def get_parser() -> ArgumentParser:
 
 
 def main():
-  # ===== Trip distance generation =====
-  parser = get_parser()
+  # # ===== Trip distance generation =====
+  # parser = get_parser()
 
-  # Use command line spec, otherwise run main code
-  args = parser.parse_args()
-  if args.N != 0 or args.r == True:
-    # Run simulated annealing for specified number of simulations
-    rail_params_calibration = RailParamsCalibration()
-    rail_params_calibration.simulated_annealing(args.N, args.r, args.c)
-    return
-  else:
-    print("Need N>0 or resume!")
+  # # Use command line spec, otherwise run main code
+  # args = parser.parse_args()
+  # if args.N != 0 or args.r == True:
+  #   # Run simulated annealing for specified number of simulations
+  #   rail_params_calibration = RailParamsCalibration()
+  #   rail_params_calibration.simulated_annealing(args.N, args.r, args.c)
+  #   return
+  # else:
+  #   print("Need N>0 or resume!")
 
-  return
+  # return
 
   # source = "gb_rail_2015"
   # region = "GB"
@@ -458,6 +488,19 @@ def main():
 
   # get_total_trips_I_L_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak", 1)
   # get_trip_difference(test)
+
+
+  # ===== Extending logs =====
+  # # Test manual set of params
+  # manual_params = RailParams(speed={1: 35, 2: 40, 3: 80, 4: 30, 5: 80, 6: 40, 7: 80, 8: 70, 9: 40, 10: 80, 11: 70, 12: 90, 13: 80},interchange={1: 0.612257812783177, 2: 0.7204551803749196, 3: 1.042909878477984, 4: 0.8546672867963095, 5: 0.2303181822329196, 6: 1.1573293942178773, 7: 1.0354359985999513, 8: 0.7428163973992317, 9: 2.2817498475722764, 10: 2.0718478503946907, 11: 2.3831507150171016, 12: 2.5526211272616552, 13: 3.5653135558669797},cost={1: 80, 2: 80, 3: 30, 4: 30, 5: 40, 6: 40, 7: 45, 8: 20, 9: 35, 10: 30, 11: 15, 12: 20, 13: 5})
+  # trip_model = TripModel(source, region, year, "Rail", manual_params)
+  # get_total_trips_df(trip_model, "manual_test", "Interpeak")
+  # get_trip_difference("manual_test")
+  # abs_diff, diff = get_trip_average_difference("manual_test")
+  # print(f"Average diff: {diff}, Absolute: {abs_diff}")
+
+
+  extend_log('new')
 
 if __name__ == "__main__":
   main()
