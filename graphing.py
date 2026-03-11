@@ -4,7 +4,7 @@ import numpy as np
 from typing import Literal
 
 from calibration import CALIBRATION_PATH, PARAMS_PATH, RESULTS_PATH, Param, NTS_BANDS
-from shared import DISTANCE_BANDS
+from shared import DISTANCE_BANDS, DISTANCE_BANDS_TO_NAME
 
 GRAPHS_PATH = "graphs"
 
@@ -97,7 +97,7 @@ def generate_param_graph(param: Param, data: Literal['new', 'initial'], start: i
   for band in DISTANCE_BANDS:
     scale = (band-1)/(len(DISTANCE_BANDS)-1)
     colour = (1-scale, 0, scale)
-    ax.plot(merged[str(band)], label = str(band), color=colour)
+    ax.plot(merged[str(band)], label = DISTANCE_BANDS_TO_NAME[band], color=colour)
   ax.set_xlabel('Iteration')
   ax.set_ylabel(f'{param}')
 
@@ -109,8 +109,8 @@ def generate_param_graph(param: Param, data: Literal['new', 'initial'], start: i
 
 def main():
   # generate_percent_diff_graph('new', 1, 100)
-  generate_split_percent_diff_graph('new', 0, 250)
-  # generate_param_graph('cost', 'new', 0, 250)
+  # generate_split_percent_diff_graph('new', 0, 250)
+  generate_param_graph('cost', 'new', 0, 250)
 
 if __name__ == "__main__":
   main()
