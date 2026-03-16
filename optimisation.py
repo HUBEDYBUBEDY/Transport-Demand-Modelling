@@ -45,6 +45,10 @@ def main():
   else:
     print(f"===== Running {args.t} with {args.c} cores: =====")
 
+    # source = "gm_rail_2025"
+    # region = "NW"
+    # test = "gm_rail_2025_test"
+
     # source = "gb_rail_2015"
     # region = "GB"
     # test = "gb_rail_2015_test"
