@@ -127,7 +127,7 @@ class RailParamsCalibration:
     print(self.params)
 
     prev_diff = self.inital_log['diff']
-    trip_model = TripModel("gb_rail_2015", "GB", 2015, "Rail", self.params)
+    trip_model = TripModel("gb_rail_2015", "GB", 2015, "Rail", "Interpeak", self.params)
 
     while(len(self.log) <= END):
       test = f"simulated_annealing/{len(self.log)}"
@@ -154,8 +154,8 @@ class RailParamsCalibration:
 
       # Run simulation and determine accuracy
       print(f"===== Simulation {len(self.log)-START+1}/{N}: =====")
-      trip_model.rail.set_params(self.params)
-      get_total_trips_I_L_df(trip_model, test, "Interpeak", cores)
+      trip_model.rail.generate_disutility_model(self.params)
+      get_total_trips_I_L_df(trip_model, test, cores)
       get_trip_difference(test)
       new_abs_diff, new_diff = get_trip_average_difference(test)
       print(f"===== Simulation {len(self.log)} complete with {new_diff}% average difference =====")
@@ -291,14 +291,14 @@ def get_total_trips_nts_bands(ntm_total_trips: dict[int, int]):
 
   return ntm_total_trips_nts_bands
 
-def get_total_trips_I_L_df(trip_model: TripModel, test: str, peak: Peak, cores: int = 10) -> pd.DataFrame:
+def get_total_trips_I_L_df(trip_model: TripModel, test: str, cores: int = 10) -> pd.DataFrame:
   """Generate total yearly trips with model, create dataframe to compare with NTS"""
 
   # Get NTS total yearly trips by rail for each NTS distance band in 2015
   nts_total_trips = get_nts_total_trips()
 
   # Generate average daily trips by rail for each NTM distance band in 2015 using model
-  ntm_total_trips = trip_model.get_total_trips_I_L(peak, cores)
+  ntm_total_trips = trip_model.get_total_trips_I_L(cores)
 
   # Convert to NTS distance bands
   ntm_total_trips_nts_bands = get_total_trips_nts_bands(ntm_total_trips)
@@ -359,11 +359,11 @@ def get_trip_average_difference(test: str) -> tuple[int, float]:
 
   return (average_absolute_diff, average_percentage_diff)
 
-def get_total_trips_I_J_df(trip_model: TripModel, test: str, peak: Peak, cores: int = 10) -> pd.DataFrame:
+def get_total_trips_I_J_df(trip_model: TripModel, test: str, cores: int = 10) -> pd.DataFrame:
   """Generate yearly trips between each NTEM zone pair, save to csv"""
 
   # Generate total yearly trips between each NTEM zone pair
-  total_trips_I_J = trip_model.get_all_trips_I_J(peak, cores)
+  total_trips_I_J = trip_model.get_all_trips_I_J(cores)
 
   trips_df = pd.DataFrame.from_dict(total_trips_I_J)
 
@@ -428,8 +428,8 @@ def main():
 
   # # Test manual set of params
   # manual_params = RailParams(speed={1: 35, 2: 40, 3: 80, 4: 30, 5: 80, 6: 40, 7: 80, 8: 70, 9: 40, 10: 80, 11: 70, 12: 90, 13: 80},interchange={1: 0.612257812783177, 2: 0.7204551803749196, 3: 1.042909878477984, 4: 0.8546672867963095, 5: 0.2303181822329196, 6: 1.1573293942178773, 7: 1.0354359985999513, 8: 0.7428163973992317, 9: 2.2817498475722764, 10: 2.0718478503946907, 11: 2.3831507150171016, 12: 2.5526211272616552, 13: 3.5653135558669797},cost={1: 80, 2: 80, 3: 30, 4: 30, 5: 40, 6: 40, 7: 45, 8: 20, 9: 35, 10: 30, 11: 15, 12: 20, 13: 5})
-  # trip_model = TripModel(source, region, year, "Rail", manual_params)
-  # get_total_trips_df(trip_model, "manual_test", "Interpeak")
+  # trip_model = TripModel(source, region, year, "Rail", "Interpeak", manual_params)
+  # get_total_trips_df(trip_model, "manual_test")
   # get_trip_difference("manual_test")
   # abs_diff, diff = get_trip_average_difference("manual_test")
   # print(f"Average diff: {diff}, Absolute: {abs_diff}")
@@ -438,7 +438,7 @@ def main():
   # parse_mode_distance()
 
   # # 2: Get dataframe with total trips from model
-  # get_total_trips_I_L_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak")
+  # get_total_trips_I_L_df(TripModel(source, region, year, "Rail", "Interpeak", RailParams()), test)
 
   # # 3: Calculate difference between NTS and model trips
   # get_trip_difference(test)

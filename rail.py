@@ -1,4 +1,8 @@
-from shared import METRES_TO_MILES, VOT_COMMUTING, VOT_BUSINESS, VOT_OTHER, Peak, Type, Purpose, read_dict
+import time
+
+from shared import METRES_TO_MILES, VOT_COMMUTING, VOT_BUSINESS, VOT_OTHER, Peak, Type, Purpose, read_dict, ZoneType, Code
+from distance import Distance
+from trip_end import get_zone_list
 
 # NO AVAILABLE DATA, use best estimates based on online sources for each distance band
 AVERAGE_RAIL_SPEED_MPH_BASE = {
@@ -95,19 +99,23 @@ class Rail:
   average_interchanges: dict[int, float]
   average_cost_per_mile: dict[int, int]
 
-  def __init__(self, params: RailParams = RailParams()):
+  disutility_matrix: dict[Code, dict[Code, float]]
+
+  def __init__(self, zone_list: list[ZoneType], distance: Distance, peak: Peak, params: RailParams = RailParams()):
     self.access_egress = read_dict("model_data/rail/access_egress_times.csv")
     self.wait_peak = read_dict("model_data/rail/wait_times_peak.csv")
     self.wait_interpeak = read_dict("model_data/rail/wait_times_interpeak.csv")
 
-    self.set_params(params)
+    self.generate_disutility_model(zone_list, distance, peak, params)
 
-  def set_params(self, params: RailParams) -> None:
+  def generate_disutility_model(self, zone_list: list[ZoneType], distance: Distance, peak: Peak, params: RailParams) -> None:
     print("Setting params to:")
     print(params)
     self.average_rail_speed_mph = params.speed if params.speed != None else AVERAGE_RAIL_SPEED_MPH_BASE
     self.average_interchanges = params.interchange if params.interchange != None else AVERAGE_INTERCHANGES_BASE
     self.average_cost_per_mile = params.cost if params.cost != None else AVERAGE_COST_PER_MILE_BASE
+
+    self.disutility_matrix = self.generate_disutility_matrix(zone_list, distance, peak)
 
   def get_ridetime(self, distance: float, distance_band: int) -> float:
     """Get ridetime in minutes given a distance in metres"""
@@ -151,34 +159,71 @@ class Rail:
 
     return distance * METRES_TO_MILES * self.average_cost_per_mile[distance_band]
 
-  def get_disutility(self, origin: Type, destination: Type, distance: float, distance_band: int, peak: Peak) -> float:
-    """Get rail disutility in generalised minutes"""
+  def calculate_disutility(self, origin: Type, destination: Type, distance: float, distance_band: int, peak: Peak) -> float:
+    """Calculate rail disutility in generalised minutes"""
 
     time_components = self.get_time_components(origin, destination, distance, distance_band, peak)
     money_costs = self.get_money_costs(distance, distance_band)
 
     return time_components + money_costs/VALUE_OF_TIME
 
+  def generate_disutility_matrix(self, zone_list: list[ZoneType], distance: Distance, peak: Peak) -> None:
+    print(f"Generating disutility matrix...")
+    start = time.process_time()
+
+    disutility_matrix = {origin.code: {destination.code: 0 for destination in zone_list} for origin in zone_list}
+
+    for origin in zone_list:
+      for destination in zone_list:
+        distance_i_j = distance.get_i_j(origin.code, destination.code)
+        distance_band_i_j = distance.get_band_i_j(origin.code, destination.code)
+        disutility_matrix[origin.code][destination.code] = self.calculate_disutility(origin.type, destination.type, distance_i_j, distance_band_i_j, peak)
+
+    end = time.process_time()
+    print(f"Completed generating disutility matrix in: {end - start}s")
+
+    return disutility_matrix
+
+  def get_disutility(self, origin: Code, destination: Code) -> float:
+    """Get rail disutility in generalised minutes from precalculated matrix"""
+
+    return self.disutility_matrix[origin][destination]
+
 
 def main():
-  RAIL = Rail()
 
-  print(RAIL.get_ridetime(100000, 10))
+  zone_list = get_zone_list('NW', "gm_rail_2025")
+  distance = Distance('NW', zone_list)
 
-  print(RAIL.get_access_egress(2, 3, 'Interpeak'))
+  RAIL = Rail(zone_list, distance, 'Interpeak')
 
-  print(RAIL.get_wait(1,13,'Peak'))
-  print(RAIL.get_wait(17,1,'Interpeak'))
+  for origin in zone_list:
+    for destination in zone_list:
+      precalculated = RAIL.get_disutility(origin.code, destination.code)
+      calculated = RAIL.calculate_disutility(origin.type, destination.type, distance.get_i_j(origin.code, destination.code), distance.get_band_i_j(origin.code, destination.code), 'Interpeak')
 
-  print(RAIL.get_interconnect(3))
+      if(precalculated != calculated):
+        print(f"ERROR: precalculated does not match calculated for zone pair: {origin}, {destination}")
 
-  print(RAIL.get_time_components(1, 1, 1000, 1, 'Peak'))
+  print("TEST COMPLETE")
 
-  print(RAIL.get_money_costs(1000, 1))
+  # ===== Unit tests =====
+  # print(RAIL.get_ridetime(100000, 10))
 
-  print(VALUE_OF_TIME)
+  # print(RAIL.get_access_egress(2, 3, 'Interpeak'))
 
-  print(RAIL.get_disutility(1, 1, 1000, 1, 'Peak'))
+  # print(RAIL.get_wait(1,13,'Peak'))
+  # print(RAIL.get_wait(17,1,'Interpeak'))
+
+  # print(RAIL.get_interconnect(3))
+
+  # print(RAIL.get_time_components(1, 1, 1000, 1, 'Peak'))
+
+  # print(RAIL.get_money_costs(1000, 1))
+
+  # print(VALUE_OF_TIME)
+
+  # print(RAIL.calculate_disutility(1, 1, 1000, 1, 'Peak'))
 
 
 if __name__ == "__main__":
