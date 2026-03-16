@@ -37,22 +37,45 @@ class TripModel:
   rail: Rail
   distance: Distance
   sensitivity: Sensitivity
-  size: SizeReader
+  size_matrix: dict[Code, dict[Code, float]]
 
   def __init__(self, source: str, region: Region, year: int, mode: Mode, peak: Peak, rail_params: RailParams = RailParams()):
     print(f"===== Initialising Trip Model for {source} in {region}: =====")
     start = time.process_time()
 
-    self.zone_list: list[Zone] = get_zone_list(region, source)
+    self.zone_list = get_zone_list(region, source)
 
-    self.distance: Distance = Distance(region, self.zone_list)
-    self.rail: Rail = Rail(self.zone_list, self.distance, peak, rail_params)
+    self.distance = Distance(region, self.zone_list)
+    self.rail = Rail(self.zone_list, self.distance, peak, rail_params)
 
-    self.sensitivity: Sensitivity = Sensitivity(mode)
-    self.size: SizeReader = SizeReader(year)
+    self.sensitivity = Sensitivity(mode)
+    self.size_matrix = self.generate_size_matrix(year)
 
     end = time.process_time()
     print(f"===== Trip Model initialised in {end - start}s =====")
+
+  def generate_size_matrix(self, year: int):
+    size = SizeReader(year)
+
+    print(f"Generating size matrix...")
+    start = time.process_time()
+
+    size_matrix = {origin.code: {} for origin in self.zone_list}
+
+    for origin in self.zone_list:
+      for destination in self.zone_list:
+        distance_band = self.distance.get_band_i_j(origin.code, destination.code)
+        sensitivity_A = self.sensitivity.A[distance_band]
+        origin_weight = size.get_origin_weight(origin, distance_band)
+        max_origin_weight = size.get_max_origin_weight(destination, distance_band)
+
+        if(max_origin_weight > 0):
+          size_matrix[origin.code][destination.code] = -(1/sensitivity_A) * log(origin_weight / max_origin_weight)
+
+    end = time.process_time()
+    print(f"Completed generating size matrix in: {end - start}s")
+
+    return size_matrix
 
   def get_disutility_i_j_l(self, origin: Zone, destination: Zone) -> float:
     """Get disutility of travel between zones (i, j) at distance band (l) from logsum of modal disutilities
@@ -68,17 +91,11 @@ class TripModel:
 
     return self.rail.get_disutility(origin.code, destination.code)
 
-  def get_size_i_j_l(self, origin: Zone, destination: Zone, distance_band: int) -> float:
+  def get_size_i_j_l(self, origin: Zone, destination: Zone) -> float:
     """Get importance of travel between zones (i, j) at distance band (l) given geography of country
      and volume of attractions at destination"""
 
-    sensitivity_A = self.sensitivity.A[distance_band]
-    origin_weight = self.size.get_origin_weight(origin, distance_band)
-    max_origin_weight = self.size.get_max_origin_weight(destination, distance_band)
-
-    size_i_j_l = -(1/sensitivity_A) * log(origin_weight / max_origin_weight)
-
-    return size_i_j_l
+    return self.size_matrix[origin.code][destination.code]
 
   def get_disutility_i_l(self, origin: Zone, distance_band: int) -> float:
     """Get disutility of travel from zone (i) at distance band (l) from logsum of disutilities
@@ -90,7 +107,7 @@ class TripModel:
 
     for destination in self.distance.get_zones_i_l(origin.code, distance_band):
       disutility_i_J_l = self.get_disutility_i_j_l(origin, destination)
-      size_i_J_l = self.get_size_i_j_l(origin, destination, distance_band)
+      size_i_J_l = self.get_size_i_j_l(origin, destination)
 
       disutility_logsum += exp(-sensitivity_A * (disutility_i_J_l + size_i_J_l))
 
@@ -201,13 +218,13 @@ class TripModel:
     trip_productions_i_l = self.get_trip_productions_i_l(origin, distance_band)
     sensitivity_A = self.sensitivity.A[distance_band]
     disutility_i_j_l = self.get_disutility_i_j_l(origin, destination)
-    size_i_j_l = self.get_size_i_j_l(origin, destination, distance_band)
+    size_i_j_l = self.get_size_i_j_l(origin, destination)
 
     disutility_sum_i_J_l = 0
 
     for other_destination in self.distance.get_zones_i_l(origin.code, distance_band):
       disutility_i_J_l = self.get_disutility_i_j_l(origin, other_destination)
-      size_i_J_l = self.get_size_i_j_l(origin, other_destination, distance_band)
+      size_i_J_l = self.get_size_i_j_l(origin, other_destination)
 
       disutility_sum_i_J_l += exp(-sensitivity_A * (disutility_i_J_l + size_i_J_l))
 
@@ -302,15 +319,25 @@ class TripModel:
     return trips_I_J
 
 def main():
-  test = "gb_rail_2015"
-  region = 'GB'
+  test = "gm_rail_2025"
+  region = 'NW'
   year = 2015
 
   # 1: Create model using parsed trip end data
   trip_model = TripModel(test, region, year, "Rail", 'Interpeak')
 
+  # for origin in trip_model
+
+
+  # test = "gb_rail_2015"
+  # region = 'GB'
+  # year = 2015
+
+  # # 1: Create model using parsed trip end data
+  # trip_model = TripModel(test, region, year, "Rail", 'Interpeak')
+
   # 2: Generate trips between all origin/destination zone pairs (I, J)
-  trips_I_J = trip_model.get_all_trips_I_J(10)
+  # trips_I_J = trip_model.get_all_trips_I_J(10)
   # trips_I_L = trip_model.get_total_trips_I_L(10)
 
   # # (Testing):
@@ -320,7 +347,7 @@ def main():
   # print(zone_2)
 
   # print(trip_model.get_disutility_i_j_l(zone_1, zone_2))
-  # print(trip_model.get_size_i_j_l(zone_1, zone_2, 2))
+  # print(trip_model.get_size_i_j_l(zone_1, zone_2))
   # print(trip_model.get_disutility_i_l(zone_1, 2))
   # print(trip_model.get_trip_productions_i_l(zone_1, 2))
 
