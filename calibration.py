@@ -454,10 +454,10 @@ def main():
   year = 2015
   test = "gb_rail_2015_test"
 
-  # get_total_trips_I_L_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak", 1)
-  # get_trip_difference(test)
+  get_total_trips_I_L_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak", 10)
+  get_trip_difference(test)
 
-  get_total_trips_I_J_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak", 10)
+  # get_total_trips_I_J_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak", 10)
 
 if __name__ == "__main__":
   main()

@@ -1,5 +1,6 @@
 import time
 import random
+import pandas as pd
 
 from distance import Distance
 from shared import Region
@@ -48,7 +49,12 @@ def compare_str_int_keys(region: Region, iterations: int):
 
 
 def main():
-  compare_str_int_keys("GB", 10000000)
+  # compare_str_int_keys("GB", 10000000)
+
+  gb_results_df = pd.read_csv("calibration_data/results/station_assignment/gb_rail_2015_test.csv", index_col=0)
+  gb_results_df_sum = gb_results_df.sum()
+  print(gb_results_df_sum)
+  print(gb_results_df_sum.sum())
 
 if __name__ == "__main__":
   main()

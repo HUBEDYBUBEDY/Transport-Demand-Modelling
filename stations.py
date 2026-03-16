@@ -1,5 +1,6 @@
 import pandas as pd
 import shapefile as shp
+import time
 
 from shared import Coord, Region, Code
 from trip_end import TRIP_END_PATH, parse_entry_exit_csv
@@ -171,9 +172,18 @@ def draw_zone_to_station(region: Region):
 def assign_trips_to_stations(test: str, region: Region) -> dict[TLC, float]:
   """Read trips csv and assign to nearest station"""
 
+  print(f"===== Reading {test} trip matrix csv for {region}... =====")
+  start_time = time.time()
+
   total_trips_df = read_total_trips_I_J(test)
   total_trips_dict = total_trips_df.to_dict()
   nearest_stations = get_nearest_stations_to_zones(region)
+
+  end_time = time.time()
+  print(f"===== Completed in {end_time-start_time} =====")
+
+  print(f"===== Assigning to stations... =====")
+  start_time = time.time()
 
   model_entry_exits = {station: 0 for station in nearest_stations.values()}
 
@@ -185,6 +195,9 @@ def assign_trips_to_stations(test: str, region: Region) -> dict[TLC, float]:
 
       # 2. add exits to destination station
       model_entry_exits[nearest_stations[destination]] += trips
+
+  end_time = time.time()
+  print(f"===== Completed in {end_time-start_time} =====")
 
   return model_entry_exits
 
@@ -250,6 +263,9 @@ def create_model_entry_exits_shapefile(test: str) -> pd.DataFrame:
   output_sf.close()
 
 def main():
+  test = "gb_rail_2015_test"
+  region = 'GB'
+
   # parse_station_shapefile()
   # print(get_station_info())
   # print(get_station_list())
@@ -257,9 +273,8 @@ def main():
   # print(get_nearest_stations_to_zones('NW'))
   # draw_zone_to_station('GB')
 
-  # assign_trips_to_stations("gm_rail_2025_test", "NW")
-  # compare_model_trips_to_entry_exit("gm_rail_2025_test_aggregated", "NW")
-  create_model_entry_exits_shapefile("gm_rail_2025_test_aggregated")
+  # compare_model_trips_to_entry_exit(test, region)
+  # create_model_entry_exits_shapefile(test)
 
 if __name__ == "__main__":
   main()
