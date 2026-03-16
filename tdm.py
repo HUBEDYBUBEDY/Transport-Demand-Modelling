@@ -267,31 +267,36 @@ class TripModel:
     print(f"===== Calculating Trip Model for {len(self.zone_list)} zones: =====")
     start_time = time.time()
 
-    set_fork()
+    if cores > 1:
+      set_fork()
 
-    # Calculate indices and corresponding tasks to initiate
-    index_incr = ceil(len(self.zone_list)/cores)
-    tasks = []
-    for core in range(cores):
-      start = index_incr*core
+      # Calculate indices and corresponding tasks to initiate
+      index_incr = ceil(len(self.zone_list)/cores)
+      tasks = []
+      for core in range(cores):
+        start = index_incr*core
 
-      # Ensure end index matches dataset
-      if (core < cores-1):
-        end = index_incr*(core+1)
-      else:
-        end = len(self.zone_list)
+        # Ensure end index matches dataset
+        if (core < cores-1):
+          end = index_incr*(core+1)
+        else:
+          end = len(self.zone_list)
 
-      tasks.append((peak, start, end))
+        tasks.append((peak, start, end))
 
-    # Use Pool to initiate tasks and collect results
-    with mp.Pool(processes=cores, initializer=init_worker, initargs=(self,)) as pool:
-      results = pool.map(TripModel.get_trips_I_J, tasks)
+      # Use Pool to initiate tasks and collect results
+      with mp.Pool(processes=cores, initializer=init_worker, initargs=(self,)) as pool:
+        results = pool.map(TripModel.get_trips_I_J, tasks)
 
-    # Aggregate results for return
-    trips_I_J = {}
-    for partial_trips_I_J in results:
-      for key, value in partial_trips_I_J.items():
-        trips_I_J[key] = value
+      # Aggregate results for return
+      trips_I_J = {}
+      for partial_trips_I_J in results:
+        for key, value in partial_trips_I_J.items():
+          trips_I_J[key] = value
+    else:
+      # Single core, run model for entire zone list in single
+      init_worker(self)
+      trips_I_J = TripModel.get_trips_I_J((peak, 0, len(self.zone_list)))
 
     end_time = time.time()
     print(f"===== Trip Model completed in {end_time - start_time}s =====")

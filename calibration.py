@@ -402,20 +402,20 @@ def get_parser() -> ArgumentParser:
 
 
 def main():
-  # # ===== Trip distance generation =====
-  # parser = get_parser()
+  # ===== Trip distance generation =====
+  parser = get_parser()
 
-  # # Use command line spec, otherwise run main code
-  # args = parser.parse_args()
-  # if args.N != 0 or args.r == True:
-  #   # Run simulated annealing for specified number of simulations
-  #   rail_params_calibration = RailParamsCalibration()
-  #   rail_params_calibration.simulated_annealing(args.N, args.r, args.c)
-  #   return
-  # else:
-  #   print("Need N>0 or resume!")
+  # Use command line spec, otherwise run main code
+  args = parser.parse_args()
+  if args.N != 0 or args.r == True:
+    # Run simulated annealing for specified number of simulations
+    rail_params_calibration = RailParamsCalibration()
+    rail_params_calibration.simulated_annealing(args.N, args.r, args.c)
+    return
+  else:
+    print("Need N>0 or resume!")
 
-  # return
+  return
 
   # source = "gb_rail_2015"
   # region = "GB"
@@ -443,21 +443,6 @@ def main():
   # # 3: Calculate difference between NTS and model trips
   # get_trip_difference(test)
 
-  # ===== Trip matrix generation =====
-  # source = "gm_rail_2025"
-  # region = "NW"
-  # year = 2015
-  # test = "gm_rail_2025_test_optimised"
-
-  source = "gb_rail_2015"
-  region = "GB"
-  year = 2015
-  test = "gb_rail_2015_test"
-
-  get_total_trips_I_L_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak", 10)
-  get_trip_difference(test)
-
-  # get_total_trips_I_J_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak", 10)
 
 if __name__ == "__main__":
   main()
