@@ -59,14 +59,14 @@ class TripModel:
      for each zone pair and distance band (ijl) (Currently only implemented for rail)"""
 
     # sensitivity_M = self.sensitivity.M[distance_band]
-    rail_disutility = self.rail.get_disutility(origin.code, destination.code)
+    # rail_disutility = self.rail.get_disutility(origin.code, destination.code)
 
-    # Since we are only implementing for rail, we do not need to implement the logsum as follows:
-    # -(1/sensitivity_M) * log(exp(-sensitivity_M * rail_disutility))
-    # This simplifies to:
-    disutility_i_j_l = rail_disutility
+    # # Since we are only implementing for rail, we do not need to implement the logsum as follows:
+    # # -(1/sensitivity_M) * log(exp(-sensitivity_M * rail_disutility))
+    # # This simplifies to:
+    # disutility_i_j_l = rail_disutility
 
-    return disutility_i_j_l
+    return self.rail.get_disutility(origin.code, destination.code)
 
   def get_size_i_j_l(self, origin: Zone, destination: Zone, distance_band: int) -> float:
     """Get importance of travel between zones (i, j) at distance band (l) given geography of country
