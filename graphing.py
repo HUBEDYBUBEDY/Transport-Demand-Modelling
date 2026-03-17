@@ -2,6 +2,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
 from typing import Literal
+from argparse import ArgumentParser
 
 from calibration import CALIBRATION_PATH, PARAMS_PATH, RESULTS_PATH, Param, NTS_BANDS
 from shared import DISTANCE_BANDS, DISTANCE_BANDS_TO_NAME
@@ -24,12 +25,15 @@ def read_log(data: Literal['new', 'initial'], start: int, end: int):
   
   if start != -1:
     log.drop(log.index[:start], inplace=True)
+
   if end != -1:
-    log.drop(log.index[end:], inplace=True)
+    log.drop(log.index[(end-start+1):], inplace=True)
 
   return log
 
 def generate_percent_diff_graph(data: Literal['new', 'initial'], start: int = -1, end: int = -1):
+  print(f"Generating % diff graph from {start} to {end}...")
+
   log = read_log(data, start, end)
   log.reset_index(drop=True, inplace=True)
   log.drop(log[log['accept'] == 'ignored'].index, inplace=True)
@@ -59,6 +63,8 @@ def generate_percent_diff_graph(data: Literal['new', 'initial'], start: int = -1
   plt.savefig(f"{CALIBRATION_PATH}/{RESULTS_PATH}/{GRAPHS_PATH}/{data}_{start}_{end}_%_difference.png")
 
 def generate_split_percent_diff_graph(data: Literal['new', 'initial'], start: int = -1, end: int = -1):
+  print(f"Generating % diff graph from {start} to {end} split by distance band...")
+
   log = read_log(data, start, end)
   log.reset_index(drop=True, inplace=True)
   log.drop(log[log['accept'] == 'ignored'].index, inplace=True)
@@ -82,6 +88,8 @@ def generate_split_percent_diff_graph(data: Literal['new', 'initial'], start: in
   plt.savefig(f"{CALIBRATION_PATH}/{RESULTS_PATH}/{GRAPHS_PATH}/{data}_{start}_{end}_split_%_difference.png")
 
 def generate_param_graph(param: Param, data: Literal['new', 'initial'], start: int = -1, end: int = -1):
+  print(f"Generating {param} graph from {start} to {end}...")
+
   log = read_log(data, start, end)
   log.drop(log[log['accept'] == 'ignored'].index, inplace=True)
 
@@ -89,7 +97,6 @@ def generate_param_graph(param: Param, data: Literal['new', 'initial'], start: i
   params.rename(columns={'Index': param}, inplace=True)
   
   merged = log.reset_index().merge(params, on=param, how='inner').set_index('Index')
-  print(merged)
 
   fig, ax = plt.subplots()
   fig.suptitle(f'Change in {param} during Simulated Annealing', fontsize=16)
@@ -106,11 +113,52 @@ def generate_param_graph(param: Param, data: Literal['new', 'initial'], start: i
   plt.tight_layout()
   plt.savefig(f"{CALIBRATION_PATH}/{RESULTS_PATH}/{GRAPHS_PATH}/{data}_{start}_{end}_{param}.png")
 
+def get_parser() -> ArgumentParser:
+  parser = ArgumentParser(
+    prog="Graphing",
+    description="Generate graphs based on simulated annealing log data"
+  )
+
+  parser.add_argument(
+    "-t",
+    default='diff',
+    type=str,
+    help="Type of graph from:" \
+    "\n'diff' for % diff" \
+    "\n'split_diff' for % diff split over distance bands" \
+    "\n'speed' for speed parameter over each distance band" \
+    "\n'interchange' for interchange parameter over each distance band" \
+    "\n'cost' for cost parameter over each distance band"
+  )
+  parser.add_argument(
+    "-s",
+    default=-1,
+    type=int,
+    help="Start index"
+  )
+  parser.add_argument(
+    "-e",
+    default=-1,
+    type=int,
+    help="end index"
+  )
+
+  return parser
+
 
 def main():
-  # generate_percent_diff_graph('new', 1, 100)
-  # generate_split_percent_diff_graph('new', 0, 250)
-  generate_param_graph('cost', 'new', 0, 250)
+  # ===== Trip distance generation =====
+  parser = get_parser()
+
+  # Use command line spec
+  args = parser.parse_args()
+  if args.t == 'diff':
+    generate_percent_diff_graph('new', args.s, args.e)
+  elif args.t == 'split_diff':
+    generate_split_percent_diff_graph('new', args.s, args.e)
+  else:
+    generate_param_graph(args.t, 'new', args.s, args.e)
+
 
 if __name__ == "__main__":
   main()
