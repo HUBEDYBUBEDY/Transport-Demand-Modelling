@@ -29,6 +29,21 @@ VOT_OTHER = 522
   13: >300 miles
 """
 DISTANCE_BANDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+DISTANCE_BANDS_TO_NAME = {
+  1:  '<1',
+  2:  '1-2',
+  3:  '2-3',
+  4:  '3-5',
+  5:  '5-10',
+  6:  '10-15',
+  7:  '15-25',
+  8:  '25-35',
+  9:  '35-50',
+  10: '50-100',
+  11: '100-200',
+  12: '200-300',
+  13: '>300',
+}
 
 # Literal type to specify if data is for Peak/Interpeak times
 Peak = Literal['Peak', 'Interpeak']

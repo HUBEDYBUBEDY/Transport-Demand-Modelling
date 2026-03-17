@@ -92,11 +92,16 @@ class RailParamsCalibration:
       self.cost.loc[len(self.cost)] = {str(key): value for key, value in new_values.items()}
       self.cost.to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/cost_params.csv")
 
-  def save_log(self, diff: float, abs_diff: float, accept: Literal['improved', 'walk', 'ignored'], temp: float, start: int, end: int) -> None:
+  def save_log(self, diff: float, abs_diff: float, accept: Literal['improved', 'walk', 'ignored'], temp: float, start: int, end: int, db_diff: dict[str, float]) -> None:
+    index = len(self.log)
+
     if (accept != 'ignored'):
-      self.log.loc[len(self.log)] = {"speed": len(self.speed)-1, "interchange": len(self.interchange)-1, "cost": len(self.cost)-1, "diff": round(diff, 5), "abs_diff": abs_diff, "accept": accept, "temp": temp, "start": start, "end": end}
+      self.log.loc[index] = {"speed": len(self.speed)-1, "interchange": len(self.interchange)-1, "cost": len(self.cost)-1, "diff": round(diff, 5), "abs_diff": abs_diff, "accept": accept, "temp": temp, "start": start, "end": end}
     else:
-      self.log.loc[len(self.log)] = {"speed": -1, "interchange": -1, "cost": -1, "diff": round(diff, 5), "abs_diff": abs_diff, "accept": accept, "temp": temp, "start": start, "end": end}
+      self.log.loc[index] = {"speed": -1, "interchange": -1, "cost": -1, "diff": round(diff, 5), "abs_diff": abs_diff, "accept": accept, "temp": temp, "start": start, "end": end}
+
+    for band in NTS_BANDS:
+      self.loc[index][band] = db_diff[band]
 
     self.log.to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/log.csv")
 
@@ -128,10 +133,9 @@ class RailParamsCalibration:
 
     prev_diff = self.inital_log['diff']
     trip_model = TripModel("gb_rail_2015", "GB", 2015, "Rail", self.params)
+    test = f"simulated_annealing/current"
 
     while(len(self.log) <= END):
-      test = f"simulated_annealing/{len(self.log)}"
-
       # Select random parameter and given number of distance band values in set to adjust
       param_select = randint(1,3)
       if(param_select == 1):    param: Param = "speed"
@@ -156,9 +160,14 @@ class RailParamsCalibration:
       print(f"===== Simulation {len(self.log)-START+1}/{N}: =====")
       trip_model.rail.set_params(self.params)
       get_total_trips_I_L_df(trip_model, test, "Interpeak", cores)
-      get_trip_difference(test)
+      results_table = get_trip_difference(test)
       new_abs_diff, new_diff = get_trip_average_difference(test)
       print(f"===== Simulation {len(self.log)} complete with {new_diff}% average difference =====")
+
+      # Save each
+      db_diff = {}
+      for band in NTS_BANDS:
+        db_diff[band] = results_table.loc['Percentage Difference'][band]
 
       # Probability of exploring non-improved value in random walk
       # prev_diff = 432
@@ -170,18 +179,18 @@ class RailParamsCalibration:
         # If accuracy improved, save new parameters
         print(f"Accuracy improved ({new_diff} < {prev_diff})")
         self.save_param(param)
-        self.save_log(new_diff, new_abs_diff, 'improved', T, START, END)
+        self.save_log(new_diff, new_abs_diff, 'improved', T, START, END, db_diff)
         prev_diff = new_diff
       elif(p > uniform(0, 1)):
         # If accuracy not improved, check for random walk
         print(f"Accuracy not improved ({new_diff} > {prev_diff}), exploring with (p = {p}) in random walk")
         self.save_param(param)
-        self.save_log(new_diff, new_abs_diff, 'explore', T, START, END)
+        self.save_log(new_diff, new_abs_diff, 'explore', T, START, END, db_diff)
         prev_diff = new_diff
       else:
         # Otherwise, restore old parameters
         print(f"Accuracy not improved ({new_diff} > {prev_diff}), restoring old parameters...")
-        self.save_log(new_diff, new_abs_diff, 'ignored', T, START, END)
+        self.save_log(new_diff, new_abs_diff, 'ignored', T, START, END, db_diff)
         self.params = deepcopy(old_params)
 
       T = ALPHA * T
@@ -374,6 +383,36 @@ def get_total_trips_I_J_df(trip_model: TripModel, test: str, peak: Peak, cores: 
 def read_total_trips_I_J(test: str) -> pd.DataFrame:
   return pd.read_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/station_assignment/{test}.csv", index_col=0)
 
+def extend_log(data: Literal['new', 'initial']) -> pd.DataFrame:
+  if data == 'initial':
+    log_name = 'initial_log'
+    results_table_path = 'simulated_annealing/initial_simulated_annealing'
+  else:
+    log_name = 'log'
+    results_table_path = 'simulated_annealing'
+
+  # Read in existing logs
+  log_path = f"{CALIBRATION_PATH}/{PARAMS_PATH}/{log_name}.csv"
+  log = pd.read_csv(log_path, index_col='Index')
+  additional_cols = {band: {} for band in NTS_BANDS}
+  print(log)
+
+  # For each log, read corresponding results table, save percentage difference per band
+  for i in range(1,len(log)):
+    row = log.loc[i]
+    results_table = pd.read_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/{results_table_path}/{i}.csv", index_col=0)
+    
+    for band in NTS_BANDS:
+      percent_diff = results_table.loc['Percentage Difference'][band]
+      additional_cols[band][i] = percent_diff
+
+  # Add columns for percentage difference per band
+  for band in NTS_BANDS:
+    log[band] = log.index.map(additional_cols[band])
+
+  print(log)
+  log.to_csv(log_path)
+
 def get_parser() -> ArgumentParser:
   parser = ArgumentParser(
     prog="Calibrate",
@@ -458,6 +497,10 @@ def main():
 
   # get_total_trips_I_L_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak", 1)
   # get_trip_difference(test)
+
+
+  # # ===== Extending logs =====
+  # extend_log('new')
 
 if __name__ == "__main__":
   main()
