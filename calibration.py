@@ -96,13 +96,14 @@ class RailParamsCalibration:
     index = len(self.log)
 
     if (accept != 'ignored'):
-      self.log.loc[index] = {"speed": len(self.speed)-1, "interchange": len(self.interchange)-1, "cost": len(self.cost)-1, "diff": round(diff, 5), "abs_diff": abs_diff, "accept": accept, "temp": temp, "start": start, "end": end}
+      row = {"speed": len(self.speed)-1, "interchange": len(self.interchange)-1, "cost": len(self.cost)-1, "diff": round(diff, 5), "abs_diff": abs_diff, "accept": accept, "temp": temp, "start": start, "end": end}
     else:
-      self.log.loc[index] = {"speed": -1, "interchange": -1, "cost": -1, "diff": round(diff, 5), "abs_diff": abs_diff, "accept": accept, "temp": temp, "start": start, "end": end}
+      row = {"speed": -1, "interchange": -1, "cost": -1, "diff": round(diff, 5), "abs_diff": abs_diff, "accept": accept, "temp": temp, "start": start, "end": end}
 
     for band in NTS_BANDS:
-      self.loc[index][band] = db_diff[band]
+      row[band] = db_diff[band]
 
+    self.log.loc[index] = row
     self.log.to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/log.csv")
 
   def simulated_annealing(self, N: int = 0, resume: bool = False, cores: int = 12) -> None:
@@ -347,6 +348,8 @@ def get_trip_difference(test: str) -> pd.DataFrame:
   calibration_df.to_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/{test}.csv")
 
   print(calibration_df)
+
+  return calibration_df
 
 def get_trip_average_difference(test: str) -> tuple[int, float]:
   # Read in the existing dataframe
