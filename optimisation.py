@@ -53,10 +53,10 @@ def main():
     # region = "GB"
     # test = "gb_rail_2015_test"
 
-    # get_total_trips_I_L_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak", 1)
+    get_total_trips_I_L_df(TripModel(args.s, args.r, 2015, "Rail", "Interpeak", cores=args.c), args.t, args.c)
     # get_trip_difference(test)
 
-    get_total_trips_I_J_df(TripModel(args.s, args.r, 2015, "Rail", "Interpeak", RailParams()), args.t, args.c)
+    # get_total_trips_I_J_df(TripModel(args.s, args.r, 2015, "Rail", "Interpeak", cores=args.c), args.t, args.c)
 
 if __name__ == "__main__":
   main()
