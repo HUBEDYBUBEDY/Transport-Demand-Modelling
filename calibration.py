@@ -159,7 +159,7 @@ class RailParamsCalibration:
 
       # Run simulation and determine accuracy
       print(f"===== Simulation {len(self.log)-START+1}/{N}: =====")
-      trip_model.rail.generate_disutility_model(self.params)
+      trip_model.generate_disutility_model(self.params)
       get_total_trips_I_L_df(trip_model, test, cores)
       results_table = get_trip_difference(test)
       new_abs_diff, new_diff = get_trip_average_difference(test)

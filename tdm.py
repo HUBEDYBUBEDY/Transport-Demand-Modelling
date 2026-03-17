@@ -33,6 +33,7 @@ def init_worker(shared_trip_model_instance):
   _GLOBAL_TRIP_MODEL = shared_trip_model_instance
 
 class TripModel:
+  peak: Peak
   zone_list: list[Zone]
   rail: Rail
   distance: Distance
@@ -42,6 +43,7 @@ class TripModel:
   def __init__(self, source: str, region: Region, year: int, mode: Mode, peak: Peak, rail_params: RailParams = RailParams()):
     print(f"===== Initialising Trip Model for {source} in {region}: =====")
     start = time.process_time()
+    self.peak = peak
 
     self.zone_list = get_zone_list(region, source)
 
@@ -53,6 +55,9 @@ class TripModel:
 
     end = time.process_time()
     print(f"===== Trip Model initialised in {end - start}s =====")
+
+  def generate_disutility_model(self, params: RailParams):
+    self.rail.generate_disutility_model(self.zone_list, self.distance, self.peak, params)
 
   def generate_size_matrix(self, year: int):
     size = SizeReader(year)
