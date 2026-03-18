@@ -51,10 +51,17 @@ def compare_str_int_keys(region: Region, iterations: int):
 def main():
   # compare_str_int_keys("GB", 10000000)
 
-  gb_results_df = pd.read_csv("calibration_data/results/station_assignment/gb_rail_2015_test.csv", index_col=0)
-  gb_results_df_sum = gb_results_df.sum()
-  print(gb_results_df_sum)
-  print(gb_results_df_sum.sum())
+  # Total trip-end productions
+  gb_2015_trip_end = pd.read_csv("trip_end_data/gb_rail_2015_parsed.csv")
+  print("===== Trip-end data: =====")
+  print("Origin sum:", gb_2015_trip_end['Origin'].sum())
+  print("Destination sum:", gb_2015_trip_end['Destination'].sum())
+
+  # # Get sum of trip matrix results
+  # gb_results_df = pd.read_csv("calibration_data/results/station_assignment/gb_rail_2015_test.csv", on_bad_lines='warn', index_col=0)
+  # gb_results_df_sum = gb_results_df.sum()
+  # print(gb_results_df_sum)
+  # print(gb_results_df_sum.sum())
 
 if __name__ == "__main__":
   main()
