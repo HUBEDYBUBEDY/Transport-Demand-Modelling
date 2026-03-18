@@ -13,6 +13,7 @@ from trip_end import get_zone_list
 def set_fork():
   """Ensure we use 'fork' on supported systems (this allows shared global read-only memory)"""
 
+  # NOTE: UNCOMMENT ON LINUX/MAC
   if mp.get_start_method(allow_none=True) != 'fork':
     try:
       mp.set_start_method('fork', force=True)
@@ -40,7 +41,7 @@ class TripModel:
   sensitivity: Sensitivity
   size_matrix: dict[Code, dict[Code, float]]
 
-  def __init__(self, source: str, region: Region, year: int, mode: Mode, peak: Peak, rail_params: RailParams = RailParams()):
+  def __init__(self, source: str, region: Region, year: int, mode: Mode, peak: Peak, rail_params: RailParams = RailParams(), cores: int = 6):
     print(f"===== Initialising Trip Model for {source} in {region}: =====")
     start = time.process_time()
     self.peak = peak
@@ -48,7 +49,7 @@ class TripModel:
     self.zone_list = get_zone_list(region, source)
 
     self.distance = Distance(region, self.zone_list)
-    self.rail = Rail(self.zone_list, self.distance, peak, rail_params)
+    self.rail = Rail(self.zone_list, self.distance, peak, rail_params, cores)
 
     self.sensitivity = Sensitivity(mode)
     self.size_matrix = self.generate_size_matrix(year)
@@ -56,8 +57,8 @@ class TripModel:
     end = time.process_time()
     print(f"===== Trip Model initialised in {end - start}s =====")
 
-  def generate_disutility_model(self, params: RailParams):
-    self.rail.generate_disutility_model(self.zone_list, self.distance, self.peak, params)
+  def generate_disutility_model(self, params: RailParams, cores: int = 6):
+    self.rail.generate_disutility_model(self.zone_list, self.distance, self.peak, params, cores)
 
   def generate_size_matrix(self, year: int):
     size = SizeReader(year)
@@ -329,7 +330,7 @@ def main():
   year = 2015
 
   # 1: Create model using parsed trip end data
-  trip_model = TripModel(test, region, year, "Rail", 'Interpeak')
+  trip_model = TripModel(test, region, year, "Rail", 'Interpeak', cores=1)
 
   # for origin in trip_model
 
@@ -339,7 +340,7 @@ def main():
   # year = 2015
 
   # # 1: Create model using parsed trip end data
-  # trip_model = TripModel(test, region, year, "Rail", 'Interpeak')
+  # trip_model = TripModel(test, region, year, "Rail", 'Interpeak', cores=1)
 
   # 2: Generate trips between all origin/destination zone pairs (I, J)
   # trips_I_J = trip_model.get_all_trips_I_J(10)

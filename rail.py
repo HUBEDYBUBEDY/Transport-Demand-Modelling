@@ -1,4 +1,6 @@
 import time
+from math import ceil
+import multiprocessing as mp
 
 from shared import METRES_TO_MILES, VOT_COMMUTING, VOT_BUSINESS, VOT_OTHER, Peak, Type, Purpose, read_dict, ZoneType, Code
 from distance import Distance
@@ -77,6 +79,35 @@ RAIL_PURPOSE_SPLIT: dict[Purpose, float] = {
   'All':    3.5,
 }
 
+def set_fork():
+  """Ensure we use 'fork' on supported systems (this allows shared global read-only memory)"""
+
+  # NOTE: UNCOMMENT ON LINUX/MAC
+  if mp.get_start_method(allow_none=True) != 'fork':
+    try:
+      mp.set_start_method('fork', force=True)
+    except RuntimeError:
+      print("Warning: 'fork' not available. Memory usage will be high.")
+
+def init_worker(shared_rail_instance, shared_zone_list, shared_distance):
+  """
+  This runs once per worker. We set the global variable here.
+  Works for LINUX ONLY:
+    On Linux, this doesn't copy the data; it just points to it,
+    sharing the same memory across processes.
+    However, on Windows, this will copy the data, creating a new
+    copy for each instance in memory.
+  """
+
+  global _GLOBAL_RAIL
+  _GLOBAL_RAIL = shared_rail_instance
+
+  global _GLOBAL_ZONE_LIST
+  _GLOBAL_ZONE_LIST = shared_zone_list
+
+  global _GLOBAL_DISTANCE
+  _GLOBAL_DISTANCE = shared_distance
+
 class RailParams:
   speed: dict[int, int]
   interchange: dict[int, float]
@@ -101,21 +132,21 @@ class Rail:
 
   disutility_matrix: dict[Code, dict[Code, float]]
 
-  def __init__(self, zone_list: list[ZoneType], distance: Distance, peak: Peak, params: RailParams = RailParams()):
+  def __init__(self, zone_list: list[ZoneType], distance: Distance, peak: Peak, params: RailParams = RailParams(), cores: int = 6):
     self.access_egress = read_dict("model_data/rail/access_egress_times.csv")
     self.wait_peak = read_dict("model_data/rail/wait_times_peak.csv")
     self.wait_interpeak = read_dict("model_data/rail/wait_times_interpeak.csv")
 
-    self.generate_disutility_model(zone_list, distance, peak, params)
+    self.generate_disutility_model(zone_list, distance, peak, params, cores)
 
-  def generate_disutility_model(self, zone_list: list[ZoneType], distance: Distance, peak: Peak, params: RailParams) -> None:
+  def generate_disutility_model(self, zone_list: list[ZoneType], distance: Distance, peak: Peak, params: RailParams, cores: int) -> None:
     print("Setting params to:")
     print(params)
     self.average_rail_speed_mph = params.speed if params.speed != None else AVERAGE_RAIL_SPEED_MPH_BASE
     self.average_interchanges = params.interchange if params.interchange != None else AVERAGE_INTERCHANGES_BASE
     self.average_cost_per_mile = params.cost if params.cost != None else AVERAGE_COST_PER_MILE_BASE
 
-    self.disutility_matrix = self.generate_disutility_matrix(zone_list, distance, peak)
+    self.disutility_matrix = self.generate_disutility_matrix(zone_list, distance, peak, cores)
 
   def get_ridetime(self, distance: float, distance_band: int) -> float:
     """Get ridetime in minutes given a distance in metres"""
@@ -167,22 +198,63 @@ class Rail:
 
     return time_components + money_costs/VALUE_OF_TIME
 
-  def generate_disutility_matrix(self, zone_list: list[ZoneType], distance: Distance, peak: Peak) -> None:
-    print(f"Generating disutility matrix...")
-    start = time.process_time()
+  def generate_partial_disutility_matrix(args) -> dict[Code, dict[Code, float]]:
+    """Calculate disutility between all origin zones (i) within start/end index to all destination zones (j)"""
+    peak, start, end = args
+    disutility_I_J = {}
 
-    disutility_matrix = {origin.code: {destination.code: 0 for destination in zone_list} for origin in zone_list}
+    for i in range(start, end):
+      origin = _GLOBAL_ZONE_LIST[i]
+      disutility_i_J = {}
+  
+      for destination in _GLOBAL_ZONE_LIST:
+        distance_i_j = _GLOBAL_DISTANCE.get_i_j(origin.code, destination.code)
+        distance_band_i_j = _GLOBAL_DISTANCE.get_band_i_j(origin.code, destination.code)
+        disutility_i_J[destination.code] = _GLOBAL_RAIL.calculate_disutility(origin.type, destination.type, distance_i_j, distance_band_i_j, peak)
 
-    for origin in zone_list:
-      for destination in zone_list:
-        distance_i_j = distance.get_i_j(origin.code, destination.code)
-        distance_band_i_j = distance.get_band_i_j(origin.code, destination.code)
-        disutility_matrix[origin.code][destination.code] = self.calculate_disutility(origin.type, destination.type, distance_i_j, distance_band_i_j, peak)
+      disutility_I_J[origin.code] = disutility_i_J
 
-    end = time.process_time()
-    print(f"Completed generating disutility matrix in: {end - start}s")
+    return disutility_I_J
 
-    return disutility_matrix
+  def generate_disutility_matrix(self, zone_list: list[ZoneType], distance: Distance, peak: Peak, cores: int) -> dict[Code, dict[Code, float]]:
+    print(f"Generating disutility matrix with {cores} cores...")
+    start_time = time.process_time()
+
+    if cores > 1:
+      set_fork()
+
+      # Calculate indices and corresponding tasks to inititate
+      index_incr = ceil(len(zone_list)/cores)
+      tasks = []
+      for core in range(cores):
+        start = index_incr*core
+
+        # Ensure end index matches dataset
+        if (core < cores-1):
+          end = index_incr*(core+1)
+        else:
+          end = len(zone_list)
+
+        tasks.append((peak, start, end))
+
+      # Use Pool to initiate tasks and collect results
+      with mp.Pool(processes=cores, initializer=init_worker, initargs=(self,zone_list,distance)) as pool:
+        results = pool.map(Rail.generate_partial_disutility_matrix, tasks)
+
+      # Aggregate results for return
+      disutility_I_J = {}
+      for partial_disutility_matrix in results:
+        for key, value in partial_disutility_matrix.items():
+          disutility_I_J[key] = value
+    else:
+      # Single core, run model for entire zone list
+      init_worker(self,zone_list,distance)
+      disutility_I_J = Rail.generate_partial_disutility_matrix((peak, 0, len(zone_list)))
+
+    end_time = time.process_time()
+    print(f"Completed generating disutility matrix in: {end_time - start_time}s")
+
+    return disutility_I_J
 
   def get_disutility(self, origin: Code, destination: Code) -> float:
     """Get rail disutility in generalised minutes from precalculated matrix"""
