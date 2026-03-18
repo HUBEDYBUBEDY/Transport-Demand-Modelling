@@ -1,6 +1,6 @@
 from argparse import ArgumentParser
 
-from calibration import get_total_trips_I_J_df, get_total_trips_I_L_df
+from calibration import get_total_trips_I_J_df, RailParamsCalibration
 from tdm import TripModel, RailParams
 
 def get_parser() -> ArgumentParser:
@@ -32,6 +32,12 @@ def get_parser() -> ArgumentParser:
     type=int,
     help="Number of cores to use in multiprocessing"
   )
+  parser.add_argument(
+    "-p",
+    default="base",
+    type=str,
+    help="'base' for base parameter set, 'best' for best performing parameter set from logs"
+  )
 
   return parser
 
@@ -53,10 +59,17 @@ def main():
     # region = "GB"
     # test = "gb_rail_2015_test"
 
-    # get_total_trips_I_L_df(TripModel(source, region, year, "Rail", RailParams()), test, "Interpeak", 1)
-    # get_trip_difference(test)
+    if (args.p == 'base'):
+      params = RailParams()
+    elif (args.p == 'best'):
+      params_cal = RailParamsCalibration()
+      inital_log = params_cal.get_best_log()
+      print(inital_log)
+      params = RailParams(RailParamsCalibration.get_param_from_index(params_cal.speed, inital_log['speed']), RailParamsCalibration.get_param_from_index(params_cal.interchange, inital_log['interchange']), RailParamsCalibration.get_param_from_index(params_cal.cost, inital_log['cost']))
 
-    get_total_trips_I_J_df(TripModel(args.s, args.r, 2015, "Rail", "Interpeak", RailParams()), args.t, args.c)
+    print("Setting params to:")
+    print(params)
+    get_total_trips_I_J_df(TripModel(args.s, args.r, 2015, "Rail", "Interpeak", params), args.t, args.c)
 
 if __name__ == "__main__":
   main()

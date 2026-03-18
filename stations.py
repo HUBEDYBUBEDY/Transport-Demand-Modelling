@@ -172,7 +172,7 @@ def draw_zone_to_station(region: Region):
 def assign_trips_to_stations(test: str, region: Region) -> dict[TLC, float]:
   """Read trips csv and assign to nearest station"""
 
-  print(f"===== Reading {test} trip matrix csv for {region}... =====")
+  print(f"Reading {test} trip matrix csv for {region}...")
   start_time = time.time()
 
   total_trips_df = read_total_trips_I_J(test)
@@ -180,15 +180,18 @@ def assign_trips_to_stations(test: str, region: Region) -> dict[TLC, float]:
   nearest_stations = get_nearest_stations_to_zones(region)
 
   end_time = time.time()
-  print(f"===== Completed in {end_time-start_time} =====")
+  print(f"Completed in {end_time-start_time}")
 
-  print(f"===== Assigning to stations... =====")
+  print(f"Assigning to stations...")
   start_time = time.time()
 
   model_entry_exits = {station: 0 for station in nearest_stations.values()}
 
   for origin, trip_pairs in total_trips_dict.items():
     for destination, trips in trip_pairs.items():
+      # Convert from daily to yearly trips
+      trips *= 365
+
       # For each trip between origin/destination pair:
       # 1. add entries to origin station
       model_entry_exits[nearest_stations[origin]] += trips
@@ -197,7 +200,7 @@ def assign_trips_to_stations(test: str, region: Region) -> dict[TLC, float]:
       model_entry_exits[nearest_stations[destination]] += trips
 
   end_time = time.time()
-  print(f"===== Completed in {end_time-start_time} =====")
+  print(f"Completed in {end_time-start_time}")
 
   return model_entry_exits
 
@@ -223,7 +226,7 @@ def compare_model_trips_to_entry_exit(test: str, region: Region) -> pd.DataFrame
   differences_df = pd.DataFrame.from_dict(differences, orient='index')
   differences_df.to_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/station_assignment/{test}_station_diff.csv")
   print(f"Total actual entry/exits vs model: {differences_df.loc[:, 'Actual'].sum()} vs {round(differences_df.loc[:, 'Model'].sum(), 1)}")
-  print(f"Total difference: {round(differences_df.loc[:, 'Difference'].mean(),1)} = {round(differences_df.loc[:, 'Percentage Difference'].mean(), 5)}%")
+  print(f"Total difference: {round(differences_df.loc[:, 'Difference'].sum(),1)} = {round(differences_df.loc[:, 'Percentage Difference'].mean(), 5)}%")
 
   return differences_df
 
@@ -273,8 +276,8 @@ def main():
   # print(get_nearest_stations_to_zones('NW'))
   # draw_zone_to_station('GB')
 
-  # compare_model_trips_to_entry_exit(test, region)
-  # create_model_entry_exits_shapefile(test)
+  compare_model_trips_to_entry_exit(test, region)
+  create_model_entry_exits_shapefile(test)
 
 if __name__ == "__main__":
   main()
