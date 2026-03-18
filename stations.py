@@ -266,7 +266,7 @@ def create_model_entry_exits_shapefile(test: str) -> pd.DataFrame:
   output_sf.close()
 
 def main():
-  test = "gb_rail_2015_test"
+  test = "gb_rail_2015_after_opt_multi"
   region = 'GB'
 
   # parse_station_shapefile()
