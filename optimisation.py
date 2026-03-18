@@ -1,6 +1,6 @@
 from argparse import ArgumentParser
 
-from calibration import get_total_trips_I_J_df, RailParamsCalibration
+from calibration import get_total_trips_I_J_df, get_total_trips_I_L_df, RailParamsCalibration
 from tdm import TripModel, RailParams
 
 def get_parser() -> ArgumentParser:
@@ -69,7 +69,11 @@ def main():
 
     print("Setting params to:")
     print(params)
-    get_total_trips_I_J_df(TripModel(args.s, args.r, 2015, "Rail", "Interpeak", params), args.t, args.c)
+
+    # get_total_trips_I_L_df(TripModel(args.s, args.r, 2015, "Rail", "Interpeak", cores=args.c), args.t, args.c)
+    # get_trip_difference(test)
+
+    get_total_trips_I_J_df(TripModel(args.s, args.r, 2015, "Rail", "Interpeak", cores=args.c), args.t, args.c)
 
 if __name__ == "__main__":
   main()
