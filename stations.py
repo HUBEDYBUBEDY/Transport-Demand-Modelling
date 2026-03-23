@@ -231,8 +231,8 @@ def assign_trips_to_stations(test: str, region: Region) -> dict[TLC, float]:
 
   return model_entry_exits
 
-def get_nearest_n_stations_to_zone(zone: ZoneCentred, stations: list[StationEntryExit], n: int, thresh: int) -> tuple[list[StationEntryExitDistance], int]:
-  RURAL_THRESH = 50000
+def get_nearest_n_stations_to_zone(zone: ZoneCentred, stations: list[StationEntryExit], n: int, d: int) -> tuple[list[StationEntryExitDistance], int]:
+  RURAL_D = 50000
   nearest_stations: list[StationEntryExitDistance] = []
 
   # Fill with up to n stations within threshold from start of station list
@@ -240,7 +240,7 @@ def get_nearest_n_stations_to_zone(zone: ZoneCentred, stations: list[StationEntr
     station = stations[i]
     distance = zone.centre.distance_to(station.centre)
 
-    if distance < thresh and len(nearest_stations) < n:
+    if distance < d and len(nearest_stations) < n:
       nearest_stations.append(StationEntryExitDistance(station, distance))
     elif len(nearest_stations) >= n:
       break
@@ -251,7 +251,7 @@ def get_nearest_n_stations_to_zone(zone: ZoneCentred, stations: list[StationEntr
       station = stations[i]
       distance = zone.centre.distance_to(station.centre)
 
-      if distance < thresh:
+      if distance < d:
         for j in range(len(nearest_stations)):
           nearest_distance = nearest_stations[j].distance
 
@@ -263,7 +263,7 @@ def get_nearest_n_stations_to_zone(zone: ZoneCentred, stations: list[StationEntr
     for station in stations:
       distance = zone.centre.distance_to(station.centre)
 
-      if distance < RURAL_THRESH:
+      if distance < RURAL_D:
         nearest_stations.append(StationEntryExitDistance(station, distance))
 
   # Get sum of entry/exits over nearest stations for each zone
@@ -273,7 +273,7 @@ def get_nearest_n_stations_to_zone(zone: ZoneCentred, stations: list[StationEntr
 
   return (nearest_stations, total_entry_exits)
 
-def weighted_assign_trips_to_stations(test: str, region: Region, n: int, thresh: int)  -> dict[TLC, float]:
+def weighted_assign_trips_to_stations(test: str, region: Region, n: int, d: int)  -> dict[TLC, float]:
   print(f"Reading {test} trip matrix csv for {region}...")
   start_time = time.time()
 
@@ -288,9 +288,9 @@ def weighted_assign_trips_to_stations(test: str, region: Region, n: int, thresh:
   # Calculate nearest n stations within threshold for each zone
   nearest_n_stations_to_zones: dict[Code, tuple[list[StationEntryExitDistance], int]] = {}
   for zone in zones:
-    nearest_n_stations_to_zones[zone.code] = get_nearest_n_stations_to_zone(zone, stations, n, thresh)
+    nearest_n_stations_to_zones[zone.code] = get_nearest_n_stations_to_zone(zone, stations, n, d)
 
-  print(f"Assigning to stations...")
+  print(f"Assigning to stations using n={n}, d={d}...")
   start_time = time.time()
 
   model_entry_exits: dict[TLC, float] = {station.tlc: 0 for station in stations}
@@ -319,11 +319,13 @@ def weighted_assign_trips_to_stations(test: str, region: Region, n: int, thresh:
 def compare_model_trips_to_entry_exit(test: str, region: Region, weighted: bool = False, n: int = 5, d: float = 5000) -> pd.DataFrame:
   """Calculate absolute/percentage difference with each station and return"""
 
-  print(f"Calculating difference between actual/model entry/exits per station in {test}...")
-
   if (weighted == True):
+    print(f"Calculating weighted difference between actual/model entry/exits per station in {test}...")
+    diff_name = f"{test}_station_weighted_diff.csv"
     model_entry_exits_dict = weighted_assign_trips_to_stations(test, region, n, d)
   else:
+    print(f"Calculating difference between actual/model entry/exits per station in {test}...")
+    diff_name = f"{test}_station_diff.csv"
     model_entry_exits_dict = assign_trips_to_stations(test, region)
 
   station_info = get_station_info()
@@ -340,20 +342,27 @@ def compare_model_trips_to_entry_exit(test: str, region: Region, weighted: bool 
     differences[station] = {'Actual': actual_entry_exits, 'Model': model_entry_exits, 'Difference': diff, 'Percentage Difference': percentage_diff}
 
   differences_df = pd.DataFrame.from_dict(differences, orient='index')
-  differences_df.to_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/station_assignment/{test}_station_diff.csv")
+  differences_df.to_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/station_assignment/{diff_name}")
   print(f"Total actual entry/exits vs model: {differences_df.loc[:, 'Actual'].sum()} vs {round(differences_df.loc[:, 'Model'].sum(), 1)}")
   print(f"Total difference: {round(differences_df.loc[:, 'Difference'].sum(),1)} = {round(differences_df.loc[:, 'Percentage Difference'].mean(), 5)}%")
 
   return differences_df
 
-def create_model_entry_exits_shapefile(test: str) -> pd.DataFrame:
+def create_model_entry_exits_shapefile(test: str, weighted: bool = False) -> pd.DataFrame:
   """Parse souce station shapefile, create new shapefile with model data"""
 
   print(f"Writing {test} results to shapefile...")
 
+  if weighted == True:
+    shp_name = f"stations_{test}_weighted.shp"
+    diff_name = f"{test}_station_weighted_diff.csv"
+  else:
+    shp_name = f"stations_{test}.shp"
+    diff_name = f"{test}_station_diff.csv"
+
   source_sf = shp.Reader(f"shapefiles/stations/uk_stations_info.shp")
-  output_sf = shp.Writer(f"shapefiles/stations/stations_{test}.shp")
-  differences_df = pd.read_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/station_assignment/{test}_station_diff.csv", index_col=0)
+  output_sf = shp.Writer(f"shapefiles/stations/{shp_name}")
+  differences_df = pd.read_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/station_assignment/{diff_name}", index_col=0)
 
   # Prepare new shapefile to store station info with model data
   output_sf.fields = list(source_sf.fields)
@@ -429,6 +438,9 @@ def main():
   #     print("MISSING:", tlc)
   #     missing_stations += 1
   # print("Missing stations:", missing_stations)
+
+  # compare_model_trips_to_entry_exit(test, region, weighted=True, n=5, d=5000)
+  create_model_entry_exits_shapefile(test, weighted=True)
 
 
 
