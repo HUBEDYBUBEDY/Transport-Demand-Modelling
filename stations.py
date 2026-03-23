@@ -2,14 +2,14 @@ import pandas as pd
 import shapefile as shp
 import time
 
-from shared import Coord, Region, Code
+from shared import Coord, Region, Code, ZoneCentred
 from trip_end import TRIP_END_PATH, parse_entry_exit_csv
 from zone_info import ZONE_AXIS, get_centred_zone_list
 from calibration import CALIBRATION_PATH, RESULTS_PATH, read_total_trips_I_J
 
 STATION_MODEL_PATH = "model_data/stations/"
 
-STATION_INFO_COLUMNS = ['Name', 'Entry/Exits', 'Interchanges', 'Region', 'Owner', 'x', 'y']
+STATION_INFO_COLUMNS = ['Name', 'Entry_Exits', 'Interchanges', 'Region', 'Owner', 'x', 'y']
 STATION_DISTANCE_COLUMNS = ['TLC', 'Distance']
 
 TLC = str
@@ -28,6 +28,22 @@ class StationCentred(StationBase):
 
   def __repr__(self):
     return f"{self.tlc}: {self.centre}"
+
+class StationEntryExit(StationCentred):
+  def __init__(self, tlc: TLC, centre: Coord, entry_exits: int):
+    StationCentred.__init__(self, tlc, centre)
+    self.entry_exits = entry_exits
+
+  def __repr__(self):
+    return f"{self.tlc}: {self.centre}, {self.entry_exits}"
+
+class StationEntryExitDistance(StationEntryExit):
+  def __init__(self, station: StationEntryExit, distance):
+    StationEntryExit.__init__(self, station.tlc, station.centre, station.entry_exits)
+    self.distance = distance
+
+  def __repr__(self):
+    return f"{self.tlc}: {self.centre}, {self.entry_exits} at {self.distance}m"
 
 class StationGeographic(StationCentred):
   def __init__(self, data_row, coords):
@@ -97,7 +113,7 @@ def get_station_info() -> pd.DataFrame:
 
   return pd.read_csv(f"{TRIP_END_PATH}station/station_info.csv", index_col=0)
 
-def get_station_list() -> list[StationCentred]:
+def get_station_centred_list() -> list[StationCentred]:
   """Get list of centred stations from info"""
 
   station_info = get_station_info()
@@ -108,11 +124,22 @@ def get_station_list() -> list[StationCentred]:
 
   return stations
 
+def get_station_entry_exit_list() -> list[StationEntryExit]:
+  """Get list of centred stations from info"""
+
+  station_info = get_station_info()
+  stations = []
+
+  for r in station_info.itertuples():
+    stations.append(StationEntryExit(r.Index, Coord(r.x, r.y), r.Entry_Exits))
+
+  return stations
+
 def generate_nearest_stations_to_zones(region: Region) -> dict:
   """Generate csv map of zones to nearest station"""
 
   centred_zones = get_centred_zone_list(region)
-  stations = get_station_list()
+  stations = get_station_centred_list()
   zones_to_station = {}
 
   for zone in centred_zones:
@@ -204,17 +231,106 @@ def assign_trips_to_stations(test: str, region: Region) -> dict[TLC, float]:
 
   return model_entry_exits
 
-def compare_model_trips_to_entry_exit(test: str, region: Region) -> pd.DataFrame:
+def get_nearest_n_stations_to_zone(zone: ZoneCentred, stations: list[StationEntryExit], n: int, thresh: int) -> tuple[list[StationEntryExitDistance], int]:
+  RURAL_THRESH = 50000
+  nearest_stations: list[StationEntryExitDistance] = []
+
+  # Fill with up to n stations within threshold from start of station list
+  for i in range(len(stations)):
+    station = stations[i]
+    distance = zone.centre.distance_to(station.centre)
+
+    if distance < thresh and len(nearest_stations) < n:
+      nearest_stations.append(StationEntryExitDistance(station, distance))
+    elif len(nearest_stations) >= n:
+      break
+
+  # There are at least n stations within threshold, check if any remaining stations are closer
+  if len(nearest_stations) >= n:
+    for i in range(i, len(stations)):
+      station = stations[i]
+      distance = zone.centre.distance_to(station.centre)
+
+      if distance < thresh:
+        for j in range(len(nearest_stations)):
+          nearest_distance = nearest_stations[j].distance
+
+          if distance < nearest_distance:
+            nearest_stations[j] = StationEntryExitDistance(station, distance)
+            break
+  # If there are no stations within threshold, use rural threshold to ensure all stations have allocated entry/exits
+  elif len(nearest_stations) == 0:
+    for station in stations:
+      distance = zone.centre.distance_to(station.centre)
+
+      if distance < RURAL_THRESH:
+        nearest_stations.append(StationEntryExitDistance(station, distance))
+
+  # Get sum of entry/exits over nearest stations for each zone
+  total_entry_exits = 0
+  for station in nearest_stations:
+    total_entry_exits += station.entry_exits
+
+  return (nearest_stations, total_entry_exits)
+
+def weighted_assign_trips_to_stations(test: str, region: Region, n: int, thresh: int)  -> dict[TLC, float]:
+  print(f"Reading {test} trip matrix csv for {region}...")
+  start_time = time.time()
+
+  total_trips_df = read_total_trips_I_J(test)
+  total_trips_dict = total_trips_df.to_dict()
+  zones = get_centred_zone_list(region)
+  stations = get_station_entry_exit_list()
+
+  end_time = time.time()
+  print(f"Completed in {end_time-start_time}")
+
+  # Calculate nearest n stations within threshold for each zone
+  nearest_n_stations_to_zones: dict[Code, tuple[list[StationEntryExitDistance], int]] = {}
+  for zone in zones:
+    nearest_n_stations_to_zones[zone.code] = get_nearest_n_stations_to_zone(zone, stations, n, thresh)
+
+  print(f"Assigning to stations...")
+  start_time = time.time()
+
+  model_entry_exits: dict[TLC, float] = {station.tlc: 0 for station in stations}
+
+  for origin, trip_pairs in total_trips_dict.items():
+    for destination, trips in trip_pairs.items():
+      # Convert from daily to yearly trips
+      trips *= 365
+
+      # For each set of trips between origin/destination pair:
+      # 1. add entries to nearest n origin stations, weighted by actual entry/exits
+      nearest_n_stations_to_destination, total_entry_exits = nearest_n_stations_to_zones[origin]
+      for station in nearest_n_stations_to_destination:
+        model_entry_exits[station.tlc] += trips * (station.entry_exits/total_entry_exits)
+
+      # 1. add exits to nearest n destination stations, weighted by actual entry/exits
+      nearest_n_stations_to_destination, total_entry_exits = nearest_n_stations_to_zones[destination]
+      for station in nearest_n_stations_to_destination:
+        model_entry_exits[station.tlc] += trips * (station.entry_exits/total_entry_exits)
+
+  end_time = time.time()
+  print(f"Completed in {end_time-start_time}")
+
+  return model_entry_exits
+
+def compare_model_trips_to_entry_exit(test: str, region: Region, weighted: bool = False, n: int = 5, d: float = 5000) -> pd.DataFrame:
   """Calculate absolute/percentage difference with each station and return"""
 
   print(f"Calculating difference between actual/model entry/exits per station in {test}...")
 
-  model_entry_exits_dict = assign_trips_to_stations(test, region)
+  if (weighted == True):
+    model_entry_exits_dict = weighted_assign_trips_to_stations(test, region, n, d)
+  else:
+    model_entry_exits_dict = assign_trips_to_stations(test, region)
+
   station_info = get_station_info()
   differences = {station: {} for station in model_entry_exits_dict.keys()}
 
   for station, model_entry_exits in model_entry_exits_dict.items():
-    actual_entry_exits = station_info.loc[station]['Entry/Exits']
+    actual_entry_exits = station_info.loc[station]['Entry_Exits']
     diff = model_entry_exits - actual_entry_exits
     if (actual_entry_exits != 0):
       percentage_diff = round((diff/actual_entry_exits) * 100, 5)
@@ -265,19 +381,57 @@ def create_model_entry_exits_shapefile(test: str) -> pd.DataFrame:
   source_sf.close()
   output_sf.close()
 
+# NOTE: Not in use
+def get_max_distance_to_any_station(region: Region) -> float:
+  zones_centred = get_centred_zone_list(region)
+  station_list = get_station_centred_list()
+
+  max_distance_to_any_station = 0
+
+  for station in station_list:
+    nearest_distance = station.centre.distance_to(zones_centred[0].centre)
+
+    for zone in zones_centred:
+      distance = station.centre.distance_to(zone.centre)
+
+      if distance < nearest_distance:
+        nearest_distance = distance
+
+    if nearest_distance > max_distance_to_any_station:
+      max_distance_to_any_station = nearest_distance
+
+  return max_distance_to_any_station
+
 def main():
-  test = "gb_rail_2015_after_opt_multi"
+  test = "gb_rail_2015_test"
   region = 'GB'
 
   # parse_station_shapefile()
   # print(get_station_info())
   # print(get_station_list())
-  # generate_nearest_stations_to_zones('NW')
-  # print(get_nearest_stations_to_zones('NW'))
-  # draw_zone_to_station('GB')
 
-  compare_model_trips_to_entry_exit(test, region)
-  create_model_entry_exits_shapefile(test)
+  # ===== Non-weighted assignment =====
+  # generate_nearest_stations_to_zones('NW')
+  # get_nearest_stations_to_zones('NW')
+  # draw_zone_to_station('GB')
+  # compare_model_trips_to_entry_exit(test, region)
+  # create_model_entry_exits_shapefile(test)
+
+  # ===== Weighted assignment ======
+  # print(get_nearest_n_stations_to_zone(ZoneCentred("1", "1", Coord(150000,300000)), get_station_entry_exit_list(), 5, 80000))
+  # print(get_max_distance_to_any_station('GB'))
+
+  # Find stations with 0 entry/exits
+  # model_entry_exits = weighted_assign_trips_to_stations(test, region, 5, 5000)
+  # missing_stations = 0
+  # for tlc, entry_exits in model_entry_exits.items():
+  #   if entry_exits <= 0:
+  #     print("MISSING:", tlc)
+  #     missing_stations += 1
+  # print("Missing stations:", missing_stations)
+
+
+
 
 if __name__ == "__main__":
   main()
