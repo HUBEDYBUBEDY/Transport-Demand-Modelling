@@ -147,15 +147,22 @@ class RailParamsCalibration:
       # Adjust distance band values by random perturbation
       old_params = deepcopy(self.params)
       for i in range(0, BANDS_ADJUST):
+        distance_band = distance_bands[i]
         if (param == "speed"):
-          adjust = gauss(0, 2.5)
-          self.params.speed[distance_bands[i]] = abs(self.params.speed[distance_bands[i]] + adjust)
+          # Use smaller std for lower distance bands as they are more sensitive
+          if (distance_band == 1):
+            adjust = gauss(0, 0.001)
+          elif (distance_band == 2):
+            adjust = gauss(0, 0.01)
+          else:
+            adjust = gauss(0, 2.5)
+          self.params.speed[distance_band] = abs(self.params.speed[distance_band] + adjust)
         elif (param == "interchange"):
           adjust = gauss(0, 0.1)
-          self.params.interchange[distance_bands[i]] = abs(self.params.interchange[distance_bands[i]] + adjust)
+          self.params.interchange[distance_band] = abs(self.params.interchange[distance_band] + adjust)
         elif (param == "cost"):
           adjust = gauss(0, 2.5)
-          self.params.cost[distance_bands[i]] = abs(self.params.cost[distance_bands[i]] + adjust)
+          self.params.cost[distance_band] = abs(self.params.cost[distance_band] + adjust)
 
       # Run simulation and determine accuracy
       print(f"===== Simulation {len(self.log)-START+1}/{N}: =====")
@@ -468,10 +475,20 @@ def main():
   # abs_diff, diff = get_trip_average_difference("simulated_annealing/33")
   # rail_params_calibration.save_log(diff, abs_diff, "improved")
 
+  # # Get current best set of params
+  # params_cal = RailParamsCalibration()
+  # best_log = params_cal.get_best_log()
+  # print(best_log)
+  # best_params = RailParams(RailParamsCalibration.get_param_from_index(params_cal.speed, best_log['speed']), RailParamsCalibration.get_param_from_index(params_cal.interchange, best_log['interchange']), RailParamsCalibration.get_param_from_index(params_cal.cost, best_log['cost']))
+  # print(best_params)
+
   # # Test manual set of params
-  # manual_params = RailParams(speed={1: 35, 2: 40, 3: 80, 4: 30, 5: 80, 6: 40, 7: 80, 8: 70, 9: 40, 10: 80, 11: 70, 12: 90, 13: 80},interchange={1: 0.612257812783177, 2: 0.7204551803749196, 3: 1.042909878477984, 4: 0.8546672867963095, 5: 0.2303181822329196, 6: 1.1573293942178773, 7: 1.0354359985999513, 8: 0.7428163973992317, 9: 2.2817498475722764, 10: 2.0718478503946907, 11: 2.3831507150171016, 12: 2.5526211272616552, 13: 3.5653135558669797},cost={1: 80, 2: 80, 3: 30, 4: 30, 5: 40, 6: 40, 7: 45, 8: 20, 9: 35, 10: 30, 11: 15, 12: 20, 13: 5})
-  # trip_model = TripModel(source, region, year, "Rail", "Interpeak", params=manual_params)
-  # get_total_trips_df(trip_model, "manual_test")
+  # manual_params = RailParams(
+  #   speed={1: 0.009, 2: 0.05, 3: 54.54717397763687, 4: 62.55871948180435, 5: 60.88222928543928, 6: 71.4622528470772, 7: 96.72553169013882, 8: 107.1114693226555, 9: 84.53934918123677, 10: 112.75761801371968, 11: 78.09591780242778, 12: 63.717061115894666, 13: 121.25645672507356},
+  #   interchange={1: 11.265344545106524, 2: 3.138730139211239, 3: 0.9137281052316736, 4: 0.2582122686442433, 5: 0.2361914527518753, 6: 0.1557811773391957, 7: 0.0228852491418362, 8: 0.0672330312545043, 9: 2.133315093712752, 10: 0.0785000047651899, 11: 1.976703993949253, 12: 4.104903458229525, 13: 4.27981979371509},
+  #   cost={1: 100.6939152136681, 2: 87.24028027222346, 3: 31.10424484125852, 4: 12.655414503903575, 5: 6.514326080918426, 6: 1.3877767726289556, 7: 2.013863139141056, 8: 0.3503807300626496, 9: 1.1614353808318725, 10: 0.1599033817683675, 11: 46.66473551977423, 12: 60.910177578775325, 13: 53.43056697392701})
+  # trip_model = TripModel(source, region, year, "Rail", "Interpeak", rail_params=manual_params, cores=6)
+  # get_total_trips_I_L_df(trip_model, "manual_test")
   # get_trip_difference("manual_test")
   # abs_diff, diff = get_trip_average_difference("manual_test")
   # print(f"Average diff: {diff}, Absolute: {abs_diff}")

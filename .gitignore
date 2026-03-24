@@ -4,3 +4,4 @@ __pycache__/
 *.pyo
 
 .bash_history
+nohup.out
