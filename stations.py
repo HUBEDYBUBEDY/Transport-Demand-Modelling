@@ -1,6 +1,9 @@
 import pandas as pd
 import shapefile as shp
 import time
+import multiprocessing as mp
+from os import getpid
+from math import ceil
 
 from shared import Coord, Region, Code, ZoneCentred
 from trip_end import TRIP_END_PATH, parse_entry_exit_csv
@@ -60,6 +63,38 @@ class StationGeographic(StationCentred):
 
   def __repr__(self):
     return f"{self.tlc}: {self.to_array()}"
+
+def set_fork():
+  """Ensure we use 'fork' on supported systems (this allows shared global read-only memory)"""
+
+  # NOTE: UNCOMMENT ON LINUX/MAC
+  if mp.get_start_method(allow_none=True) != 'fork':
+    try:
+      mp.set_start_method('fork', force=True)
+    except RuntimeError:
+      print("Warning: 'fork' not available. Memory usage will be high.")
+
+def init_worker(shared_trip_matrix, shared_zone_list, shared_station_list, shared_nearest_n_stations_to_zones):
+  """
+  This runs once per worker. We set the global variable here.
+  Works for LINUX ONLY:
+    On Linux, this doesn't copy the data; it just points to it,
+    sharing the same memory across processes.
+    However, on Windows, this will copy the data, creating a new
+    copy for each instance in memory.
+  """
+
+  global _GLOBAL_TRIP_MATRIX
+  _GLOBAL_TRIP_MATRIX = shared_trip_matrix
+
+  global _GLOBAL_ZONE_LIST
+  _GLOBAL_ZONE_LIST = shared_zone_list
+
+  global _GLOBAL_STATION_LIST
+  _GLOBAL_STATION_LIST = shared_station_list
+
+  global _GLOBAL_NEAREST_N_STATIONS_TO_ZONES
+  _GLOBAL_NEAREST_N_STATIONS_TO_ZONES = shared_nearest_n_stations_to_zones
 
 def parse_station_shapefile() -> pd.DataFrame:
   """Parse station shapefiles to generate combined info using ORR data"""
@@ -196,25 +231,17 @@ def draw_zone_to_station(region: Region):
 
   zone_station_paths_sf.close()
 
-def assign_trips_to_stations(test: str, region: Region) -> dict[TLC, float]:
+def assign_trips_to_stations(trip_matrix: dict[Code, dict[Code, float]], region: Region) -> dict[TLC, float]:
   """Read trips csv and assign to nearest station"""
 
-  print(f"Reading {test} trip matrix csv for {region}...")
-  start_time = time.time()
-
-  total_trips_df = read_total_trips_I_J(test)
-  total_trips_dict = total_trips_df.to_dict()
   nearest_stations = get_nearest_stations_to_zones(region)
-
-  end_time = time.time()
-  print(f"Completed in {end_time-start_time}")
 
   print(f"Assigning to stations...")
   start_time = time.time()
 
   model_entry_exits = {station: 0 for station in nearest_stations.values()}
 
-  for origin, trip_pairs in total_trips_dict.items():
+  for origin, trip_pairs in trip_matrix.items():
     for destination, trips in trip_pairs.items():
       # Convert from daily to yearly trips
       trips *= 365
@@ -273,60 +300,110 @@ def get_nearest_n_stations_to_zone(zone: ZoneCentred, stations: list[StationEntr
 
   return (nearest_stations, total_entry_exits)
 
-def weighted_assign_trips_to_stations(test: str, region: Region, n: int, d: int)  -> dict[TLC, float]:
-  print(f"Reading {test} trip matrix csv for {region}...")
+def get_trip_matrix(test: str) -> dict[Code, dict[Code, float]]:
+  print(f"Reading {test} trip matrix csv...")
   start_time = time.time()
 
   total_trips_df = read_total_trips_I_J(test)
   total_trips_dict = total_trips_df.to_dict()
-  zones = get_centred_zone_list(region)
-  stations = get_station_entry_exit_list()
 
   end_time = time.time()
   print(f"Completed in {end_time-start_time}")
 
-  # Calculate nearest n stations within threshold for each zone
-  nearest_n_stations_to_zones: dict[Code, tuple[list[StationEntryExitDistance], int]] = {}
-  for zone in zones:
-    nearest_n_stations_to_zones[zone.code] = get_nearest_n_stations_to_zone(zone, stations, n, d)
+  return total_trips_dict
 
-  print(f"Assigning to stations using n={n}, d={d}...")
-  start_time = time.time()
+def partial_weighted_assign_trips_to_stations(args) -> dict[TLC, float]:
+  start, end = args
+  pid = getpid()
 
-  model_entry_exits: dict[TLC, float] = {station.tlc: 0 for station in stations}
+  print(f"{pid}: Assigning trips from {end-start} zones between ({start}, {end})")
+  start_time = time.process_time()
 
-  for origin, trip_pairs in total_trips_dict.items():
+  partial_model_entry_exits = {station.tlc: 0 for station in _GLOBAL_STATION_LIST}
+
+  for i in range(start, end):
+    origin = _GLOBAL_ZONE_LIST[i].code
+    trip_pairs = _GLOBAL_TRIP_MATRIX[origin]
+
     for destination, trips in trip_pairs.items():
       # Convert from daily to yearly trips
       trips *= 365
 
       # For each set of trips between origin/destination pair:
       # 1. add entries to nearest n origin stations, weighted by actual entry/exits
-      nearest_n_stations_to_destination, total_entry_exits = nearest_n_stations_to_zones[origin]
+      nearest_n_stations_to_destination, total_entry_exits = _GLOBAL_NEAREST_N_STATIONS_TO_ZONES[origin]
       for station in nearest_n_stations_to_destination:
-        model_entry_exits[station.tlc] += trips * (station.entry_exits/total_entry_exits)
+        partial_model_entry_exits[station.tlc] += trips * (station.entry_exits/total_entry_exits)
 
       # 1. add exits to nearest n destination stations, weighted by actual entry/exits
-      nearest_n_stations_to_destination, total_entry_exits = nearest_n_stations_to_zones[destination]
+      nearest_n_stations_to_destination, total_entry_exits = _GLOBAL_NEAREST_N_STATIONS_TO_ZONES[destination]
       for station in nearest_n_stations_to_destination:
-        model_entry_exits[station.tlc] += trips * (station.entry_exits/total_entry_exits)
+        partial_model_entry_exits[station.tlc] += trips * (station.entry_exits/total_entry_exits)
 
-  end_time = time.time()
-  print(f"Completed in {end_time-start_time}")
+  end_time = time.process_time()
+  print(f"{pid}: Process completed in {end_time-start_time}s")
+
+  return partial_model_entry_exits
+
+def weighted_assign_trips_to_stations(trip_matrix: dict[Code, dict[Code, float]], zones: list[ZoneCentred], stations: list[StationEntryExit], n: int, d: int, cores: int) -> dict[TLC, float]:
+  print(f"===== Weighted assign trips to stations using n={n}, d={d}: =====")
+  total_start_time = time.time()
+
+  set_fork()
+
+  # Calculate indices and corresponding tasks to inititate
+  index_incr = ceil(len(zones)/cores)
+  tasks = []
+  for core in range(cores):
+    start = index_incr*core
+
+    # Ensure end index matches dataset
+    if (core < cores-1):
+      end = index_incr*(core+1)
+    else:
+      end = len(zones)
+
+    tasks.append((start, end))
+
+
+  print(f"Calculating nearest {n} stations to each zone within {d}m...")
+  start_time = time.process_time()
+
+  # Calculate nearest n stations within threshold for each zone
+  nearest_n_stations_to_zones: dict[Code, tuple[list[StationEntryExitDistance], int]] = {}
+  # for i in range(start, end):
+  #   zone = _GLOBAL_ZONE_LIST[i]
+  for zone in zones:
+    nearest_n_stations_to_zones[zone.code] = get_nearest_n_stations_to_zone(zone, stations, n, d)
+
+  end_time = time.process_time()
+  print(f"Completed in {end_time-start_time}s")
+
+  # Use Pool to initiate tasks and collect results
+  with mp.Pool(processes=cores, initializer=init_worker, initargs=(trip_matrix, zones, stations, nearest_n_stations_to_zones,)) as pool:
+    results = pool.map(partial_weighted_assign_trips_to_stations, tasks)
+
+  # Aggregate results for return
+  model_entry_exits = {station.tlc: 0 for station in stations}
+  for station in stations:
+    model_entry_exits[station.tlc] = round(sum(r[station.tlc] for r in results))
+
+  total_end_time = time.time()
+  print(f"===== Completed in {total_end_time-total_start_time} =====")
 
   return model_entry_exits
 
-def compare_model_trips_to_entry_exit(test: str, region: Region, weighted: bool = False, n: int = 5, d: float = 5000) -> pd.DataFrame:
+def compare_model_trips_to_entry_exit(test: str, trip_matrix: dict[Code, dict[Code, float]], region: Region = 'GB', weighted: bool = False, zones: list[ZoneCentred] = [], stations: list[StationEntryExit] = [], n: int = 5, d: float = 5000, cores: int = 6) -> pd.DataFrame:
   """Calculate absolute/percentage difference with each station and return"""
 
   if (weighted == True):
     print(f"Calculating weighted difference between actual/model entry/exits per station in {test}...")
     diff_name = f"{test}_station_weighted_diff.csv"
-    model_entry_exits_dict = weighted_assign_trips_to_stations(test, region, n, d)
+    model_entry_exits_dict = weighted_assign_trips_to_stations(trip_matrix, zones, stations, n, d, cores)
   else:
     print(f"Calculating difference between actual/model entry/exits per station in {test}...")
     diff_name = f"{test}_station_diff.csv"
-    model_entry_exits_dict = assign_trips_to_stations(test, region)
+    model_entry_exits_dict = assign_trips_to_stations(trip_matrix, region)
 
   station_info = get_station_info()
   differences = {station: {} for station in model_entry_exits_dict.keys()}
@@ -343,10 +420,16 @@ def compare_model_trips_to_entry_exit(test: str, region: Region, weighted: bool 
 
   differences_df = pd.DataFrame.from_dict(differences, orient='index')
   differences_df.to_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/station_assignment/{diff_name}")
-  print(f"Total actual entry/exits vs model: {differences_df.loc[:, 'Actual'].sum()} vs {round(differences_df.loc[:, 'Model'].sum(), 1)}")
-  print(f"Total difference: {round(differences_df.loc[:, 'Difference'].sum(),1)} = {round(differences_df.loc[:, 'Percentage Difference'].mean(), 5)}%")
+  absolute_diff = round(differences_df.loc[:, 'Difference'].sum(),1)
+  overall_percent_diff = absolute_diff/differences_df.loc[:, 'Actual'].sum() * 100
+  average_percent_diff = round(differences_df.loc[:, 'Percentage Difference'].mean(), 5)
 
-  return differences_df
+  print(f"Total actual entry/exits vs model: {differences_df.loc[:, 'Actual'].sum()} vs {round(differences_df.loc[:, 'Model'].sum(), 1)}")
+  print(f"Absolute difference: {absolute_diff}")
+  print(f"Total % difference: {overall_percent_diff}")
+  print(f"Average % difference: {average_percent_diff}%")
+
+  return absolute_diff, overall_percent_diff, average_percent_diff
 
 def create_model_entry_exits_shapefile(test: str, weighted: bool = False) -> pd.DataFrame:
   """Parse souce station shapefile, create new shapefile with model data"""
@@ -423,7 +506,8 @@ def main():
   # generate_nearest_stations_to_zones('NW')
   # get_nearest_stations_to_zones('NW')
   # draw_zone_to_station('GB')
-  # compare_model_trips_to_entry_exit(test, region)
+  # trip_matrix = get_trip_matrix(test)
+  # compare_model_trips_to_entry_exit(test, trip_matrix, region=region)
   # create_model_entry_exits_shapefile(test)
 
   # ===== Weighted assignment ======
@@ -439,8 +523,11 @@ def main():
   #     missing_stations += 1
   # print("Missing stations:", missing_stations)
 
-  # compare_model_trips_to_entry_exit(test, region, weighted=True, n=5, d=5000)
-  create_model_entry_exits_shapefile(test, weighted=True)
+  trip_matrix = get_trip_matrix(test)
+  zones = get_centred_zone_list(region)
+  stations = get_station_entry_exit_list()
+  compare_model_trips_to_entry_exit(test, trip_matrix, weighted=True, zones=zones, stations=stations, n=5, d=5000, cores=6)
+  # create_model_entry_exits_shapefile(test, weighted=True)
 
 
 
