@@ -45,7 +45,7 @@ class RailParamsCalibration:
     self.interchange = RailParamsCalibration.read_param("interchange")
     self.cost = RailParamsCalibration.read_param("cost")
 
-    self.log = pd.read_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/log.csv", index_col='Index')
+    self.log = pd.read_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/distance_band_model_log.csv", index_col='Index')
 
   def create_params() -> None:
     pd.DataFrame.from_dict({0: AVERAGE_RAIL_SPEED_MPH_BASE}, orient='index').to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/speed_params.csv")
@@ -92,7 +92,7 @@ class RailParamsCalibration:
       self.cost.loc[len(self.cost)] = {str(key): value for key, value in new_values.items()}
       self.cost.to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/cost_params.csv")
 
-  def save_log(self, diff: float, abs_diff: float, accept: Literal['improved', 'walk', 'ignored'], temp: float, start: int, end: int, db_diff: dict[str, float]) -> None:
+  def save_log(self, diff: float, abs_diff: float, accept: Literal['improved', 'explore', 'ignored'], temp: float, start: int, end: int, db_diff: dict[str, float]) -> None:
     index = len(self.log)
 
     if (accept != 'ignored'):
@@ -104,10 +104,10 @@ class RailParamsCalibration:
       row[band] = db_diff[band]
 
     self.log.loc[index] = row
-    self.log.to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/log.csv")
+    self.log.to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/distance_band_model_log.csv")
 
   def simulated_annealing(self, N: int = 0, resume: bool = False, cores: int = 12) -> None:
-    """Start simulated annealing for given accuracy and number of iterations"""
+    """Start simulated annealing for given number of iterations"""
 
     print("===== Initialising Simulated Annealing: =====")
 

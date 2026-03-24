@@ -3,12 +3,15 @@ import shapefile as shp
 import time
 import multiprocessing as mp
 from os import getpid
-from math import ceil
+from math import ceil, exp
+from typing import Literal
+from random import choice, gauss, uniform
+from argparse import ArgumentParser
 
 from shared import Coord, Region, Code, ZoneCentred
 from trip_end import TRIP_END_PATH, parse_entry_exit_csv
 from zone_info import ZONE_AXIS, get_centred_zone_list
-from calibration import CALIBRATION_PATH, RESULTS_PATH, read_total_trips_I_J
+from calibration import CALIBRATION_PATH, RESULTS_PATH, read_total_trips_I_J, PARAMS_PATH
 
 STATION_MODEL_PATH = "model_data/stations/"
 
@@ -16,6 +19,7 @@ STATION_INFO_COLUMNS = ['Name', 'Entry_Exits', 'Interchanges', 'Region', 'Owner'
 STATION_DISTANCE_COLUMNS = ['TLC', 'Distance']
 
 TLC = str
+Param = Literal["n", "d"]
 
 class StationBase:
   def __init__(self, tlc: TLC):
@@ -63,6 +67,113 @@ class StationGeographic(StationCentred):
 
   def __repr__(self):
     return f"{self.tlc}: {self.to_array()}"
+
+class StationAssignmentCalibration:
+  log: pd.DataFrame
+  # n: int
+  # d: float
+
+  def __init__(self):
+    self.log = pd.read_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/station_assignment_log.csv", index_col='Index')
+
+  def get_best_log(self) -> dict:
+    best_index = self.log.idxmin(numeric_only=True)['av_diff']
+    best_log = self.log.iloc[best_index].to_dict()
+    return {key: value for key, value in best_log.items()}
+
+  def get_latest_log(self) -> dict:
+    best_log = self.log.iloc[len(self.log)-1].to_dict()
+    return {key: value for key, value in best_log.items()}
+
+  def get_best_diff(self) -> float:
+    return self.log['av_diff'].min()
+
+  def save_log(self, n: int, d: float, av_diff: float, min_diff: float, max_diff: float, total_diff: float, abs_diff: float, accept: Literal['improved', 'explore', 'ignored'], temp: float, start: int, end: int) -> None:
+    index = len(self.log)
+    row = {"n": n, "d": d, "av_diff": round(av_diff, 5), "min_diff": round(min_diff, 1), "max_diff": round(max_diff,1), "total_diff": round(total_diff, 1), "abs_diff": round(abs_diff, 1),"accept": accept, "temp": temp, "start": start, "end": end}
+    self.log.loc[index] = row
+    self.log.to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/station_assignment_log.csv")
+
+  def simulated_annealing(self, N: int = 0, resume: bool = False, cores: int = 6) -> None:
+    """Start simulated annealing for given number of iterations"""
+
+    print("===== Initialising Simulated Annealing: =====")
+
+    ALPHA = 0.99
+
+    if (resume == False):
+      # Initialise from best current parameters
+      self.inital_log = self.get_best_log()
+      T = 0.22
+      START = len(self.log)
+      END = len(self.log) + N - 1
+    else:
+      # Initialise from latest parameters, restore temperature, start, end, N values
+      self.inital_log = self.get_latest_log()
+      T = self.inital_log['temp'] * ALPHA
+      START = self.inital_log['start']
+      END = self.inital_log['end']
+      N = END - START + 1
+
+    print(self.inital_log)
+
+    n = self.inital_log['n']
+    d = self.inital_log['d']
+    prev_diff = self.inital_log['av_diff']
+    trip_matrix = get_trip_matrix("gb_rail_2015_test")
+    zones = get_centred_zone_list('GB')
+    stations = get_station_entry_exit_list()
+
+    while(len(self.log) <= END):
+      # Select random parameter to adjust
+      param: Param = choice(["n", "d"])
+
+      # Adjust n or d by random perturbation
+      old_n = n
+      old_d = d
+      if (param == "n"):
+        if n == 1:
+          n += 1
+        else:
+          adjust = choice([1, -1])
+          n += adjust
+      elif (param == "d"):
+        adjust = gauss(0, 100)
+        d = max(0, d + adjust)
+
+      # Run simulation and determine accuracy
+      print(f"===== Simulation {len(self.log)-START+1}/{N}: =====")
+      abs_diff, total_diff, av_diff, min_diff, max_diff = compare_model_trips_to_entry_exit("/simulated_annealing/current", trip_matrix, weighted=True, zones=zones, stations=stations, n=n, d=d, cores=cores)
+      print(f"===== Simulation {len(self.log)} complete with {av_diff}% average difference =====")
+
+      # Probability of exploring non-improved value in random walk
+      # prev_diff = 432
+      # av_diff = 431
+      # min_diff = -1
+      # max_diff = -1
+      # total_diff = -1
+      # abs_diff = -1
+      p = exp(-(abs(abs(av_diff) - abs(prev_diff))) / T)
+
+      if(abs(av_diff) < abs(prev_diff)):
+        # If accuracy improved, save new parameters
+        print(f"Accuracy improved ({av_diff} < {prev_diff})")
+        self.save_log(n, d, av_diff, min_diff, max_diff, total_diff, abs_diff, 'improved', T, START, END)
+        prev_diff = av_diff
+      elif(p > uniform(0, 1)):
+        # If accuracy not improved, check for random walk
+        print(f"Accuracy not improved ({av_diff} > {prev_diff}), exploring with (p = {p}) in random walk")
+        self.save_log(n, d, av_diff, min_diff, max_diff, total_diff, abs_diff, 'explore', T, START, END)
+        prev_diff = av_diff
+      else:
+        # Otherwise, restore old parameters
+        print(f"Accuracy not improved ({av_diff} > {prev_diff}), restoring old parameters...")
+        self.save_log(n, d, av_diff, min_diff, max_diff, total_diff, abs_diff, 'ignored', T, START, END)
+        n = old_n
+        d = old_d
+
+      T = ALPHA * T
+
 
 def set_fork():
   """Ensure we use 'fork' on supported systems (this allows shared global read-only memory)"""
@@ -393,7 +504,7 @@ def weighted_assign_trips_to_stations(trip_matrix: dict[Code, dict[Code, float]]
 
   return model_entry_exits
 
-def compare_model_trips_to_entry_exit(test: str, trip_matrix: dict[Code, dict[Code, float]], region: Region = 'GB', weighted: bool = False, zones: list[ZoneCentred] = [], stations: list[StationEntryExit] = [], n: int = 5, d: float = 5000, cores: int = 6) -> pd.DataFrame:
+def compare_model_trips_to_entry_exit(test: str, trip_matrix: dict[Code, dict[Code, float]], region: Region = 'GB', weighted: bool = False, zones: list[ZoneCentred] = [], stations: list[StationEntryExit] = [], n: int = 5, d: float = 5000, cores: int = 6) -> tuple[float, float, float]:
   """Calculate absolute/percentage difference with each station and return"""
 
   if (weighted == True):
@@ -423,13 +534,15 @@ def compare_model_trips_to_entry_exit(test: str, trip_matrix: dict[Code, dict[Co
   absolute_diff = round(differences_df.loc[:, 'Difference'].sum(),1)
   overall_percent_diff = absolute_diff/differences_df.loc[:, 'Actual'].sum() * 100
   average_percent_diff = round(differences_df.loc[:, 'Percentage Difference'].mean(), 5)
+  min_diff = round(differences_df.loc[:, 'Percentage Difference'].min(), 5)
+  max_diff = round(differences_df.loc[:, 'Percentage Difference'].max(), 5)
 
   print(f"Total actual entry/exits vs model: {differences_df.loc[:, 'Actual'].sum()} vs {round(differences_df.loc[:, 'Model'].sum(), 1)}")
   print(f"Absolute difference: {absolute_diff}")
   print(f"Total % difference: {overall_percent_diff}")
-  print(f"Average % difference: {average_percent_diff}%")
+  print(f"Average % difference: {average_percent_diff}% (min: {min_diff}%, max: {max_diff}%)")
 
-  return absolute_diff, overall_percent_diff, average_percent_diff
+  return absolute_diff, overall_percent_diff, average_percent_diff, min_diff, max_diff
 
 def create_model_entry_exits_shapefile(test: str, weighted: bool = False) -> pd.DataFrame:
   """Parse souce station shapefile, create new shapefile with model data"""
@@ -494,7 +607,48 @@ def get_max_distance_to_any_station(region: Region) -> float:
 
   return max_distance_to_any_station
 
+def get_parser() -> ArgumentParser:
+  parser = ArgumentParser(
+    prog="Calibrate",
+    description="Run simulated annealing for a specified number of iterations, using the best existing parameter set"
+  )
+
+  parser.add_argument(
+    "-N",
+    default=0,
+    type=int,
+    help="Number of iterations"
+  )
+  parser.add_argument(
+    "-r",
+    action="store_true",
+    help="Will resume current simulated annealing run if set (ignores N)"
+  )
+  parser.add_argument(
+    "-c",
+    default=12,
+    type=int,
+    help="Number of cores to use in multiprocessing"
+  )
+
+  return parser
+
 def main():
+  # ====== Simulated Annealing =====
+  parser = get_parser()
+
+  # Use command line spec, otherwise run main code
+  args = parser.parse_args()
+  if args.N != 0 or args.r == True:
+    # Run simulated annealing for specified number of simulations
+    station_assignment_calibration = StationAssignmentCalibration()
+    station_assignment_calibration.simulated_annealing(args.N, args.r, args.c)
+    return
+  else:
+    print("Need N>0 or resume!")
+
+  return
+
   test = "gb_rail_2015_test"
   region = 'GB'
 
