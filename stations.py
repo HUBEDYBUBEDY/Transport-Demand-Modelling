@@ -533,7 +533,9 @@ def compare_model_trips_to_entry_exit(test: str, trip_matrix: dict[Code, dict[Co
   differences_df.to_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/station_assignment/{diff_name}")
   absolute_diff = round(differences_df.loc[:, 'Difference'].sum(),1)
   overall_percent_diff = absolute_diff/differences_df.loc[:, 'Actual'].sum() * 100
-  average_percent_diff = round(differences_df.loc[:, 'Percentage Difference'].mean(), 5)
+
+  average_percent_diff = round(differences_df.loc[:, 'Percentage Difference'].abs().mean(), 5)
+
   min_diff = round(differences_df.loc[:, 'Percentage Difference'].min(), 5)
   max_diff = round(differences_df.loc[:, 'Percentage Difference'].max(), 5)
 
@@ -634,20 +636,20 @@ def get_parser() -> ArgumentParser:
   return parser
 
 def main():
-  # ====== Simulated Annealing =====
-  parser = get_parser()
+  # # ====== Simulated Annealing =====
+  # parser = get_parser()
 
-  # Use command line spec, otherwise run main code
-  args = parser.parse_args()
-  if args.N != 0 or args.r == True:
-    # Run simulated annealing for specified number of simulations
-    station_assignment_calibration = StationAssignmentCalibration()
-    station_assignment_calibration.simulated_annealing(args.N, args.r, args.c)
-    return
-  else:
-    print("Need N>0 or resume!")
+  # # Use command line spec, otherwise run main code
+  # args = parser.parse_args()
+  # if args.N != 0 or args.r == True:
+  #   # Run simulated annealing for specified number of simulations
+  #   station_assignment_calibration = StationAssignmentCalibration()
+  #   station_assignment_calibration.simulated_annealing(args.N, args.r, args.c)
+  #   return
+  # else:
+  #   print("Need N>0 or resume!")
 
-  return
+  # return
 
   test = "gb_rail_2015_test"
   region = 'GB'
@@ -680,7 +682,7 @@ def main():
   trip_matrix = get_trip_matrix(test)
   zones = get_centred_zone_list(region)
   stations = get_station_entry_exit_list()
-  compare_model_trips_to_entry_exit(test, trip_matrix, weighted=True, zones=zones, stations=stations, n=5, d=5000, cores=6)
+  compare_model_trips_to_entry_exit(test, trip_matrix, weighted=True, zones=zones, stations=stations, n=19, d=5533.907550458093, cores=6)
   # create_model_entry_exits_shapefile(test, weighted=True)
 
 
