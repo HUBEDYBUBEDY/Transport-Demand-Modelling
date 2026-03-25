@@ -636,20 +636,20 @@ def get_parser() -> ArgumentParser:
   return parser
 
 def main():
-  # # ====== Simulated Annealing =====
-  # parser = get_parser()
+  # ====== Simulated Annealing =====
+  parser = get_parser()
 
-  # # Use command line spec, otherwise run main code
-  # args = parser.parse_args()
-  # if args.N != 0 or args.r == True:
-  #   # Run simulated annealing for specified number of simulations
-  #   station_assignment_calibration = StationAssignmentCalibration()
-  #   station_assignment_calibration.simulated_annealing(args.N, args.r, args.c)
-  #   return
-  # else:
-  #   print("Need N>0 or resume!")
+  # Use command line spec, otherwise run main code
+  args = parser.parse_args()
+  if args.N != 0 or args.r == True:
+    # Run simulated annealing for specified number of simulations
+    station_assignment_calibration = StationAssignmentCalibration()
+    station_assignment_calibration.simulated_annealing(args.N, args.r, args.c)
+    return
+  else:
+    print("Need N>0 or resume!")
 
-  # return
+  return
 
   test = "gb_rail_2015_test"
   region = 'GB'
