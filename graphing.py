@@ -4,7 +4,7 @@ import numpy as np
 from typing import Literal
 from argparse import ArgumentParser
 
-from calibration import CALIBRATION_PATH, PARAMS_PATH, RESULTS_PATH, Param, NTS_BANDS
+from calibration import CALIBRATION_PATH, PARAMS_PATH, RESULTS_PATH, NTS_BANDS
 from shared import DISTANCE_BANDS, DISTANCE_BANDS_TO_NAME
 
 GRAPHS_PATH = "graphs"
@@ -100,31 +100,43 @@ def generate_split_percent_diff_graph(source: Source, start: int = -1, end: int 
   plt.tight_layout()
   plt.savefig(f"{CALIBRATION_PATH}/{RESULTS_PATH}/{GRAPHS_PATH}/{source}_{start}_{end}_split_%_difference.png")
 
-def generate_param_graph(param: Param, source: Source, start: int = -1, end: int = -1):
+def generate_param_graph(param: Literal["speed", "interchange", "cost", "n", "d"], source: Source, start: int = -1, end: int = -1):
   print(f"Generating {param} graph from {start} to {end}...")
 
   log = read_log(source, start, end)
   log.drop(log[log['accept'] == 'ignored'].index, inplace=True)
 
-  params = pd.read_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/{param}_params.csv")
-  params.rename(columns={'Index': param}, inplace=True)
-
-  merged = log.reset_index().merge(params, on=param, how='inner').set_index('Index')
-
   fig, ax = plt.subplots()
   fig.suptitle(f'Change in {param} during Simulated Annealing', fontsize=16)
 
-  for band in DISTANCE_BANDS:
-    scale = (band-1)/(len(DISTANCE_BANDS)-1)
-    colour = (1-scale, 0, scale)
-    ax.plot(merged[str(band)], label = DISTANCE_BANDS_TO_NAME[band], color=colour)
-  ax.set_xlabel('Iteration')
-  ax.set_ylabel(f'{param}')
+  if source != 'station':
+    path = DISTANCE_BAND_MODEL_PATH
+    params = pd.read_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/{param}_params.csv")
+    params.rename(columns={'Index': param}, inplace=True)
 
-  handles, labels = ax.get_legend_handles_labels()
-  plt.legend(handles[::-1], labels[::-1], loc='upper left', bbox_to_anchor=(1, 1))
+    log = log.reset_index().merge(params, on=param, how='inner').set_index('Index')
+
+    for band in DISTANCE_BANDS:
+      scale = (band-1)/(len(DISTANCE_BANDS)-1)
+      colour = (1-scale, 0, scale)
+      ax.plot(log[str(band)], label = DISTANCE_BANDS_TO_NAME[band], color=colour)
+    ax.set_xlabel('Iteration')
+    ax.set_ylabel(f'{param}')
+
+    handles, labels = ax.get_legend_handles_labels()
+    plt.legend(handles[::-1], labels[::-1], loc='upper left', bbox_to_anchor=(1, 1))
+  else:
+    path = STATION_ASSIGNMENT_PATH
+    if param == "n":
+      colour = (1, 0, 0)
+    elif param == "d":
+      colour = (1, 0, 1)
+    ax.plot(log[param], label=param, color=colour)
+    ax.set_xlabel('Iteration')
+    ax.set_ylabel(f'{param}')
+
   plt.tight_layout()
-  plt.savefig(f"{CALIBRATION_PATH}/{RESULTS_PATH}/{GRAPHS_PATH}/{source}_{start}_{end}_{param}.png")
+  plt.savefig(f"{CALIBRATION_PATH}/{RESULTS_PATH}/{GRAPHS_PATH}/{path}/{source}_{start}_{end}_{param}.png")
 
 def get_parser() -> ArgumentParser:
   parser = ArgumentParser(
@@ -172,8 +184,10 @@ def main():
     generate_split_percent_diff_graph('distance', args.s, args.e)
   elif args.t == 's_diff':
     generate_percent_diff_graph('station', args.s, args.e)
-  else:
+  elif args.t == 'cost' or args.t == 'interchange' or args.t == 'speed':
     generate_param_graph(args.t, 'distance', args.s, args.e)
+  elif args.t == 'n' or args.t == 'd':
+    generate_param_graph(args.t, 'station', args.s, args.e)
 
 
 if __name__ == "__main__":
