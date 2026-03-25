@@ -451,7 +451,7 @@ def get_parser() -> ArgumentParser:
 
 
 def main():
-  # ===== Trip distance generation =====
+  # ===== Simulated annealing for trip distance band model =====
   parser = get_parser()
 
   # Use command line spec, otherwise run main code
@@ -471,18 +471,24 @@ def main():
   # year = 2015
   # test = "gb_rail_2015_calibration"
 
-  # get_trip_difference("simulated_annealing/33")
-  # abs_diff, diff = get_trip_average_difference("simulated_annealing/33")
-  # rail_params_calibration.save_log(diff, abs_diff, "improved")
+  # ===== Example pipeline =====
+  # 1: Parse the NTS trips by mode to get total for rail over whole sample
+  # parse_mode_distance()
 
-  # # Get current best set of params
+  # 2: Get dataframe with total trips from model
+  # get_total_trips_I_L_df(TripModel(source, region, year, "Rail", "Interpeak"), test)
+
+  # 3: Calculate difference between NTS and model trips
+  # get_trip_difference(test)
+
+  # ===== Get current best set of params =====
   # params_cal = RailParamsCalibration()
   # best_log = params_cal.get_best_log()
   # print(best_log)
   # best_params = RailParams(RailParamsCalibration.get_param_from_index(params_cal.speed, best_log['speed']), RailParamsCalibration.get_param_from_index(params_cal.interchange, best_log['interchange']), RailParamsCalibration.get_param_from_index(params_cal.cost, best_log['cost']))
   # print(best_params)
 
-  # # Test manual set of params
+  # ===== Test manual set of params =====
   # manual_params = RailParams(
   #   speed={1: 0.009, 2: 0.05, 3: 54.54717397763687, 4: 62.55871948180435, 5: 60.88222928543928, 6: 71.4622528470772, 7: 96.72553169013882, 8: 107.1114693226555, 9: 84.53934918123677, 10: 112.75761801371968, 11: 78.09591780242778, 12: 63.717061115894666, 13: 121.25645672507356},
   #   interchange={1: 11.265344545106524, 2: 3.138730139211239, 3: 0.9137281052316736, 4: 0.2582122686442433, 5: 0.2361914527518753, 6: 0.1557811773391957, 7: 0.0228852491418362, 8: 0.0672330312545043, 9: 2.133315093712752, 10: 0.0785000047651899, 11: 1.976703993949253, 12: 4.104903458229525, 13: 4.27981979371509},
@@ -493,17 +499,7 @@ def main():
   # abs_diff, diff = get_trip_average_difference("manual_test")
   # print(f"Average diff: {diff}, Absolute: {abs_diff}")
 
-  # # 1: Parse the NTS trips by mode to get total for rail over whole sample
-  # parse_mode_distance()
-
-  # # 2: Get dataframe with total trips from model
-  # get_total_trips_I_L_df(TripModel(source, region, year, "Rail", "Interpeak"), test)
-
-  # # 3: Calculate difference between NTS and model trips
-  # get_trip_difference(test)
-
-
-  # # ===== Extending logs =====
+  # ===== Extending logs =====
   # extend_log('new')
 
 if __name__ == "__main__":

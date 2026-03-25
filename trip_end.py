@@ -79,11 +79,11 @@ def main():
   test = "gb_rail_2015_combined"
   region = 'GB'
 
-  # Parse trip end data for test
+  # ===== Parse trip end data for given test =====
   # print(parse_trip_end_csv(test))
 
-  # Parse station entry/exit data for test
-  print(parse_entry_exit_csv("station_entry_exit_2025"))
+  # ===== Parse station entry/exit data for given test =====
+  # print(parse_entry_exit_csv("station_entry_exit_2025"))
 
 if __name__ == "__main__":
   main()
