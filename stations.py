@@ -412,7 +412,7 @@ def get_max_distance_to_any_station(region: Region) -> float:
   return max_distance_to_any_station
 
 def main():
-  test = "gb_rail_2015_test"
+  test = "gb_rail_2015_best_2251"
   region = 'GB'
 
   # parse_station_shapefile()
@@ -439,8 +439,8 @@ def main():
   #     missing_stations += 1
   # print("Missing stations:", missing_stations)
 
-  # compare_model_trips_to_entry_exit(test, region, weighted=True, n=5, d=5000)
-  create_model_entry_exits_shapefile(test, weighted=True)
+  compare_model_trips_to_entry_exit(test, region, weighted=True, n=5, d=5000)
+  # create_model_entry_exits_shapefile(test, weighted=True)
 
 
 
