@@ -11,9 +11,9 @@ GRAPHS_PATH = "graphs"
 
 def get_log_path(data: Literal['new', 'initial']) -> str:
   if data == 'initial':
-    log_name = 'initial_log'
+    log_name = 'initial_distance_band_model_log'
   else:
-    log_name = 'log'
+    log_name = 'distance_band_model_log'
 
   return f"{CALIBRATION_PATH}/{PARAMS_PATH}/{log_name}.csv"
 
@@ -22,7 +22,7 @@ def round_to_multiple(num: int, mult: int) -> int:
 
 def read_log(data: Literal['new', 'initial'], start: int, end: int):
   log = pd.read_csv(get_log_path(data), index_col=0)
-  
+
   if start != -1:
     log.drop(log.index[:start], inplace=True)
 
@@ -40,7 +40,7 @@ def generate_percent_diff_graph(data: Literal['new', 'initial'], start: int = -1
 
   fig, ax1 = plt.subplots()
   fig.suptitle('Change in % Difference during Simulated Annealing', fontsize=16)
-  
+
   line1 = ax1.plot(log['diff'], color='blue', label='% Difference')
   ax1.set_xlabel('Iteration')
   ax1.set_ylabel('% Difference (absolute average)')
@@ -95,7 +95,7 @@ def generate_param_graph(param: Param, data: Literal['new', 'initial'], start: i
 
   params = pd.read_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/{param}_params.csv")
   params.rename(columns={'Index': param}, inplace=True)
-  
+
   merged = log.reset_index().merge(params, on=param, how='inner').set_index('Index')
 
   fig, ax = plt.subplots()
