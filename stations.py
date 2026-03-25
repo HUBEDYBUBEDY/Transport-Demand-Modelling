@@ -636,22 +636,22 @@ def get_parser() -> ArgumentParser:
   return parser
 
 def main():
-  # ====== Simulated Annealing =====
-  parser = get_parser()
+  # # ====== Simulated Annealing =====
+  # parser = get_parser()
 
-  # Use command line spec, otherwise run main code
-  args = parser.parse_args()
-  if args.N != 0 or args.r == True:
-    # Run simulated annealing for specified number of simulations
-    station_assignment_calibration = StationAssignmentCalibration()
-    station_assignment_calibration.simulated_annealing(args.N, args.r, args.c)
-    return
-  else:
-    print("Need N>0 or resume!")
+  # # Use command line spec, otherwise run main code
+  # args = parser.parse_args()
+  # if args.N != 0 or args.r == True:
+  #   # Run simulated annealing for specified number of simulations
+  #   station_assignment_calibration = StationAssignmentCalibration()
+  #   station_assignment_calibration.simulated_annealing(args.N, args.r, args.c)
+  #   return
+  # else:
+  #   print("Need N>0 or resume!")
 
-  return
+  # return
 
-  test = "gb_rail_2015_test"
+  test = "gb_rail_2015_best_2251"
   region = 'GB'
 
   # parse_station_shapefile()
@@ -662,8 +662,8 @@ def main():
   # generate_nearest_stations_to_zones('NW')
   # get_nearest_stations_to_zones('NW')
   # draw_zone_to_station('GB')
-  # trip_matrix = get_trip_matrix(test)
-  # compare_model_trips_to_entry_exit(test, trip_matrix, region=region)
+  trip_matrix = get_trip_matrix(test)
+  compare_model_trips_to_entry_exit(test, trip_matrix, region=region)
   # create_model_entry_exits_shapefile(test)
 
   # ===== Weighted assignment ======
