@@ -8,12 +8,19 @@ from typing import Literal
 from random import choice, gauss, uniform
 from argparse import ArgumentParser
 
+from tdm import TripModel
 from shared import Coord, Region, Code, ZoneCentred
-from trip_end import TRIP_END_PATH, parse_entry_exit_csv
 from zone_info import ZONE_AXIS, get_centred_zone_list
-from calibration import CALIBRATION_PATH, RESULTS_PATH, read_total_trips_I_J, PARAMS_PATH
 
 STATION_MODEL_PATH = "model_data/stations/"
+
+CALIBRATION_PATH = "calibration_data/station_assignment"
+RESULTS_PATH = "results"
+PARAMS_PATH = "params"
+REFERENCE_DATA_PATH = "reference_data"
+
+INITIAL_LOG_NAME = "initial_station_assignment_log"
+LOG_NAME = "station_assignment_log"
 
 STATION_INFO_COLUMNS = ['Name', 'Entry_Exits', 'Interchanges', 'Region', 'Owner', 'x', 'y']
 STATION_DISTANCE_COLUMNS = ['TLC', 'Distance']
@@ -74,7 +81,7 @@ class StationAssignmentCalibration:
   # d: float
 
   def __init__(self):
-    self.log = pd.read_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/station_assignment_log.csv", index_col='Index')
+    self.log = pd.read_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/{LOG_NAME}.csv", index_col='Index')
 
   def get_best_log(self) -> dict:
     best_index = self.log.idxmin(numeric_only=True)['av_diff']
@@ -92,7 +99,7 @@ class StationAssignmentCalibration:
     index = len(self.log)
     row = {"n": n, "d": d, "av_diff": round(av_diff, 5), "min_diff": round(min_diff, 1), "max_diff": round(max_diff,1), "total_diff": round(total_diff, 1), "abs_diff": round(abs_diff, 1),"accept": accept, "temp": temp, "start": start, "end": end}
     self.log.loc[index] = row
-    self.log.to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/station_assignment_log.csv")
+    self.log.to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/{LOG_NAME}.csv")
 
   def simulated_annealing(self, N: int = 0, resume: bool = False, cores: int = 6) -> None:
     """Start simulated annealing for given number of iterations"""
@@ -207,13 +214,31 @@ def init_worker(shared_trip_matrix, shared_zone_list, shared_station_list, share
   global _GLOBAL_NEAREST_N_STATIONS_TO_ZONES
   _GLOBAL_NEAREST_N_STATIONS_TO_ZONES = shared_nearest_n_stations_to_zones
 
-def parse_station_shapefile() -> pd.DataFrame:
+def parse_entry_exit_csv(source: str) -> pd.DataFrame:
+  # Read trip-end data from input csv
+  ee_df = pd.read_csv(f"{CALIBRATION_PATH}/{REFERENCE_DATA_PATH}/{source}.csv")
+
+  # The exported format is always the same
+  # so we can use specific indexes/labels to locate relevant data
+
+  # Format with more relevant columns/index
+  ee_df = ee_df.drop(columns={'Main origin or destination station','Number of journeys to or from main origin or destination station','Data source or adjustments','Estimates supplemented by local ticketing data or by retailing organisation','Quality limitations','Additional information','Station group'})
+
+  # Remove commas
+  ee_df = ee_df.replace(',','',regex=True)
+
+  # Save to csv
+  ee_df.to_csv(f"{CALIBRATION_PATH}/{REFERENCE_DATA_PATH}/{source}_parsed.csv")
+
+  return ee_df
+
+def parse_station_shapefile(source: str) -> pd.DataFrame:
   """Parse station shapefiles to generate combined info using ORR data"""
 
   station_sf = shp.Reader(f"shapefiles/stations/uk_stations_parsed.shp")
   station_info_sf = shp.Writer(f"shapefiles/stations/uk_stations_info.shp")
-  station_df = pd.read_csv(f"{TRIP_END_PATH}station/station_entry_exit_2025_parsed.csv")
-  station_info_filename = f"{TRIP_END_PATH}station/station_info.csv"
+  station_df = pd.read_csv(f"{CALIBRATION_PATH}/{REFERENCE_DATA_PATH}/{source}.csv")
+  station_info_filename = f"{CALIBRATION_PATH}/{REFERENCE_DATA_PATH}/station_info.csv"
 
   print(f"There are {len(station_sf.shapes())} stations in shapefile")
 
@@ -257,7 +282,7 @@ def parse_station_shapefile() -> pd.DataFrame:
 def get_station_info() -> pd.DataFrame:
   """Read in existing info from file"""
 
-  return pd.read_csv(f"{TRIP_END_PATH}station/station_info.csv", index_col=0)
+  return pd.read_csv(f"{CALIBRATION_PATH}/{REFERENCE_DATA_PATH}/station_info.csv", index_col=0)
 
 def get_station_centred_list() -> list[StationCentred]:
   """Get list of centred stations from info"""
@@ -341,6 +366,21 @@ def draw_zone_to_station(region: Region):
     zone_station_paths_sf.record(zone.code, tlc, station_row['Region'])
 
   zone_station_paths_sf.close()
+
+def get_total_trips_I_J_df(trip_model: TripModel, test: str, cores: int = 10) -> pd.DataFrame:
+  """Generate yearly trips between each NTEM zone pair, save to csv"""
+
+  # Generate total yearly trips between each NTEM zone pair
+  total_trips_I_J = trip_model.get_all_trips_I_J(cores)
+
+  trips_df = pd.DataFrame.from_dict(total_trips_I_J)
+
+  trips_df.to_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/{test}.csv")
+
+  return trips_df
+
+def read_total_trips_I_J(test: str) -> pd.DataFrame:
+  return pd.read_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/{test}.csv", index_col=0)
 
 def assign_trips_to_stations(trip_matrix: dict[Code, dict[Code, float]], region: Region) -> dict[TLC, float]:
   """Read trips csv and assign to nearest station"""
@@ -530,7 +570,7 @@ def compare_model_trips_to_entry_exit(test: str, trip_matrix: dict[Code, dict[Co
     differences[station] = {'Actual': actual_entry_exits, 'Model': model_entry_exits, 'Difference': diff, 'Percentage Difference': percentage_diff}
 
   differences_df = pd.DataFrame.from_dict(differences, orient='index')
-  differences_df.to_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/station_assignment/{diff_name}")
+  differences_df.to_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/{diff_name}")
   absolute_diff = round(differences_df.loc[:, 'Difference'].sum(),1)
   overall_percent_diff = absolute_diff/differences_df.loc[:, 'Actual'].sum() * 100
 
@@ -560,7 +600,7 @@ def create_model_entry_exits_shapefile(test: str, weighted: bool = False) -> pd.
 
   source_sf = shp.Reader(f"shapefiles/stations/uk_stations_info.shp")
   output_sf = shp.Writer(f"shapefiles/stations/{shp_name}")
-  differences_df = pd.read_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/station_assignment/{diff_name}", index_col=0)
+  differences_df = pd.read_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/{diff_name}", index_col=0)
 
   # Prepare new shapefile to store station info with model data
   output_sf.fields = list(source_sf.fields)
@@ -654,7 +694,9 @@ def main():
   test = "gb_rail_2015_test"
   region = 'GB'
 
-  # parse_station_shapefile()
+  # ===== Parse station entry/exit data for test =====
+  # print(parse_entry_exit_csv("station_entry_exit_2025"))
+  # parse_station_shapefile("station_entry_exit_2025"))
   # print(get_station_info())
   # print(get_station_list())
 

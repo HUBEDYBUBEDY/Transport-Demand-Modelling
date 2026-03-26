@@ -10,9 +10,14 @@ from tdm import TripModel
 from rail import RailParams, AVERAGE_RAIL_SPEED_MPH_BASE, AVERAGE_INTERCHANGES_BASE, AVERAGE_COST_PER_MILE_BASE
 
 
-CALIBRATION_PATH = "calibration_data"
+CALIBRATION_PATH = "calibration_data/distance_band_model"
 RESULTS_PATH = "results"
 PARAMS_PATH = "params"
+REFERENCE_DATA_PATH = "reference_data"
+
+INITIAL_LOG_NAME = "initial_distance_band_model_log"
+# DB_LOG_NAME = "0_distance_band_model_log"
+LOG_NAME = "16_distance_band_model_log"
 
 Param = Literal["speed", "interchange", "cost"]
 
@@ -45,7 +50,7 @@ class RailParamsCalibration:
     self.interchange = RailParamsCalibration.read_param("interchange")
     self.cost = RailParamsCalibration.read_param("cost")
 
-    self.log = pd.read_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/distance_band_model_log.csv", index_col='Index')
+    self.log = pd.read_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/{LOG_NAME}.csv", index_col='Index')
 
   def create_params() -> None:
     pd.DataFrame.from_dict({0: AVERAGE_RAIL_SPEED_MPH_BASE}, orient='index').to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/speed_params.csv")
@@ -104,7 +109,7 @@ class RailParamsCalibration:
       row[band] = db_diff[band]
 
     self.log.loc[index] = row
-    self.log.to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/distance_band_model_log.csv")
+    self.log.to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/{LOG_NAME}.csv")
 
   def simulated_annealing(self, N: int = 0, resume: bool = False, cores: int = 12) -> None:
     """Start simulated annealing for given number of iterations"""
@@ -113,6 +118,10 @@ class RailParamsCalibration:
 
     BANDS_ADJUST = 6      # Number of distance band values to adjust per iteration
     ALPHA = 0.99
+
+    # Target difference across all distance bands, should reflect the total difference in predicted trips across all distance bands
+    TARGET_ABSOLUTE_DIFF = -324615587
+    TARGET_PERCENT_DIFF = -16.1
 
     if (resume == False):
       # Initialise from best current parameters
@@ -169,8 +178,8 @@ class RailParamsCalibration:
       trip_model.generate_disutility_model(self.params, cores)
       get_total_trips_I_L_df(trip_model, test, cores)
       results_table = get_trip_difference(test)
-      new_abs_diff, new_diff = get_trip_average_difference(test)
-      print(f"===== Simulation {len(self.log)} complete with {new_diff}% average difference =====")
+      new_abs_diff, new_diff = objective_function(test, TARGET_PERCENT_DIFF)
+      print(f"===== Simulation {len(self.log)} complete with {new_diff}% average difference from target {TARGET_PERCENT_DIFF}% =====")
 
       # Save each
       db_diff = {}
@@ -205,7 +214,7 @@ class RailParamsCalibration:
 
 def parse_mode_distance() -> pd.DataFrame:
   # Read trip-end data from input csv
-  nts_df = pd.read_csv(f"{CALIBRATION_PATH}/nts0308_trips_mode_distance.csv")
+  nts_df = pd.read_csv(f"{CALIBRATION_PATH}/{REFERENCE_DATA_PATH}/nts0308_trips_mode_distance.csv")
 
   # Select relevant years
   start_index = nts_df.index[nts_df['Year'] == SAMPLE_START].tolist()
@@ -241,14 +250,14 @@ def parse_mode_distance() -> pd.DataFrame:
   nts_df.loc[len(nts_df)] = totals_row
 
   # Save to csv
-  nts_df.to_csv(f"{CALIBRATION_PATH}/rail_trips_distance.csv")
+  nts_df.to_csv(f"{CALIBRATION_PATH}/{REFERENCE_DATA_PATH}/rail_trips_distance.csv")
 
   return nts_df
 
 # Not used
 def parse_mode_long_distance() -> pd.DataFrame:
   # Read trip-end data from input csv
-  nts_df = pd.read_csv(f"{CALIBRATION_PATH}/nts0317_trips_mode_long_distance.csv")
+  nts_df = pd.read_csv(f"{CALIBRATION_PATH}/{REFERENCE_DATA_PATH}/nts0317_trips_mode_long_distance.csv")
 
   # Select relevant years
   start_index = nts_df.index[nts_df['Year'] == SAMPLE_LONG_START].tolist()
@@ -275,14 +284,14 @@ def parse_mode_long_distance() -> pd.DataFrame:
   nts_df = nts_df.drop(columns='Unweighted sample size: trips (thousands) (number)')
 
   # Save to csv
-  nts_df.to_csv(f"{CALIBRATION_PATH}/rail_trips_long_distance.csv")
+  nts_df.to_csv(f"{CALIBRATION_PATH}/{REFERENCE_DATA_PATH}/rail_trips_long_distance.csv")
 
   return nts_df
 
 def get_nts_total_trips() -> dict[str, int]:
   """Get total yearly trips by each NTS distance band from parsed NTS data"""
 
-  nts_df = pd.read_csv(f"{CALIBRATION_PATH}/rail_trips_distance.csv", index_col=0)
+  nts_df = pd.read_csv(f"{CALIBRATION_PATH}/{REFERENCE_DATA_PATH}/rail_trips_distance.csv", index_col=0)
 
   daily_totals_row = nts_df.loc[nts_df.index[nts_df['Year'] == 'Average Total'].to_list()[0]].to_dict()
   year_totals_row = {}
@@ -358,7 +367,7 @@ def get_trip_difference(test: str) -> pd.DataFrame:
 
   return calibration_df
 
-def get_trip_average_difference(test: str) -> tuple[int, float]:
+def objective_function(test: str, target_percent_diff: float) -> tuple[int, float]:
   # Read in the existing dataframe
   calibration_df = pd.read_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/{test}.csv", index_col=0)
   calibration_dict = calibration_df.to_dict(orient='index')
@@ -369,7 +378,7 @@ def get_trip_average_difference(test: str) -> tuple[int, float]:
   for nts_band in NTS_BANDS:
     if nts_band != 'All':
       average_absolute_diff += abs(calibration_dict[ABSOLUTE_DIFF][nts_band])
-      average_percentage_diff += abs(calibration_dict[PERCENTAGE_DIFF][nts_band])
+      average_percentage_diff += abs(calibration_dict[PERCENTAGE_DIFF][nts_band] - target_percent_diff)
 
   # Divide by number of NTS distance bands
   NUM_NTS_BANDS = 8
@@ -377,21 +386,6 @@ def get_trip_average_difference(test: str) -> tuple[int, float]:
   average_percentage_diff /= NUM_NTS_BANDS
 
   return (average_absolute_diff, average_percentage_diff)
-
-def get_total_trips_I_J_df(trip_model: TripModel, test: str, cores: int = 10) -> pd.DataFrame:
-  """Generate yearly trips between each NTEM zone pair, save to csv"""
-
-  # Generate total yearly trips between each NTEM zone pair
-  total_trips_I_J = trip_model.get_all_trips_I_J(cores)
-
-  trips_df = pd.DataFrame.from_dict(total_trips_I_J)
-
-  trips_df.to_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/station_assignment/{test}.csv")
-
-  return trips_df
-
-def read_total_trips_I_J(test: str) -> pd.DataFrame:
-  return pd.read_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/station_assignment/{test}.csv", index_col=0)
 
 def extend_log(data: Literal['new', 'initial']) -> pd.DataFrame:
   if data == 'initial':
@@ -472,7 +466,7 @@ def main():
   # test = "gb_rail_2015_calibration"
 
   # get_trip_difference("simulated_annealing/33")
-  # abs_diff, diff = get_trip_average_difference("simulated_annealing/33")
+  # abs_diff, diff = objective_function("simulated_annealing/33")
   # rail_params_calibration.save_log(diff, abs_diff, "improved")
 
   # # Get current best set of params
@@ -484,14 +478,14 @@ def main():
 
   # # Test manual set of params
   # manual_params = RailParams(
-  #   speed={1: 0.009, 2: 0.05, 3: 54.54717397763687, 4: 62.55871948180435, 5: 60.88222928543928, 6: 71.4622528470772, 7: 96.72553169013882, 8: 107.1114693226555, 9: 84.53934918123677, 10: 112.75761801371968, 11: 78.09591780242778, 12: 63.717061115894666, 13: 121.25645672507356},
-  #   interchange={1: 11.265344545106524, 2: 3.138730139211239, 3: 0.9137281052316736, 4: 0.2582122686442433, 5: 0.2361914527518753, 6: 0.1557811773391957, 7: 0.0228852491418362, 8: 0.0672330312545043, 9: 2.133315093712752, 10: 0.0785000047651899, 11: 1.976703993949253, 12: 4.104903458229525, 13: 4.27981979371509},
-  #   cost={1: 100.6939152136681, 2: 87.24028027222346, 3: 31.10424484125852, 4: 12.655414503903575, 5: 6.514326080918426, 6: 1.3877767726289556, 7: 2.013863139141056, 8: 0.3503807300626496, 9: 1.1614353808318725, 10: 0.1599033817683675, 11: 46.66473551977423, 12: 60.910177578775325, 13: 53.43056697392701})
+  #   speed={1: 0.0079286812903662, 2: 0.0356239002749247, 3: 64.42390292263217, 4: 61.61113120210466, 5: 49.81406230382441, 6: 82.794011427606, 7: 112.1164986083017, 8: 95.84490340217928, 9: 81.32794104810857, 10: 137.41366386428516, 11: 53.09734094863751, 12: 23.291739396553467, 13: 101.97680897387067},
+  #   interchange={1: 14.321648722720472, 2: 5.408440198548834, 3: 1.2367658348138668, 4: 2.1783377020689447, 5: 0.7324527252961135, 6: 0.3781184643338176, 7: 0.771575761390474, 8: 2.577669287152583, 9: 2.5666808035064568, 10: 2.114363534026463, 11: 3.844833378879589, 12: 5.027161129690508, 13: 2.6173954004256648},
+  #   cost={1: 90.5765645524324, 2: 69.57029581217438, 3: 39.23498671740372, 4: 40.96056172955598, 5: 6.966981087796168, 6: 7.368333120215511, 7: 5.75965585256918, 8: 10.683845882766878, 9: 61.43990294805676, 10: 115.03118575628994, 11: 210.03423280237544, 12: 165.82596227137108, 13: 184.60644964496416})
   # trip_model = TripModel(source, region, year, "Rail", "Interpeak", rail_params=manual_params, cores=6)
-  # get_total_trips_I_L_df(trip_model, "manual_test")
+  # get_total_trips_I_L_df(trip_model, "manual_test", cores=6)
   # get_trip_difference("manual_test")
-  # abs_diff, diff = get_trip_average_difference("manual_test")
-  # print(f"Average diff: {diff}, Absolute: {abs_diff}")
+  # abs_diff, diff = objective_function("manual_test", target_percent_diff=-16.1)
+  # print(f"Objective function: {diff}, Absolute: {abs_diff}")
 
   # # 1: Parse the NTS trips by mode to get total for rail over whole sample
   # parse_mode_distance()
