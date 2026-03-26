@@ -98,7 +98,7 @@ def generate_split_percent_diff_graph(source: Source, start: int = -1, end: int 
   handles, labels = ax.get_legend_handles_labels()
   plt.legend(handles[::-1], labels[::-1], loc='upper left', bbox_to_anchor=(1, 1))
   plt.tight_layout()
-  plt.savefig(f"{CALIBRATION_PATH}/{RESULTS_PATH}/{GRAPHS_PATH}/{source}_{start}_{end}_split_%_difference.png")
+  plt.savefig(f"{CALIBRATION_PATH}/{RESULTS_PATH}/{GRAPHS_PATH}/distance_band_model/{source}_{start}_{end}_split_%_difference.png")
 
 def generate_param_graph(param: Literal["speed", "interchange", "cost", "n", "d"], source: Source, start: int = -1, end: int = -1):
   print(f"Generating {param} graph from {start} to {end}...")
