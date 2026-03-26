@@ -214,12 +214,30 @@ def init_worker(shared_trip_matrix, shared_zone_list, shared_station_list, share
   global _GLOBAL_NEAREST_N_STATIONS_TO_ZONES
   _GLOBAL_NEAREST_N_STATIONS_TO_ZONES = shared_nearest_n_stations_to_zones
 
-def parse_station_shapefile() -> pd.DataFrame:
+def parse_entry_exit_csv(source: str) -> pd.DataFrame:
+  # Read trip-end data from input csv
+  ee_df = pd.read_csv(f"{CALIBRATION_PATH}/{REFERENCE_DATA_PATH}/{source}.csv")
+
+  # The exported format is always the same
+  # so we can use specific indexes/labels to locate relevant data
+
+  # Format with more relevant columns/index
+  ee_df = ee_df.drop(columns={'Main origin or destination station','Number of journeys to or from main origin or destination station','Data source or adjustments','Estimates supplemented by local ticketing data or by retailing organisation','Quality limitations','Additional information','Station group'})
+
+  # Remove commas
+  ee_df = ee_df.replace(',','',regex=True)
+
+  # Save to csv
+  ee_df.to_csv(f"{CALIBRATION_PATH}/{REFERENCE_DATA_PATH}/{source}_parsed.csv")
+
+  return ee_df
+
+def parse_station_shapefile(source: str) -> pd.DataFrame:
   """Parse station shapefiles to generate combined info using ORR data"""
 
   station_sf = shp.Reader(f"shapefiles/stations/uk_stations_parsed.shp")
   station_info_sf = shp.Writer(f"shapefiles/stations/uk_stations_info.shp")
-  station_df = pd.read_csv(f"{CALIBRATION_PATH}/{REFERENCE_DATA_PATH}/station_entry_exit_2025_parsed.csv")
+  station_df = pd.read_csv(f"{CALIBRATION_PATH}/{REFERENCE_DATA_PATH}/{source}.csv")
   station_info_filename = f"{CALIBRATION_PATH}/{REFERENCE_DATA_PATH}/station_info.csv"
 
   print(f"There are {len(station_sf.shapes())} stations in shapefile")
@@ -676,7 +694,9 @@ def main():
   test = "gb_rail_2015_test"
   region = 'GB'
 
-  # parse_station_shapefile()
+  # ===== Parse station entry/exit data for test =====
+  # print(parse_entry_exit_csv("station_entry_exit_2025"))
+  # parse_station_shapefile("station_entry_exit_2025"))
   # print(get_station_info())
   # print(get_station_list())
 
