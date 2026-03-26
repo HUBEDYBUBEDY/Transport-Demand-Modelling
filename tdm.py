@@ -327,26 +327,22 @@ class TripModel:
 def main():
   test = "gm_rail_2025"
   region = 'NW'
-  year = 2015
-
-  # 1: Create model using parsed trip end data
-  trip_model = TripModel(test, region, year, "Rail", 'Interpeak', cores=1)
-
-  # for origin in trip_model
-
+  year = 2025
 
   # test = "gb_rail_2015"
   # region = 'GB'
   # year = 2015
 
-  # # 1: Create model using parsed trip end data
-  # trip_model = TripModel(test, region, year, "Rail", 'Interpeak', cores=1)
+  # 1: Create model using parsed trip end data
+  trip_model = TripModel(test, region, year, "Rail", 'Interpeak', cores=6)
 
-  # 2: Generate trips between all origin/destination zone pairs (I, J)
-  # trips_I_J = trip_model.get_all_trips_I_J(10)
-  # trips_I_L = trip_model.get_total_trips_I_L(10)
+  # 2: Generate total trips at each distance band L
+  trips_I_L = trip_model.get_total_trips_I_L(cores=6)
+  # OR Generate trips between all origin/destination zone pairs (I, J)
+  trips_I_J = trip_model.get_all_trips_I_J(cores=6)
 
-  # # (Testing):
+
+  # ===== (Testing) =====
   # zone_1 = trip_model.zone_list[0]
   # zone_2 = trip_model.zone_list[1]
   # print(zone_1)

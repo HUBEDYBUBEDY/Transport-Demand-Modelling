@@ -70,13 +70,33 @@ Finally, we write the results to a shapefile and corresponding info csv for a gi
 
 This process can be run using `zone_info.py` as follows:
 ```
-python3 trip_end.py
+python3 zone_info.py
 ```
 where the input region is specified in `main()`.
 
 The source NTEM shapefiles are found under `shapefiles/zones/`, and ONS Census data is found under `zone_data/zone_types`. The zone centroids for a given region are output to `shapefiles/centroids/`, and the corresponding info csvs are output to `zone_data/`.
 
+### tdm.py
 
+Here, we perform the actual transport demand modelling process using the source trip-end data generated in `trip_end.py`, and corresponding zone data generated in `zone_info.py`. We follow a similar process to the NTM, which is outlined in more detail in the report. The model is split logically over a number of components, to allow the corresponding data to be generated individually in advance:
+- `distance.py` is used to generate matrices specifying the distance and corresponding distance band between zone centroids in a given region, and save the values to a csv under `model_data/distances/`.
+- `size.py` is used to generate the origin weights and max origin weights for a given trip-end file, which are used to generate the size terms, and save the values to a csv under `model_data/size`.
+- `rail.py` specifies functions used to determine the disutility of travel between two zones, and store the values in a precalculated matrix for fast runtime access
+- `parameters.py` specifies functions used to read the sensitivity parameter tables and generate an overall value for use in the model according to the mode travel purpose distribution (this has already been generated for rail and works for all regions/trip-end models)
+
+Therefore, for a complete run of the model for a given trip-end dataset and region, we must first:
+1. Ensure the trip-end data has been parsed using `trip_end.py`
+2. Ensure the region zone info has been parsed using `zone_info.py`
+3. Ensure the region distance band matrices have been generated using `distance.py`
+4. Ensure the trip-end origin and max origin weights have been generated using `size.py`
+
+where we specify the source files or region in the corresponding `main()` function of each Python script. Once these have been run for a given source file or region, they do not have to be run again, as the data has been saved to a csv which is read in by `tdm.py`.
+
+Now, we run the model by first creating a `TripModel` instance for the given trip-end dataset and region. Then we call either:
+- `trip_model.get_all_trips_I_L` to generate a matrix specifying the total number of trips from each origin zone over each distance band
+- `trip_model.get_all_trips_I_J` to generate a matrix specifying the number of trips between each zone pair
+
+An example of this usage has been provided in `tdm.main()`.
 
 ### stations
 

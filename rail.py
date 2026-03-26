@@ -79,6 +79,7 @@ RAIL_PURPOSE_SPLIT: dict[Purpose, float] = {
   'All':    3.5,
 }
 
+
 def set_fork():
   """Ensure we use 'fork' on supported systems (this allows shared global read-only memory)"""
 
@@ -206,7 +207,7 @@ class Rail:
     for i in range(start, end):
       origin = _GLOBAL_ZONE_LIST[i]
       disutility_i_J = {}
-  
+
       for destination in _GLOBAL_ZONE_LIST:
         distance_i_j = _GLOBAL_DISTANCE.get_i_j(origin.code, destination.code)
         distance_band_i_j = _GLOBAL_DISTANCE.get_band_i_j(origin.code, destination.code)
@@ -263,9 +264,8 @@ class Rail:
 
 
 def main():
-
-  zone_list = get_zone_list('NW', "gm_rail_2025")
-  distance = Distance('NW', zone_list)
+  zone_list = get_zone_list('GB', "gb_rail_2015")
+  distance = Distance('GB', zone_list)
 
   RAIL = Rail(zone_list, distance, 'Interpeak')
 

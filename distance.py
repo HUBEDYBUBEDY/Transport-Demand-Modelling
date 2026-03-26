@@ -1,13 +1,12 @@
 import pandas as pd
 import time
-import numpy as np
 
 from zone_info import get_zone_info
 from shared import DISTANCE_BANDS, METRES_TO_MILES, ZoneBase, ZoneCentred, Region, Code, Coord, read_dict
 from trip_end import get_zone_list
 
-
 DISTANCES_PATH = "model_data/distances"
+
 
 class Distance:
   distance_matrix: dict[Code, dict[Code, int]]              # Distance between zones (i, j)
@@ -171,26 +170,27 @@ def calculate_distance_band_matrix(distance_matrix: dict[Code, dict[Code, int]],
   return distance_band_matrix
 
 def main():
-  region = 'NW'
+  region = 'GB'
 
-  # # 1: Get zone_info and zone list for region
-  # zone_info = get_zone_info(region)
-  # zones = []
-  # for r in zone_info.itertuples(index=False):
-  #   zones.append(ZoneCentred(r.Code, r.Type, Coord(r.x, r.y)))
+  # 1: Get zone_info and zone list for region
+  zone_info = get_zone_info(region)
+  zones = []
+  for r in zone_info.itertuples(index=False):
+    zones.append(ZoneCentred(r.Code, r.Type, Coord(r.x, r.y)))
 
-  # # 2: Calculate matrix of distances between them
-  # distance_matrix = calculate_distance_matrix(zones, region)
+  # 2: Calculate matrix of distances between them
+  distance_matrix = calculate_distance_matrix(zones, region)
 
-  # # 3: Calculate matrix of distance bands between them
-  # calculate_distance_band_matrix(distance_matrix, region)
+  # 3: Calculate matrix of distance bands between them
+  calculate_distance_band_matrix(distance_matrix, region)
 
-  # 4: Read in distance/distance_band matrices and calculate zone_band_matrix
-  zone_list = get_zone_list('NW', "gm_rail_2025")
-  distance = Distance('NW', zone_list)
-  print(distance.get_i_j('E02001326', 'E02001325'))
-  print(distance.get_band_i_j('E02001326', 'E02001325'))
-  print(distance.get_zones_i_l('E02001326', 2))
+  # ===== Testing =====
+  # # Read in distance/distance_band matrices and calculate zone_band_matrix
+  # zone_list = get_zone_list('NW', "gm_rail_2025")
+  # distance = Distance('NW', zone_list)
+  # print(distance.get_i_j('E02001326', 'E02001325'))
+  # print(distance.get_band_i_j('E02001326', 'E02001325'))
+  # print(distance.get_zones_i_l('E02001326', 2))
 
   # zone_list = get_zone_list('GB', "gb_rail_2015")
   # distance = Distance('GB', zone_list)

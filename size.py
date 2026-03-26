@@ -1,10 +1,9 @@
 import time
 import pandas as pd
 
-from shared import Code, Zone, DISTANCE_BANDS, Peak, Region, read_dict
+from shared import Code, Zone, DISTANCE_BANDS, Region, read_dict
 from distance import Distance
 from trip_end import get_zone_list
-
 
 SIZE_PATH = "model_data/size"
 
@@ -175,12 +174,16 @@ class SizeGenerator:
     print(f"Completed in: {end - start}s")
 
 def main():
+  # test = "gb_rail_2015"
+  # region = 'GB'
+  # year = 2015
+
   test = "gb_rail_2015"
   region = 'GB'
-  year = 2015
+  year = 2025
 
-  # # 1: Generate size terms for given test
-  # SizeGenerator(test, region, year)
+  # 1: Generate size terms for given test
+  SizeGenerator(test, region, year)
 
   # 2: Read from csv into dict
   size = SizeReader(year)
