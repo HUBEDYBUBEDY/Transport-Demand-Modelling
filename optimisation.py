@@ -3,6 +3,7 @@ from argparse import ArgumentParser
 from calibration import get_total_trips_I_J_df, get_total_trips_I_L_df, RailParamsCalibration
 from tdm import TripModel, RailParams
 
+
 def get_parser() -> ArgumentParser:
   parser = ArgumentParser(
     prog="Profile",

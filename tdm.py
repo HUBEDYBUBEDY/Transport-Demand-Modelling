@@ -325,13 +325,13 @@ class TripModel:
     return trips_I_J
 
 def main():
-  test = "gm_rail_2025"
-  region = 'NW'
-  year = 2025
+  # test = "gm_rail_2025"
+  # region = 'NW'
+  # year = 2025
 
-  # test = "gb_rail_2015"
-  # region = 'GB'
-  # year = 2015
+  test = "gb_rail_2015"
+  region = 'GB'
+  year = 2015
 
   # 1: Create model using parsed trip end data
   trip_model = TripModel(test, region, year, "Rail", 'Interpeak', cores=6)

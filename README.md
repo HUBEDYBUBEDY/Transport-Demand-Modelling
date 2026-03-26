@@ -98,6 +98,14 @@ Now, we run the model by first creating a `TripModel` instance for the given tri
 
 An example of this usage has been provided in `tdm.main()`.
 
+### calibration.py
+
+As
+
+### optimisation.py
+
+This script can be used to
+
 ### stations
 
 We can also parse the station entry/exit data csv here, as provided by the [Office of Rail and Road (ORR)](https://dataportal.orr.gov.uk/statistics/usage/estimates-of-station-usage/). This gives the total recorded entries and exists into/out of each station in the National Rail network for a given year, and can be used as a measure of the number of people travelling through the station in our model.

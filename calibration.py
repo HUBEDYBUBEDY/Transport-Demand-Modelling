@@ -36,6 +36,7 @@ MODEL_TOTAL = 'Model Total'
 ABSOLUTE_DIFF = 'Absolute Difference'
 PERCENTAGE_DIFF = 'Percentage Difference'
 
+
 class RailParamsCalibration:
 
   speed: pd.DataFrame
