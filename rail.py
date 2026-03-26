@@ -6,7 +6,7 @@ from shared import METRES_TO_MILES, VOT_COMMUTING, VOT_BUSINESS, VOT_OTHER, Peak
 from distance import Distance
 from trip_end import get_zone_list
 
-# NO AVAILABLE DATA, use best estimates based on online sources for each distance band
+# Average rail speed in mph, NO AVAILABLE DATA, use best estimates based on online sources for each distance band
 AVERAGE_RAIL_SPEED_MPH_BASE = {
   1: 60,
   2: 60,
@@ -23,7 +23,7 @@ AVERAGE_RAIL_SPEED_MPH_BASE = {
   13: 60
 }
 
-# NO AVAILABLE DATA, use best estimate based on given table
+# Average number of interchanges, NO AVAILABLE DATA, use best estimate based on given table
 AVERAGE_INTERCHANGES_BASE = {
   1: 0,
   2: 0.2,
@@ -83,7 +83,7 @@ RAIL_PURPOSE_SPLIT: dict[Purpose, float] = {
 def set_fork():
   """Ensure we use 'fork' on supported systems (this allows shared global read-only memory)"""
 
-  # NOTE: UNCOMMENT ON LINUX/MAC
+  # NOTE: COMMENT OUT ON WINDOWS
   if mp.get_start_method(allow_none=True) != 'fork':
     try:
       mp.set_start_method('fork', force=True)
@@ -93,8 +93,8 @@ def set_fork():
 def init_worker(shared_rail_instance, shared_zone_list, shared_distance):
   """
   This runs once per worker. We set the global variable here.
-  Works for LINUX ONLY:
-    On Linux, this doesn't copy the data; it just points to it,
+  Works for MAC/LINUX ONLY:
+    On Mac/Linux, this doesn't copy the data; it just points to it,
     sharing the same memory across processes.
     However, on Windows, this will copy the data, creating a new
     copy for each instance in memory.

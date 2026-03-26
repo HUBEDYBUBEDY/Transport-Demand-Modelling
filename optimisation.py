@@ -1,13 +1,14 @@
 from argparse import ArgumentParser
 
-from calibration import get_total_trips_I_J_df, get_total_trips_I_L_df, RailParamsCalibration
+from calibration import get_total_trips_I_L_df, RailParamsCalibration
+from stations import get_total_trips_I_J_df
 from tdm import TripModel, RailParams
 
 
 def get_parser() -> ArgumentParser:
   parser = ArgumentParser(
     prog="Profile",
-    description="Run simulated annealing for a specified number of iterations, using the best existing parameter set"
+    description="Run the distance band or trip matrix generation model for a given source, region, cores and parameter set"
   )
 
   parser.add_argument(

@@ -12,6 +12,7 @@ GRAPHS_PATH = "graphs"
 
 Source = Literal['initial_d', 'distance', 'station']
 
+
 def get_log_path(source: Source) -> str:
   if source == 'initial_d':
     return f"{calibration.CALIBRATION_PATH}/{calibration.RESULTS_PATH}/{calibration.INITIAL_LOG_NAME}"
@@ -150,8 +151,10 @@ def get_parser() -> ArgumentParser:
     "\n'd_split_diff' for % diff split over distance bands" \
     "\n'speed' for speed parameter over each distance band" \
     "\n'interchange' for interchange parameter over each distance band" \
-    "\n'cost' for cost parameter over each distance band"
-    "\n's_diff' for % diff in station assignment model" \
+    "\n'cost' for cost parameter over each distance band" \
+    "\n's_diff' for % diff in weighted station assignment model" \
+    "\n'n' for 'n' parameter in weighted station assignment" \
+    "\n'd' for 'd' paremeter in weighted station assignment"
   )
   parser.add_argument(
     "-s",
@@ -170,11 +173,9 @@ def get_parser() -> ArgumentParser:
 
 
 def main():
-  # ===== Trip distance generation =====
   parser = get_parser()
-
-  # Use command line spec
   args = parser.parse_args()
+
   if args.t == 'd_diff':
     generate_percent_diff_graph('distance', args.s, args.e)
   elif args.t == 'd_split_diff':

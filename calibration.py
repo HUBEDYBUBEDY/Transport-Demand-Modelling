@@ -16,8 +16,8 @@ PARAMS_PATH = "params"
 REFERENCE_DATA_PATH = "reference_data"
 
 INITIAL_LOG_NAME = "initial_distance_band_model_log"
-# DB_LOG_NAME = "0_distance_band_model_log"
-LOG_NAME = "16_distance_band_model_log"
+# LOG_NAME = "0_distance_band_model_log"  # old log, target of 0% prediction difference
+LOG_NAME = "16_distance_band_model_log"   # current log, target of -16.1% prediction difference
 
 Param = Literal["speed", "interchange", "cost"]
 
@@ -112,7 +112,7 @@ class RailParamsCalibration:
     self.log.loc[index] = row
     self.log.to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/{LOG_NAME}.csv")
 
-  def simulated_annealing(self, N: int = 0, resume: bool = False, cores: int = 12) -> None:
+  def simulated_annealing(self, N: int = 0, resume: bool = False, cores: int = 6) -> None:
     """Start simulated annealing for given number of iterations"""
 
     print("===== Initialising Simulated Annealing: =====")
@@ -182,15 +182,12 @@ class RailParamsCalibration:
       new_abs_diff, new_diff = objective_function(test, TARGET_PERCENT_DIFF)
       print(f"===== Simulation {len(self.log)} complete with {new_diff}% average difference from target {TARGET_PERCENT_DIFF}% =====")
 
-      # Save each
+      # Save each band difference
       db_diff = {}
       for band in NTS_BANDS:
         db_diff[band] = results_table.loc['Percentage Difference'][band]
 
       # Probability of exploring non-improved value in random walk
-      # prev_diff = 432
-      # new_diff = 460
-      # new_abs_diff = -1
       p = exp(-(abs(abs(new_diff) - abs(prev_diff))) / T)
 
       if(abs(new_diff) < abs(prev_diff)):
@@ -255,7 +252,7 @@ def parse_mode_distance() -> pd.DataFrame:
 
   return nts_df
 
-# Not used
+# (experiment - no longer used)
 def parse_mode_long_distance() -> pd.DataFrame:
   # Read trip-end data from input csv
   nts_df = pd.read_csv(f"{CALIBRATION_PATH}/{REFERENCE_DATA_PATH}/nts0317_trips_mode_long_distance.csv")
@@ -388,6 +385,7 @@ def objective_function(test: str, target_percent_diff: float) -> tuple[int, floa
 
   return (average_absolute_diff, average_percentage_diff)
 
+# (temporary function used once to extend log, no longer used)
 def extend_log(data: Literal['new', 'initial']) -> pd.DataFrame:
   if data == 'initial':
     log_name = 'initial_log'

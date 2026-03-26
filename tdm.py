@@ -13,7 +13,7 @@ from trip_end import get_zone_list
 def set_fork():
   """Ensure we use 'fork' on supported systems (this allows shared global read-only memory)"""
 
-  # NOTE: UNCOMMENT ON LINUX/MAC
+  # NOTE: COMMENT OUT ON WINDOWS
   if mp.get_start_method(allow_none=True) != 'fork':
     try:
       mp.set_start_method('fork', force=True)
@@ -23,8 +23,8 @@ def set_fork():
 def init_worker(shared_trip_model_instance):
   """
   This runs once per worker. We set the global variable here.
-  Works for LINUX ONLY:
-    On Linux, this doesn't copy the data; it just points to it,
+  Works for MAC/LINUX ONLY:
+    On Mac/Linux, this doesn't copy the data; it just points to it,
     sharing the same memory across processes.
     However, on Windows, this will copy the data, creating a new
     copy for each instance in memory.
@@ -87,6 +87,7 @@ class TripModel:
     """Get disutility of travel between zones (i, j) at distance band (l) from logsum of modal disutilities
      for each zone pair and distance band (ijl) (Currently only implemented for rail)"""
 
+    # # Since we are only implementing for rail, we do not need to consider other modes or apply M sensitivity:
     # sensitivity_M = self.sensitivity.M[distance_band]
     # rail_disutility = self.rail.get_disutility(origin.code, destination.code)
 

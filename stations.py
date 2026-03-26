@@ -77,8 +77,6 @@ class StationGeographic(StationCentred):
 
 class StationAssignmentCalibration:
   log: pd.DataFrame
-  # n: int
-  # d: float
 
   def __init__(self):
     self.log = pd.read_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/{LOG_NAME}.csv", index_col='Index')
@@ -154,12 +152,6 @@ class StationAssignmentCalibration:
       print(f"===== Simulation {len(self.log)} complete with {av_diff}% average difference =====")
 
       # Probability of exploring non-improved value in random walk
-      # prev_diff = 432
-      # av_diff = 431
-      # min_diff = -1
-      # max_diff = -1
-      # total_diff = -1
-      # abs_diff = -1
       p = exp(-(abs(abs(av_diff) - abs(prev_diff))) / T)
 
       if(abs(av_diff) < abs(prev_diff)):
@@ -185,7 +177,7 @@ class StationAssignmentCalibration:
 def set_fork():
   """Ensure we use 'fork' on supported systems (this allows shared global read-only memory)"""
 
-  # NOTE: UNCOMMENT ON LINUX/MAC
+  # NOTE: COMMENT OUT ON WINDOWS
   if mp.get_start_method(allow_none=True) != 'fork':
     try:
       mp.set_start_method('fork', force=True)
@@ -195,8 +187,8 @@ def set_fork():
 def init_worker(shared_trip_matrix, shared_zone_list, shared_station_list, shared_nearest_n_stations_to_zones):
   """
   This runs once per worker. We set the global variable here.
-  Works for LINUX ONLY:
-    On Linux, this doesn't copy the data; it just points to it,
+  Works for MAC/LINUX ONLY:
+    On Mac/Linux, this doesn't copy the data; it just points to it,
     sharing the same memory across processes.
     However, on Windows, this will copy the data, creating a new
     copy for each instance in memory.
@@ -628,7 +620,7 @@ def create_model_entry_exits_shapefile(test: str, weighted: bool = False) -> pd.
   source_sf.close()
   output_sf.close()
 
-# NOTE: Not in use
+# (function for testing - not in use)
 def get_max_distance_to_any_station(region: Region) -> float:
   zones_centred = get_centred_zone_list(region)
   station_list = get_station_centred_list()
@@ -676,23 +668,21 @@ def get_parser() -> ArgumentParser:
   return parser
 
 def main():
-  # # ====== Simulated Annealing =====
-  # parser = get_parser()
+  # ====== Simulated Annealing =====
+  parser = get_parser()
 
-  # # Use command line spec, otherwise run main code
-  # args = parser.parse_args()
-  # if args.N != 0 or args.r == True:
-  #   # Run simulated annealing for specified number of simulations
-  #   station_assignment_calibration = StationAssignmentCalibration()
-  #   station_assignment_calibration.simulated_annealing(args.N, args.r, args.c)
-  #   return
-  # else:
-  #   print("Need N>0 or resume!")
+  # Use command line spec, otherwise run main code
+  args = parser.parse_args()
+  if args.N != 0 or args.r == True:
+    # Run simulated annealing for specified number of simulations
+    station_assignment_calibration = StationAssignmentCalibration()
+    station_assignment_calibration.simulated_annealing(args.N, args.r, args.c)
+    return
+  else:
+    print("Need N>0 or resume!")
 
-  # return
-
-  test = "gb_rail_2015_test"
-  region = 'GB'
+  # test = "gb_rail_2015_test"
+  # region = 'GB'
 
   # ===== Parse station entry/exit data for test =====
   # print(parse_entry_exit_csv("station_entry_exit_2025"))
@@ -700,7 +690,7 @@ def main():
   # print(get_station_info())
   # print(get_station_list())
 
-  # ===== Non-weighted assignment =====
+  # ===== Nearest Assignment =====
   # generate_nearest_stations_to_zones('NW')
   # get_nearest_stations_to_zones('NW')
   # draw_zone_to_station('GB')
@@ -708,7 +698,7 @@ def main():
   # compare_model_trips_to_entry_exit(test, trip_matrix, region=region)
   # create_model_entry_exits_shapefile(test)
 
-  # ===== Weighted assignment ======
+  # ===== Weighted Nearest Assignment ======
   # print(get_nearest_n_stations_to_zone(ZoneCentred("1", "1", Coord(150000,300000)), get_station_entry_exit_list(), 5, 80000))
   # print(get_max_distance_to_any_station('GB'))
 
@@ -721,10 +711,10 @@ def main():
   #     missing_stations += 1
   # print("Missing stations:", missing_stations)
 
-  trip_matrix = get_trip_matrix(test)
-  zones = get_centred_zone_list(region)
-  stations = get_station_entry_exit_list()
-  compare_model_trips_to_entry_exit(test, trip_matrix, weighted=True, zones=zones, stations=stations, n=19, d=5533.907550458093, cores=6)
+  # trip_matrix = get_trip_matrix(test)
+  # zones = get_centred_zone_list(region)
+  # stations = get_station_entry_exit_list()
+  # compare_model_trips_to_entry_exit(test, trip_matrix, weighted=True, zones=zones, stations=stations, n=19, d=5533.907550458093, cores=6)
   # create_model_entry_exits_shapefile(test, weighted=True)
 
 

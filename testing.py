@@ -63,7 +63,7 @@ def main():
   # unique_stations = set(val for val in zone_to_station.values())
   # print(len(unique_stations))
 
-  # Total number of stations vs stations using size weighted distance model
+  # # Total number of stations vs stations using size weighted distance model
   # test = "gb_rail_2015_test"
   # region = 'GB'
   # zone_to_station = get_nearest_stations_to_zones('GB')

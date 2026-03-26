@@ -200,7 +200,7 @@ def parse_zone_shapefile(region: Region) -> pd.DataFrame:
   return zone_info
 
 
-# (not used)
+# (experiment - no longer used)
 def get_local_auth(geography: str) -> str:
   geography_split = geography.split(" - ")
 
@@ -208,9 +208,9 @@ def get_local_auth(geography: str) -> str:
     return geography_split[1].replace(" BUASD", "")
   else:
     return geography.replace(" BUA", "")
-  
 
-# (not used)
+
+# (experiment - no longer used)
 def get_conurbation(geography: str) -> str:
   geography_split = geography.split(" - ")
 
@@ -283,7 +283,7 @@ def get_zone_types(region: Region) -> dict[Code, Type]:
   return zone_types
 
 
-# TODO: Check if this can be used?
+# (cannot be used as the data does not exist for scotland)
 def generate_zone_info_with_centroids(region: Region) -> pd.DataFrame:
   """Get zone info with centroids (Not used)"""
 
