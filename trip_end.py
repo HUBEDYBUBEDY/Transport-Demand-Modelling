@@ -1,18 +1,9 @@
 import pandas as pd
 
-from shared import DISTANCE_BANDS, Zone, Peak, Region, Mode, Code
+from shared import Zone, Region
 from zone_info import ZONE_AXIS, get_zone_types
 
 TRIP_END_PATH = "trip_end_data/"
-
-WEEKDAYS_2015 = 261
-SATURDAYS_2015 = 52
-SUNDAYS_2015 = 52
-
-ORIGIN_PEAK = "origin_peak"
-DESTINATION_PEAK = "destination_peak"
-ORIGIN_INTERPEAK = "origin_interpeak"
-DESTINATION_INTERPEAK = "destination_interpeak"
 
 def get_zone_list(region: Region, test: str) -> list[Zone]:
   te_df = read_parsed_trip_end_csv(test)
