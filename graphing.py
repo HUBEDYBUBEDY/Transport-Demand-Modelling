@@ -4,7 +4,7 @@ import numpy as np
 from typing import Literal
 from argparse import ArgumentParser
 
-from calibration import CALIBRATION_PATH, PARAMS_PATH, RESULTS_PATH, NTS_BANDS
+from calibration import CALIBRATION_PATH, PARAMS_PATH, RESULTS_PATH, NTS_BANDS, DB_INITIAL_LOG_NAME, DB_LOG_NAME
 from shared import DISTANCE_BANDS, DISTANCE_BANDS_TO_NAME
 
 GRAPHS_PATH = "graphs"
@@ -15,9 +15,9 @@ Source = Literal['initial_d', 'distance', 'station']
 
 def get_log_path(source: Source) -> str:
   if source == 'initial_d':
-    log_name = 'initial_distance_band_model_log'
+    log_name = DB_INITIAL_LOG_NAME
   elif source == 'distance':
-    log_name = 'distance_band_model_log'
+    log_name = DB_LOG_NAME
   elif source == 'station':
     log_name = 'station_assignment_log'
 
