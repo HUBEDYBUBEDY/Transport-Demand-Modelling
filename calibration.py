@@ -10,12 +10,14 @@ from tdm import TripModel
 from rail import RailParams, AVERAGE_RAIL_SPEED_MPH_BASE, AVERAGE_INTERCHANGES_BASE, AVERAGE_COST_PER_MILE_BASE
 
 
-CALIBRATION_PATH = "calibration_data"
+CALIBRATION_PATH = "calibration_data/distance_band_model"
 RESULTS_PATH = "results"
 PARAMS_PATH = "params"
-DB_INITIAL_LOG_NAME = "initial_distance_band_model_log"
+REFERENCE_DATA_PATH = "reference_data"
+
+INITIAL_LOG_NAME = "initial_distance_band_model_log"
 # DB_LOG_NAME = "0_distance_band_model_log"
-DB_LOG_NAME = "16_distance_band_model_log"
+LOG_NAME = "16_distance_band_model_log"
 
 Param = Literal["speed", "interchange", "cost"]
 
@@ -48,7 +50,7 @@ class RailParamsCalibration:
     self.interchange = RailParamsCalibration.read_param("interchange")
     self.cost = RailParamsCalibration.read_param("cost")
 
-    self.log = pd.read_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/{DB_LOG_NAME}.csv", index_col='Index')
+    self.log = pd.read_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/{LOG_NAME}.csv", index_col='Index')
 
   def create_params() -> None:
     pd.DataFrame.from_dict({0: AVERAGE_RAIL_SPEED_MPH_BASE}, orient='index').to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/speed_params.csv")
@@ -107,7 +109,7 @@ class RailParamsCalibration:
       row[band] = db_diff[band]
 
     self.log.loc[index] = row
-    self.log.to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/{DB_LOG_NAME}.csv")
+    self.log.to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/{LOG_NAME}.csv")
 
   def simulated_annealing(self, N: int = 0, resume: bool = False, cores: int = 12) -> None:
     """Start simulated annealing for given number of iterations"""
@@ -212,7 +214,7 @@ class RailParamsCalibration:
 
 def parse_mode_distance() -> pd.DataFrame:
   # Read trip-end data from input csv
-  nts_df = pd.read_csv(f"{CALIBRATION_PATH}/nts0308_trips_mode_distance.csv")
+  nts_df = pd.read_csv(f"{CALIBRATION_PATH}/{REFERENCE_DATA_PATH}/nts0308_trips_mode_distance.csv")
 
   # Select relevant years
   start_index = nts_df.index[nts_df['Year'] == SAMPLE_START].tolist()
@@ -248,14 +250,14 @@ def parse_mode_distance() -> pd.DataFrame:
   nts_df.loc[len(nts_df)] = totals_row
 
   # Save to csv
-  nts_df.to_csv(f"{CALIBRATION_PATH}/rail_trips_distance.csv")
+  nts_df.to_csv(f"{CALIBRATION_PATH}/{REFERENCE_DATA_PATH}/rail_trips_distance.csv")
 
   return nts_df
 
 # Not used
 def parse_mode_long_distance() -> pd.DataFrame:
   # Read trip-end data from input csv
-  nts_df = pd.read_csv(f"{CALIBRATION_PATH}/nts0317_trips_mode_long_distance.csv")
+  nts_df = pd.read_csv(f"{CALIBRATION_PATH}/{REFERENCE_DATA_PATH}/nts0317_trips_mode_long_distance.csv")
 
   # Select relevant years
   start_index = nts_df.index[nts_df['Year'] == SAMPLE_LONG_START].tolist()
@@ -282,14 +284,14 @@ def parse_mode_long_distance() -> pd.DataFrame:
   nts_df = nts_df.drop(columns='Unweighted sample size: trips (thousands) (number)')
 
   # Save to csv
-  nts_df.to_csv(f"{CALIBRATION_PATH}/rail_trips_long_distance.csv")
+  nts_df.to_csv(f"{CALIBRATION_PATH}/{REFERENCE_DATA_PATH}/rail_trips_long_distance.csv")
 
   return nts_df
 
 def get_nts_total_trips() -> dict[str, int]:
   """Get total yearly trips by each NTS distance band from parsed NTS data"""
 
-  nts_df = pd.read_csv(f"{CALIBRATION_PATH}/rail_trips_distance.csv", index_col=0)
+  nts_df = pd.read_csv(f"{CALIBRATION_PATH}/{REFERENCE_DATA_PATH}/rail_trips_distance.csv", index_col=0)
 
   daily_totals_row = nts_df.loc[nts_df.index[nts_df['Year'] == 'Average Total'].to_list()[0]].to_dict()
   year_totals_row = {}
@@ -384,21 +386,6 @@ def objective_function(test: str, target_percent_diff: float) -> tuple[int, floa
   average_percentage_diff /= NUM_NTS_BANDS
 
   return (average_absolute_diff, average_percentage_diff)
-
-def get_total_trips_I_J_df(trip_model: TripModel, test: str, cores: int = 10) -> pd.DataFrame:
-  """Generate yearly trips between each NTEM zone pair, save to csv"""
-
-  # Generate total yearly trips between each NTEM zone pair
-  total_trips_I_J = trip_model.get_all_trips_I_J(cores)
-
-  trips_df = pd.DataFrame.from_dict(total_trips_I_J)
-
-  trips_df.to_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/station_assignment/{test}.csv")
-
-  return trips_df
-
-def read_total_trips_I_J(test: str) -> pd.DataFrame:
-  return pd.read_csv(f"{CALIBRATION_PATH}/{RESULTS_PATH}/station_assignment/{test}.csv", index_col=0)
 
 def extend_log(data: Literal['new', 'initial']) -> pd.DataFrame:
   if data == 'initial':
