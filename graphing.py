@@ -15,11 +15,11 @@ Source = Literal['initial_d', 'distance', 'station']
 
 def get_log_path(source: Source) -> str:
   if source == 'initial_d':
-    return f"{calibration.CALIBRATION_PATH}/{calibration.RESULTS_PATH}/{calibration.INITIAL_LOG_NAME}"
+    return f"{calibration.CALIBRATION_PATH}/{calibration.PARAMS_PATH}/{calibration.INITIAL_LOG_NAME}.csv"
   elif source == 'distance':
-    return f"{calibration.CALIBRATION_PATH}/{calibration.RESULTS_PATH}/{calibration.LOG_NAME}"
+    return f"{calibration.CALIBRATION_PATH}/{calibration.PARAMS_PATH}/{calibration.LOG_NAME}.csv"
   elif source == 'station':
-    return f"{stations.CALIBRATION_PATH}/{stations.RESULTS_PATH}/{stations.LOG_NAME}"
+    return f"{stations.CALIBRATION_PATH}/{stations.PARAMS_PATH}/{stations.LOG_NAME}.csv"
 
 def round_to_multiple(num: int, mult: int) -> int:
   return mult * round(num / mult)
