@@ -164,6 +164,10 @@ class RailParamsCalibration:
             adjust = gauss(0, 0.001)
           elif (distance_band == 2):
             adjust = gauss(0, 0.01)
+          elif (distance_band == 3 or distance_band == 4):
+            adjust = gauss(0, 0.1)
+          elif (distance_band == 8 or distance_band == 9):
+            adjust = gauss(0, 1)
           else:
             adjust = gauss(0, 2.5)
           self.params.speed[distance_band] = abs(self.params.speed[distance_band] + adjust)
