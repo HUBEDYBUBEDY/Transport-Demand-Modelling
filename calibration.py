@@ -127,7 +127,7 @@ class RailParamsCalibration:
     if (resume == False):
       # Initialise from best current parameters
       self.inital_log = self.get_best_log()
-      T = 0.22
+      T = 0.04
       START = len(self.log)
       END = len(self.log) + N - 1
     else:
