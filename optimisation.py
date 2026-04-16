@@ -24,6 +24,12 @@ def get_parser() -> ArgumentParser:
     help="Region"
   )
   parser.add_argument(
+    "-y",
+    default=2015,
+    type=int,
+    help="Year"
+  )
+  parser.add_argument(
     "-t",
     type=str,
     help="Test name"
@@ -55,11 +61,18 @@ def main():
 
     # source = "gm_rail_2025"
     # region = "NW"
+    # year = 2025
     # test = "gm_rail_2025_test"
 
     # source = "gb_rail_2015"
     # region = "GB"
+    # year = 2015
     # test = "gb_rail_2015_test"
+
+    # source = "gb_rail_2025"
+    # region = "GB"
+    # year = 2025
+    # test = "gb_rail_2025_best_4"
 
     if (args.p == 'base'):
       params = RailParams()
@@ -72,10 +85,10 @@ def main():
     print("Setting params to:")
     print(params)
 
-    # get_total_trips_I_L_df(TripModel(args.s, args.r, 2015, "Rail", "Interpeak", rail_params=params, cores=args.c), args.t, args.c)
+    # get_total_trips_I_L_df(TripModel(args.s, args.r, args.y, "Rail", "Interpeak", rail_params=params, cores=args.c), args.t, args.c)
     # get_trip_difference(test)
 
-    get_total_trips_I_J_df(TripModel(args.s, args.r, 2015, "Rail", "Interpeak", rail_params=params, cores=args.c), args.t, args.c)
+    get_total_trips_I_J_df(TripModel(args.s, args.r, args.y, "Rail", "Interpeak", rail_params=params, cores=args.c), args.t, args.c)
 
 if __name__ == "__main__":
   main()

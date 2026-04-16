@@ -448,7 +448,7 @@ def get_parser() -> ArgumentParser:
 
 
 def main():
-  # # ===== Simulated annealing for trip distance band model =====
+  # ===== Simulated annealing for trip distance band model =====
   parser = get_parser()
 
   # Use command line spec, otherwise run main code
