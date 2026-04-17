@@ -99,7 +99,7 @@ class StationAssignmentCalibration:
     self.log.loc[index] = row
     self.log.to_csv(f"{CALIBRATION_PATH}/{PARAMS_PATH}/{LOG_NAME}.csv")
 
-  def simulated_annealing(self, N: int = 0, resume: bool = False, cores: int = 6) -> None:
+  def simulated_annealing(self, test: str, N: int = 0, resume: bool = False, cores: int = 6) -> None:
     """Start simulated annealing for given number of iterations"""
 
     print("===== Initialising Simulated Annealing: =====")
@@ -125,7 +125,7 @@ class StationAssignmentCalibration:
     n = self.inital_log['n']
     d = self.inital_log['d']
     prev_diff = self.inital_log['av_diff']
-    trip_matrix = get_trip_matrix("gb_rail_2015_test")
+    trip_matrix = get_trip_matrix(test)
     zones = get_centred_zone_list('GB')
     stations = get_station_entry_exit_list()
 
@@ -671,18 +671,22 @@ def main():
   # ====== Simulated Annealing =====
   parser = get_parser()
 
+  # test = "gb_rail_2015_test"
+  test = "gb_rail_2025_best_4"
+
   # Use command line spec, otherwise run main code
   args = parser.parse_args()
   if args.N != 0 or args.r == True:
     # Run simulated annealing for specified number of simulations
     station_assignment_calibration = StationAssignmentCalibration()
-    station_assignment_calibration.simulated_annealing(args.N, args.r, args.c)
+    station_assignment_calibration.simulated_annealing(test, args.N, args.r, args.c)
     return
   else:
     print("Need N>0 or resume!")
 
-  # test = "gb_rail_2015_test"
-  # region = 'GB'
+  return
+
+  region = 'GB'
 
   # ===== Parse station entry/exit data for test =====
   # print(parse_entry_exit_csv("station_entry_exit_2025"))
@@ -711,11 +715,11 @@ def main():
   #     missing_stations += 1
   # print("Missing stations:", missing_stations)
 
-  # trip_matrix = get_trip_matrix(test)
-  # zones = get_centred_zone_list(region)
-  # stations = get_station_entry_exit_list()
-  # compare_model_trips_to_entry_exit(test, trip_matrix, weighted=True, zones=zones, stations=stations, n=19, d=5533.907550458093, cores=6)
-  # create_model_entry_exits_shapefile(test, weighted=True)
+  trip_matrix = get_trip_matrix(test)
+  zones = get_centred_zone_list(region)
+  stations = get_station_entry_exit_list()
+  compare_model_trips_to_entry_exit(test, trip_matrix, weighted=True, zones=zones, stations=stations, n=5, d=5000, cores=10)
+  create_model_entry_exits_shapefile(test, weighted=True)
 
 
 
