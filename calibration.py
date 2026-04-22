@@ -448,25 +448,25 @@ def get_parser() -> ArgumentParser:
 
 
 def main():
-  # ===== Simulated annealing for trip distance band model =====
-  parser = get_parser()
+  # # ===== Simulated annealing for trip distance band model =====
+  # parser = get_parser()
 
-  # Use command line spec, otherwise run main code
-  args = parser.parse_args()
-  if args.N != 0 or args.r == True:
-    # Run simulated annealing for specified number of simulations
-    rail_params_calibration = RailParamsCalibration()
-    rail_params_calibration.simulated_annealing(args.N, args.r, args.c)
-    return
-  else:
-    print("Need N>0 or resume!")
+  # # Use command line spec, otherwise run main code
+  # args = parser.parse_args()
+  # if args.N != 0 or args.r == True:
+  #   # Run simulated annealing for specified number of simulations
+  #   rail_params_calibration = RailParamsCalibration()
+  #   rail_params_calibration.simulated_annealing(args.N, args.r, args.c)
+  #   return
+  # else:
+  #   print("Need N>0 or resume!")
 
-  return
+  # return
 
   source = "gb_rail_2015"
   region = "GB"
   year = 2015
-  test = "gb_rail_2015_calibration"
+  test = "time_test"
 
   # ===== Example pipeline =====
   # 1: Parse the NTS trips by mode to get total for rail over whole sample
@@ -486,15 +486,15 @@ def main():
   # print(best_params)
 
   # ===== Test manual set of params =====
-  # manual_params = RailParams(
-  #   speed={1: 0.0072447534158484, 2: 0.0298772887612149, 3: 0.2, 4: 0.2, 5: 200, 6: 78.243033707067, 7: 126.35510050332464, 8: 2, 9: 2, 10: 121.62439592201426, 11: 26.786190947127334, 12: 7.625526504356127, 13: 118.68314221642176},
-  #   interchange={1: 14.539976644087522, 2: 6.008737476237052, 3: 4, 4: 4, 5: 0.01, 6: 0.5527298839243331, 7: 0.0213481346589618, 8: 5, 9: 5, 10: 0.9876850731045992, 11: 4.435593318034029, 12: 3.22203004340405, 13: 3.150791177783499},
-  #   cost={1: 136.26971915142516, 2: 83.8961783799242, 3: 80, 4: 80, 5: 0.01, 6: 11.13819502169975, 7: 0.9134979505284644, 8: 80, 9: 80, 10: 285.7020047091866, 11: 226.73870746056653, 12: 159.12924243839973, 13: 250.4623479208834})
-  # trip_model = TripModel(source, region, year, "Rail", "Interpeak", rail_params=manual_params, cores=10)
-  # get_total_trips_I_L_df(trip_model, "manual_test", cores=10)
-  # get_trip_difference("manual_test")
-  # abs_diff, diff = objective_function("manual_test", target_percent_diff=-16.1)
-  # print(f"Objective function: {diff}, Absolute: {abs_diff}")
+  manual_params = RailParams(
+    speed={1: 0.0072447534158484, 2: 0.0298772887612149, 3: 0.2, 4: 0.2, 5: 200, 6: 78.243033707067, 7: 126.35510050332464, 8: 2, 9: 2, 10: 121.62439592201426, 11: 26.786190947127334, 12: 7.625526504356127, 13: 118.68314221642176},
+    interchange={1: 14.539976644087522, 2: 6.008737476237052, 3: 4, 4: 4, 5: 0.01, 6: 0.5527298839243331, 7: 0.0213481346589618, 8: 5, 9: 5, 10: 0.9876850731045992, 11: 4.435593318034029, 12: 3.22203004340405, 13: 3.150791177783499},
+    cost={1: 136.26971915142516, 2: 83.8961783799242, 3: 80, 4: 80, 5: 0.01, 6: 11.13819502169975, 7: 0.9134979505284644, 8: 80, 9: 80, 10: 285.7020047091866, 11: 226.73870746056653, 12: 159.12924243839973, 13: 250.4623479208834})
+  trip_model = TripModel(source, region, year, "Rail", "Interpeak", rail_params=manual_params, cores=10)
+  get_total_trips_I_L_df(trip_model, "manual_test", cores=10)
+  get_trip_difference("manual_test")
+  abs_diff, diff = objective_function("manual_test", target_percent_diff=-16.1)
+  print(f"Objective function: {diff}, Absolute: {abs_diff}")
 
   # ===== Extending logs =====
   # extend_log('new')
