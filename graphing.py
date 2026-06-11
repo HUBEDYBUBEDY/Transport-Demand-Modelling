@@ -69,7 +69,7 @@ def generate_percent_diff_graph(source: Source, start: int = -1, end: int = -1):
 
   lines = line1 + line2
   labels = [l.get_label() for l in lines]
-  plt.legend(lines, labels, loc='lower left')
+  plt.legend(lines, labels, loc='upper right')
   plt.tight_layout()
   plt.savefig(f"{path}/{GRAPHS_PATH}/{source}_{start}_{end}_%_difference.png")
 
